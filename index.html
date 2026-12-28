@@ -764,6 +764,8 @@ input,textarea{font-family:inherit}
 .intel-cell b{font-weight:800;white-space:nowrap}
 .intel-note{font-size:9.5px;line-height:1.55;color:#a9bbcd}
 .intel-note b{color:#e8f2fc}
+.cand .cand-lv{display:inline-flex;align-items:center;padding:1px 4px;border-radius:2px;font-size:8px;font-weight:800;letter-spacing:.01em;line-height:1.45;white-space:nowrap}
+.cand .meta .lv{font-size:8px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -1258,7 +1260,7 @@ function fallbackDataURI(ab, size=420){
     const a=rng()*6.28, r=132+rng()*44;
     inner += `<rect x="${(210+Math.cos(a)*r).toFixed(1)}" y="${(202+Math.sin(a)*r).toFixed(1)}" width="${(3+rng()*7).toFixed(1)}" height="${(3+rng()*12).toFixed(1)}" fill="${col}" opacity="${(0.25+rng()*0.5).toFixed(2)}" transform="rotate(${(rng()*180).toFixed(0)} 210 202)"/>`;
   }
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs><radialGradient id="bgGrad" cx="50%" cy="45%" r="65%"><stop offset="0%" stop-color="${col}" stop-opacity=".26"/><stop offset="55%" stop-color="#0a1118"/><stop offset="100%" stop-color="#030508"/></radialGradient><radialGradient id="bodyGrad" cx="45%" cy="38%" r="70%"><stop offset="0%" stop-color="#243442"/><stop offset="55%" stop-color="#101820"/><stop offset="100%" stop-color="#05080c"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#bgGrad)"/>${inner}<text x="210" y="404" text-anchor="middle" font-family="monospace" font-size="12" letter-spacing="3" fill="rgba(220,235,250,.5)">${esc(ab.code)} // RECONSTRUCTED</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs><radialGradient id="bgGrad" cx="50%" cy="45%" r="65%"><stop offset="0%" stop-color="${col}" stop-opacity=".26"/><stop offset="55%" stop-color="#0a1118"/><stop offset="100%" stop-color="#030508"/></radialGradient><radialGradient id="bodyGrad" cx="45%" cy="38%" r="70%"><stop offset="0%" stop-color="#243442"/><stop offset="55%" stop-color="#101820"/><stop offset="100%" stop-color="#05080c"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#bgGrad)"/>${inner}<text x="210" y="404" text-anchor="middle" font-family="monospace" font-size="12" letter-spacing="3" fill="rgba(220,235,250,.5)">${esc(ab.code)} // ${esc(ab.name)} // RECONSTRUCTED</text></svg>`;
   const uri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   FB_CACHE[key] = uri; return uri;
 }
@@ -1980,7 +1982,7 @@ function renderHub(){
       <div class="info">
         <div class="nm">${esc(ab.name)}</div>
         <div class="en">${esc(ab.en)}</div>
-        <div class="meta">${riskTag(ab,true)}${isNew ? '<span class="lv" style="color:#8fa8bf">首次收容</span>' : `<span class="lv">观察 Lv.${lv} · ${r.works} 次</span>`}</div>
+        <div class="meta"><span class="cand-lv bg-${RISKS[ab.risk].k}">等级 ${RISKS[ab.risk].k}</span>${isNew ? '<span class="lv" style="color:#8fa8bf">首次收容</span>' : `<span class="lv">观察 Lv.${lv} · ${r.works} 次</span>`}</div>
         <div class="cand-intel" title="主伤害 ${ab.primary} · 副伤害 ${ab.secondary} · 每回合 ${CE.hits} 段">
           <span class="ci" style="color:${pc.color}"><i></i><b>主</b>${ab.primary}</span>
           <span class="ci" style="color:${sc.color}"><i></i><b>副</b>${ab.secondary}</span>
@@ -2024,7 +2026,7 @@ function renderHub(){
   <div class="hub-top">
     <div class="hub-brand">
       <div class="sigil">词</div>
-      <div><div class="t">脑叶词典 <span style="color:var(--amber)">/ 收容战线</span></div><div class="d">CONTAINMENT DIVISION // DAY ${pad(day)}-50</div></div>
+      <div><div class="t">脑叶词典 <span style="color:var(--amber)">/ 收容战线</span></div><div class="d">CONTAINMENT DIVISION // DAY ${pad(day)}-50 · V2 情报版</div></div>
     </div>
     <div class="chips">
       <span class="chip">R&amp;D <b>${fmtNum(sv.rd)}</b></span>
@@ -2061,7 +2063,7 @@ function renderHub(){
       </div>
 
       <div class="sec-head"><span class="bar"></span><div><h2>今日候选</h2><div class="en">NEW CANDIDATES · ${day<=7?'ZAYIN / TETH':day<=15?'TETH / HE':day<=29?'HE / WAW':'WAW / ALEPH'}</div></div><span class="line"></span><span class="count">3 选 1 或全部挑战</span></div>
-      <div class="cand-tip">候选卡直接标注 <b>主 / 副伤害颜色</b> 与 <b>每回合攻击段数</b>；点「情报」查看外形描述与具体结算规则，选中前不再抓瞎。</div>
+      <div class="cand-tip">每张候选卡直接显示 <b>立绘</b>、<b>名称</b>、<b>危险等级</b>（ZAYIN / TETH / HE / WAW / ALEPH）、<b>主 / 副伤害颜色</b> 与 <b>每回合段数</b>；点「情报」还能看外形描述与具体结算规则，选怪前不再抓瞎。</div>
       <div class="cand-grid">${candHTML || '<div class="empty-box" style="grid-column:1/-1">候选池生成中…</div>'}</div>
 
       <div class="sec-head"><span class="bar"></span><div><h2>已收容异想体</h2><div class="en">CONTAINMENT ROSTER · 可反复复工</div></div><span class="line"></span><span class="count">${contained.length} 名</span></div>
