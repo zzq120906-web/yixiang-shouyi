@@ -764,6 +764,32 @@ input,textarea{font-family:inherit}
 .intel-cell b{font-weight:800;white-space:nowrap}
 .intel-note{font-size:9.5px;line-height:1.55;color:#a9bbcd}
 .intel-note b{color:#e8f2fc}
+
+/* ===== 盲测收容：未登记占位（名字 / 等级 / 立绘 / 伤害全部未知） ===== */
+.redacted-svg{width:100%;height:100%;display:block}
+.cand-unknown{border-top:2px solid #3b5063}
+.cand-unknown .pic{background:radial-gradient(circle at 50% 46%,rgba(63,198,255,.08),rgba(4,7,10,.96) 72%)}
+.cand-unknown:hover{border-color:#4a6278}
+.cand .newdot.unk{background:#16222d;color:#9fc3dc;border:1px solid #35506a;letter-spacing:.05em}
+.cand .nm-unk{color:#9db2c6;letter-spacing:.12em}
+.cand .lv-unk{background:#142029;color:#9ab0c4;border:1px solid #2c4052}
+.cand-intel.cand-intel-unk{justify-content:space-between;gap:2px;color:#758a9d}
+.cand-intel.cand-intel-unk .ci-unk{font-size:7.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.cand .cand-desc.cand-desc-unk{color:#7d91a5}
+.dos-hero-unk .dos-pic{border-style:dashed;border-color:#3b5063}
+.dos-hero-unk .dos-name{color:#9db2c6;letter-spacing:.14em}
+.intel-panel.intel-locked{border-left-color:#5b7085;background:linear-gradient(180deg,rgba(12,19,27,.9),rgba(8,13,19,.82))}
+.intel-panel.intel-locked .intel-kicker{color:#9db2c6}
+.cont-row-unk{border-style:dashed;background:linear-gradient(90deg,rgba(14,21,29,.9),rgba(8,12,17,.9))}
+.cont-row-unk .thumb{border-style:dashed}
+.cont-row-unk .nm-unk{color:#93a8bc;letter-spacing:.1em}
+.cont-row .tag.lv-unk-tag{color:#8fa8bf;border-color:#2c4052;background:#142029}
+@media (min-width:720px){
+  .cand-intel.cand-intel-unk .ci-unk{font-size:9.5px}
+}
+@media (max-width:360px){
+  .cand-intel.cand-intel-unk .ci-unk{font-size:6.8px}
+}
 .cand .cand-lv{display:inline-flex;align-items:center;padding:1px 4px;border-radius:2px;font-size:8px;font-weight:800;letter-spacing:.01em;line-height:1.45;white-space:nowrap}
 .cand .meta .lv{font-size:8px;line-height:1.45}
 </style>
@@ -1267,6 +1293,30 @@ function fallbackDataURI(ab, size=420){
 function portraitSrc(ab){ return ab.portraitUrl || fallbackDataURI(ab, 420); }
 function portraitImg(ab, extra=''){
   return `<img src="${escAttr(portraitSrc(ab))}" alt="${escAttr(ab.name)}" ${extra} onerror="Game.imgFail(this,'${ab.id}')">`;
+}
+/* ---------- 未登记异想体占位立绘：选怪前不泄露任何真实外形 / 风险信息 ---------- */
+function redactedPortrait(seed=0){
+  const v = Math.abs(Number(seed)||0) % 3;
+  const rot = [-6, 4, -2][v], sx = [0, 7, -6][v];
+  return `<svg class="redacted-svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <radialGradient id="unkBg${v}" cx="50%" cy="44%" r="72%"><stop offset="0%" stop-color="#12303f"/><stop offset="55%" stop-color="#081119"/><stop offset="100%" stop-color="#030608"/></radialGradient>
+    <linearGradient id="unkBody${v}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a3f50"/><stop offset="100%" stop-color="#0b141c"/></linearGradient>
+    <pattern id="unkGrid${v}" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#3fc6ff" stroke-opacity=".08" stroke-width="1"/></pattern>
+    <pattern id="unkHaz${v}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#0b0f14"/><rect width="5" height="10" fill="#ffb000" fill-opacity=".55"/></pattern>
+    <filter id="unkBlur${v}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4.5"/></filter>
+  </defs>
+  <rect width="200" height="200" fill="url(#unkBg${v})"/>
+  <rect width="200" height="200" fill="url(#unkGrid${v})"/>
+  <g transform="rotate(${rot} 100 100) translate(${sx} 0)">
+    <path d="M58 168 C48 136 66 112 74 88 C80 62 92 40 108 46 C124 32 146 56 138 84 C156 108 154 140 142 168 Z" fill="url(#unkBody${v})" stroke="#3fc6ff" stroke-opacity=".28" stroke-width="2" filter="url(#unkBlur${v})"/>
+    <path d="M70 160 C64 132 78 112 84 92 C90 70 100 54 110 58 C122 48 136 66 130 88 C144 108 142 134 134 160 Z" fill="#050a0f" fill-opacity=".55"/>
+  </g>
+  <text x="100" y="128" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-weight="900" font-size="70" fill="rgba(210,235,255,.62)" stroke="#03070b" stroke-width="4" paint-order="stroke">?</text>
+  <rect x="0" y="0" width="200" height="11" fill="url(#unkHaz${v})" opacity=".85"/>
+  <rect x="0" y="189" width="200" height="11" fill="url(#unkHaz${v})" opacity=".85"/>
+  <text x="100" y="183" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="8.5" letter-spacing="2.2" fill="rgba(180,215,240,.72)">NO VISUAL DATA // UNIDENTIFIED</text>
+</svg>`;
 }
 
 /* ---------- WebAudio 合成音效（零依赖） ---------- */
@@ -1935,7 +1985,7 @@ function renderTitle(){
     <h1>脑叶词典<small>收容战线 · 50 DAYS</small></h1>
     <div class="title-en">LOBOTOMY LEXICON</div>
     <div class="title-tag">FACE THE FEAR · BUILD THE VOCABULARY</div>
-    <p class="title-desc">你是脑叶公司语言收容部的员工。每天从候选池中挑选异想体，在<b>收容室</b>里用英语单词驱动 <b>E.G.O 卡牌</b>与其对抗；<b>答对</b>让卡牌全额生效，<b>答错</b>则效果打折、连击清零并招致反击。观察它们、研发专属卡牌与 E.G.O 套装，撑过整整 <b>50 天</b>。</p>
+    <p class="title-desc">你是脑叶公司语言收容部的员工。每天从候选池里<b>盲选未登记异想体</b>——收容前你并不知道它的名字、危险等级与长相，只有进入<b>收容室</b>用英语单词驱动 <b>E.G.O 卡牌</b>完成首次收容后，才会建立 Lv.1–Lv.5 档案、揭开它的真面目与四色伤害，并研发专属卡牌与 E.G.O 套装。撑过整整 <b>50 天</b>。</p>
     <div class="title-actions">
       ${has
         ? `<button class="btn btn-primary" onclick="Game.continueGame()">继续收容 · DAY ${pad(sv.day)}/50</button>`
@@ -1967,22 +2017,46 @@ function renderHub(){
   const stageClass = st===2 ? 'risk-ALEPH' : st===1 ? 'risk-WAW' : 'risk-ZAYIN';
   const targetMet = cleared >= 1;
 
-  const candHTML = (sv.daily.offered||[]).map(o=>{
+  const candHTML = (sv.daily.offered||[]).map((o, ci)=>{
     const ab = AB_BY_ID[o.id]; if(!ab) return '';
     const r = sv.roster[ab.id]; const isNew = !r;
     const lv = r ? r.lv : 0;
+    if(isNew){
+      // 未收容：盲选，不泄露任何可识别信息（名字 / 风险 / 立绘 / 伤害 / 编号），连 DOM 里也不放真实 id 文本
+      const slot = String.fromCharCode(65 + (ci % 26));
+      return `<div class="cand cand-unknown">
+      <div class="pic" onclick="Game.openOfferedDossier(${ci})">
+        <span class="code">NO. ??-??</span>
+        <span class="newdot unk">UNKNOWN</span>
+        ${redactedPortrait(ci + sv.day)}
+      </div>
+      <div class="info">
+        <div class="nm nm-unk">？？？</div>
+        <div class="en">UNIDENTIFIED · 候选 ${slot}</div>
+        <div class="meta"><span class="cand-lv lv-unk">等级 ???</span><span class="lv" style="color:#8fa8bf">首次收容</span></div>
+        <div class="cand-intel cand-intel-unk">
+          <span class="ci-unk">伤害 ???</span><span class="ci-unk">段数 ???</span><span class="ci-unk">外形 ???</span>
+        </div>
+        <div class="cand-desc cand-desc-unk">未登记收容物：名字、危险等级、立绘与攻击方式全部未知。完成首次收容工作后才建立 Lv.1 档案，再靠反复观察逐级研究解密。</div>
+        <div class="btns">
+          <button class="btn btn-primary" ${slots<=0?'disabled':''} onclick="Game.startOfferedWork(${ci})">收容</button>
+          <button class="btn icon" onclick="Game.openOfferedDossier(${ci})">档案</button>
+        </div>
+      </div>
+    </div>`;
+    }
     const CE = enemyStats(ab, day);
     const pc = COLORS[ab.primary], sc = COLORS[ab.secondary];
     return `<div class="cand r-${RISKS[ab.risk].k}">
       <div class="pic" onclick="Game.openDossier('${ab.id}')">
         <span class="code">${esc(ab.code)}</span>
-        <span class="newdot ${isNew?'':'rep'}">${isNew?'NEW':'复工'}</span>
+        <span class="newdot rep">复工</span>
         ${portraitImg(ab, 'loading="lazy"')}
       </div>
       <div class="info">
         <div class="nm">${esc(ab.name)}</div>
         <div class="en">${esc(ab.en)}</div>
-        <div class="meta"><span class="cand-lv bg-${RISKS[ab.risk].k}">等级 ${RISKS[ab.risk].k}</span>${isNew ? '<span class="lv" style="color:#8fa8bf">首次收容</span>' : `<span class="lv">观察 Lv.${lv} · ${r.works} 次</span>`}</div>
+        <div class="meta"><span class="cand-lv bg-${RISKS[ab.risk].k}">等级 ${RISKS[ab.risk].k}</span><span class="lv">观察 Lv.${lv} · ${r.works} 次</span></div>
         <div class="cand-intel" title="主伤害 ${ab.primary} · 副伤害 ${ab.secondary} · 每回合 ${CE.hits} 段">
           <span class="ci" style="color:${pc.color}"><i></i><b>主</b>${ab.primary}</span>
           <span class="ci" style="color:${sc.color}"><i></i><b>副</b>${ab.secondary}</span>
@@ -1990,8 +2064,8 @@ function renderHub(){
         </div>
         <div class="cand-desc">${esc(ab.appearance)}</div>
         <div class="btns">
-          <button class="btn btn-primary" ${slots<=0?'disabled':''} onclick="Game.startWork('${ab.id}')">${isNew?'收容':'复工'}</button>
-          <button class="btn icon" onclick="Game.openDossier('${ab.id}')">${isNew?'情报':'档案'}</button>
+          <button class="btn btn-primary" ${slots<=0?'disabled':''} onclick="Game.startWork('${ab.id}')">复工</button>
+          <button class="btn icon" onclick="Game.openDossier('${ab.id}')">档案</button>
         </div>
       </div>
     </div>`;
@@ -2026,7 +2100,7 @@ function renderHub(){
   <div class="hub-top">
     <div class="hub-brand">
       <div class="sigil">词</div>
-      <div><div class="t">脑叶词典 <span style="color:var(--amber)">/ 收容战线</span></div><div class="d">CONTAINMENT DIVISION // DAY ${pad(day)}-50 · V2 情报版</div></div>
+      <div><div class="t">脑叶词典 <span style="color:var(--amber)">/ 收容战线</span></div><div class="d">CONTAINMENT DIVISION // DAY ${pad(day)}-50 · 盲测收容</div></div>
     </div>
     <div class="chips">
       <span class="chip">R&amp;D <b>${fmtNum(sv.rd)}</b></span>
@@ -2062,8 +2136,8 @@ function renderHub(){
         <button class="qnav" onclick="Game.openData()"><span class="ico">⇄</span><span class="lb">数据 / 设置</span><span class="sub">JSON</span></button>
       </div>
 
-      <div class="sec-head"><span class="bar"></span><div><h2>今日候选</h2><div class="en">NEW CANDIDATES · ${day<=7?'ZAYIN / TETH':day<=15?'TETH / HE':day<=29?'HE / WAW':'WAW / ALEPH'}</div></div><span class="line"></span><span class="count">3 选 1 或全部挑战</span></div>
-      <div class="cand-tip">每张候选卡直接显示 <b>立绘</b>、<b>名称</b>、<b>危险等级</b>（ZAYIN / TETH / HE / WAW / ALEPH）、<b>主 / 副伤害颜色</b> 与 <b>每回合段数</b>；点「情报」还能看外形描述与具体结算规则，选怪前不再抓瞎。</div>
+      <div class="sec-head"><span class="bar"></span><div><h2>今日候选</h2><div class="en">UNIDENTIFIED SUBJECTS · 未登记</div></div><span class="line"></span><span class="count">3 选 1 或全部挑战</span></div>
+      <div class="cand-tip"><b>盲测收容</b>：今日 3 份候选均为未登记收容物——名字、危险等级、立绘、主 / 副伤害与段数<b>全部未知</b>。选一名进入收容室实战观察，首次收容成功后才建立 <b>Lv.1 名字 / 风险等级</b> 档案，再靠反复工作逐级解密 Lv.2 外形、Lv.3 四色伤害、Lv.4 饰品、Lv.5 E.G.O。</div>
       <div class="cand-grid">${candHTML || '<div class="empty-box" style="grid-column:1/-1">候选池生成中…</div>'}</div>
 
       <div class="sec-head"><span class="bar"></span><div><h2>已收容异想体</h2><div class="en">CONTAINMENT ROSTER · 可反复复工</div></div><span class="line"></span><span class="count">${contained.length} 名</span></div>
@@ -2106,7 +2180,8 @@ function renderModal(preserve=false){
     case 'dossier': {
       const ab = AB_BY_ID[S.modalArg]; if(!ab){ closeModalDom(); return; }
       const st = stageOf(S.save.day);
-      html = modalShell({ title:`异想体档案 // ${ab.code}`, sub:`ABNORMALITY DOSSIER · ${RISKS[ab.risk].k} · ${STAGES[st].name}`, body:dossierBody(ab), foot:dossierFoot(ab), cls:'modal-wide' });
+      if(S.save.roster[ab.id]) html = modalShell({ title:`异想体档案 // ${ab.code}`, sub:`ABNORMALITY DOSSIER · ${RISKS[ab.risk].k} · ${STAGES[st].name}`, body:dossierBody(ab), foot:dossierFoot(ab), cls:'modal-wide' });
+      else html = modalShell({ title:'异想体档案 // 未登记', sub:`ABNORMALITY DOSSIER · UNIDENTIFIED · ${STAGES[st].name}`, body:dossierBody(ab), foot:dossierFoot(ab), cls:'modal-wide' });
       break;
     }
     case 'codex': html = modalShell({ title:'档案图鉴', sub:'ABNORMALITY CODEX · 26 SUBJECTS', body:codexBody(), foot:`<button class="btn btn-block" onclick="Game.closeModal()">返回收容所</button>`, cls:'modal-wide' }); break;
@@ -2165,6 +2240,14 @@ Game.backdropClose = function(){
   closeModalDom();
 };
 Game.openDossier = function(abId){ if(!AB_BY_ID[abId]) return; openModal('dossier', abId); };
+Game.openOfferedDossier = function(ci){
+  const o = S.save && S.save.daily && (S.save.daily.offered || [])[ci];
+  if(o && AB_BY_ID[o.id]) Game.openDossier(o.id);
+};
+Game.startOfferedWork = function(ci){
+  const o = S.save && S.save.daily && (S.save.daily.offered || [])[ci];
+  if(o && AB_BY_ID[o.id]) Game.startWork(o.id);
+};
 Game.openCodex = function(){ openModal('codex'); };
 Game.openLoadout = function(){ S.ui.loadoutTab='equip'; openModal('loadout'); };
 Game.openWordbook = function(){ openModal('wordbook'); };
@@ -2180,12 +2263,15 @@ function dossierBody(ab){
   const E = enemyStats(ab, sv.day), day = sv.day, st = E.st, stage = STAGES[st];
   const card = CARDS[ab.cardId];
   const contained = !!r;
-  const accOwned = r && r.lv >= 4;
+  const accOwned = contained && r.lv >= 4;
+  const stageClass = st===2 ? 'risk-ALEPH' : st===1 ? 'risk-WAW' : 'risk-ZAYIN';
   const primDetail = ab.primary === 'PALE' ? `${(E.palePct*100).toFixed(1)}% 最大HP / 段` : `${E.perHitFlat} / 段`;
   const secDetail = ab.secondary === ab.primary ? '与主伤害相同' : (ab.secondary === 'PALE' ? `${(E.palePct*100).toFixed(1)}% 最大HP / 段` : `${E.perHitFlat} / 段`);
   const dmgRule = t => t==='RED' ? '扣 HP，护盾可吸收' : t==='WHITE' ? '扣 SP，护盾可吸收' : t==='BLACK' ? '同时扣 HP 与 SP，护盾可吸收' : '按最大 HP 百分比扣血，无视护盾';
-  const intelPanel = `<div class="intel-panel">
-    <div class="intel-head"><span class="intel-kicker">战前观测情报 // FIELD INTEL</span><span class="muted">Day ${day} · ${stage.name}</span></div>
+  let intelPanel = '', heroHTML = '';
+  if(contained){
+    intelPanel = `<div class="intel-panel">
+    <div class="intel-head"><span class="intel-kicker">观测情报 // FIELD INTEL</span><span class="muted">Day ${day} · ${stage.name}</span></div>
     <div class="intel-desc">${esc(ab.appearance)}</div>
     <div class="intel-grid">
       <div class="intel-cell"><span class="ik">主伤害</span><b style="color:${COLORS[ab.primary].color}">${ab.primary} · ${COLORS[ab.primary].zh}</b></div>
@@ -2195,6 +2281,40 @@ function dossierBody(ab){
     </div>
     <div class="intel-note"><b>主 ${ab.primary}</b>：${dmgRule(ab.primary)}${ab.secondary !== ab.primary ? `；<b>副 ${ab.secondary}</b>：${dmgRule(ab.secondary)}` : ''}。最大 HP 与具体伤害数值仍需分别靠 Lv.2 / Lv.3 档案解密。</div>
   </div>`;
+    heroHTML = `<div class="dos-hero">
+    <div class="dos-pic">${portraitImg(ab)}</div>
+    <div class="dos-info">
+      <div class="dos-code">${esc(ab.code)} // RISK ${ab.riskKey} // CONTAINED</div>
+      <h3 class="dos-name">${esc(ab.name)}</h3>
+      <div class="dos-en">${esc(ab.en)}</div>
+      <div class="dos-badges">${riskTag(ab,true)}<span class="tag ${stageClass}">${stage.name}</span><span class="tag" style="color:var(--cyan)">观察 Lv.${r.lv}</span>${r.lv>0?`<span class="tag" style="color:#ffcf5a">压制 +${((r.lv-1)*2)}% 伤害</span>`:''}</div>
+      <div class="dos-quote">${esc(ab.tagline)}</div>
+    </div>
+  </div>`;
+  } else {
+    // 未登记：名字 / 编号 / 风险 / 立绘 / 外形 / 伤害全部隐藏，不留任何真实信息在 DOM 中
+    intelPanel = `<div class="intel-panel intel-locked">
+    <div class="intel-head"><span class="intel-kicker">战前观测情报 // NO FIELD INTEL</span><span class="muted">未登记 · ${stage.name}</span></div>
+    <div class="intel-desc">尚未采集到任何有效数据：名字、危险等级、外形立绘、主 / 副伤害类型、每回合攻击段数与反击规则全部未知。必须在收容室完成实战观察，才能建立档案并逐级研究解密。</div>
+    <div class="intel-grid">
+      <div class="intel-cell"><span class="ik">名称 / 编号</span><b style="color:#6f8499">？？？</b></div>
+      <div class="intel-cell"><span class="ik">危险等级</span><b style="color:#6f8499">???</b></div>
+      <div class="intel-cell"><span class="ik">外形立绘</span><b style="color:#6f8499">NO SIGNAL</b></div>
+      <div class="intel-cell"><span class="ik">主 / 副伤害</span><b style="color:#6f8499">??? / ???</b></div>
+    </div>
+    <div class="intel-note">首次收容成功解锁 <b>Lv.1 名字与风险等级</b>；之后反复工作：<b>Lv.2</b> 外形与最大 HP；<b>Lv.3</b> 四色伤害类型与具体数值；<b>Lv.4</b> 饰品；<b>Lv.5</b> E.G.O 武器与护甲。</div>
+  </div>`;
+    heroHTML = `<div class="dos-hero dos-hero-unk">
+    <div class="dos-pic">${redactedPortrait(ab.idx + sv.day)}</div>
+    <div class="dos-info">
+      <div class="dos-code">????-??-?? // RISK ??? // UNIDENTIFIED</div>
+      <h3 class="dos-name">？？？</h3>
+      <div class="dos-en">UNIDENTIFIED ABNORMALITY</div>
+      <div class="dos-badges"><span class="tag" style="color:#8fa8bf">等级 ???</span><span class="tag ${stageClass}">${stage.name}</span><span class="tag" style="color:#8fa8bf">待收容</span></div>
+      <div class="dos-quote">「数据删除 // ████████████」</div>
+    </div>
+  </div>`;
+  }
   let obsPanel = '';
   if(contained){
     const next = nextThreshold(r.lv), prev = prevThreshold(r.lv);
@@ -2247,16 +2367,7 @@ function dossierBody(ab){
     rd = `<div class="dos-tip" style="margin-top:10px">收容后解锁研发终端：Lv.2 可研发专属卡牌，Lv.4 获得饰品，Lv.5 解锁并研发 E.G.O 武器与护甲。</div>`;
   }
 
-  return `<div class="dos-hero">
-    <div class="dos-pic">${portraitImg(ab)}</div>
-    <div class="dos-info">
-      <div class="dos-code">${esc(ab.code)} // RISK ${ab.riskKey} // ${contained?'CONTAINED':'UNCONTAINED'}</div>
-      <h3 class="dos-name">${esc(ab.name)}</h3>
-      <div class="dos-en">${esc(ab.en)}</div>
-      <div class="dos-badges">${riskTag(ab,true)}<span class="tag ${st===2?'risk-ALEPH':st===1?'risk-WAW':'risk-ZAYIN'}">${stage.name}</span>${contained?`<span class="tag" style="color:var(--cyan)">观察 Lv.${r.lv}</span>`:'<span class="tag" style="color:#8fa8bf">待收容</span>'}${contained && r.lv>0?`<span class="tag" style="color:#ffcf5a">压制 +${((r.lv-1)*2)}% 伤害</span>`:''}</div>
-      <div class="dos-quote">${esc(ab.tagline)}</div>
-    </div>
-  </div>
+  return `${heroHTML}
   ${intelPanel}
   ${obsPanel}
   <div class="arch-list">${arch}</div>
@@ -2265,13 +2376,17 @@ function dossierBody(ab){
 function dossierFoot(ab){
   const sv = S.save, r = sv.roster[ab.id];
   const slots = sv.daily.slots;
-  const inOffered = (sv.daily.offered||[]).some(o=>o.id===ab.id);
+  const offered = sv.daily.offered || [];
+  const offIdx = offered.findIndex(o=>o.id===ab.id);
+  const inOffered = offIdx >= 0;
   const canWork = slots > 0 && (!!r || inOffered);
   const label = r ? '继续工作' : '开始收容工作';
   const note = slots<=0 ? '今日工作许可已用尽' : (!r && !inOffered) ? '不在今日候选池中' : (r ? `当前观察 Lv.${r.lv} · 第 ${r.works+1} 次工作` : '首次收容 · 建立 Lv.1 档案');
+  // 未收容时不在 DOM 里暴露真实 id，用候选序号触发
+  const act = r ? `Game.startWorkFromModal('${ab.id}')` : (inOffered ? `Game.startOfferedWorkFromModal(${offIdx})` : '');
   return `<span class="muted" style="font-size:10px;flex:1;min-width:120px">${note}</span>
     <button class="btn" onclick="Game.closeModal()">关闭</button>
-    <button class="btn btn-primary" ${canWork?'':'disabled'} onclick="Game.startWorkFromModal('${ab.id}')">${label} ▶</button>`;
+    <button class="btn btn-primary" ${canWork?'':'disabled'} onclick="${act}">${label} ▶</button>`;
 }
 Game.research = function(abId, kind){
   if(!S.save) return;
@@ -2303,21 +2418,37 @@ Game.research = function(abId, kind){
 /* ================= 档案图鉴 ================= */
 function codexBody(){
   const sv = S.save;
-  const list = ABNORMALS.slice().sort((a,b)=> (b.risk-a.risk) || (a.idx-b.idx));
-  const rows = list.map(ab=>{
+  // 已收容的按风险降序展示真实档案；未登记的排在后面且不按风险排序，避免顺序泄露等级
+  const owned = ABNORMALS.filter(a=>!!sv.roster[a.id]).sort((a,b)=> (b.risk-a.risk) || (a.idx-b.idx));
+  const unknown = ABNORMALS.filter(a=>!sv.roster[a.id]).sort((a,b)=> a.idx-b.idx);
+  const ownedRows = owned.map(ab=>{
     const r = sv.roster[ab.id];
     return `<div class="cont-row">
       <div class="thumb" onclick="Game.openDossier('${ab.id}')">${portraitImg(ab,'loading="lazy"')}</div>
       <div class="mid">
         <div class="nmline"><span class="nm">${esc(ab.name)}</span>${riskTag(ab)}<span class="code">${esc(ab.code)}</span></div>
-        <div class="lvline">${r?lvPips(r.lv):'<span class="stat muted">尚未收容</span>'}<span class="stat">${r?`观察 Lv.${r.lv} · 工作 ${r.works} 次`:'完成首次收容后建立档案'}</span>${r&&r.card?'<span class="tag" style="color:var(--amber)">卡牌✓</span>':''}${r&&r.weapon?'<span class="tag" style="color:var(--amber)">武器✓</span>':''}${r&&r.armor?'<span class="tag" style="color:var(--amber)">护甲✓</span>':''}</div>
+        <div class="lvline">${lvPips(r.lv)}<span class="stat">观察 Lv.${r.lv} · 工作 ${r.works} 次</span>${r.card?'<span class="tag" style="color:var(--amber)">卡牌✓</span>':''}${r.weapon?'<span class="tag" style="color:var(--amber)">武器✓</span>':''}${r.armor?'<span class="tag" style="color:var(--amber)">护甲✓</span>':''}</div>
       </div>
       <div class="acts"><button class="btn" onclick="Game.openDossier('${ab.id}')">档案</button></div>
     </div>`;
   }).join('');
-  return `<div class="wb-top"><div class="wb-stat">已收容 <b>${containedCount()}</b> / 26 · 观察总等级 <b>${totalArchiveLevels()}</b> / 130 · 当前 DAY <b>${pad(sv.day)}</b>（${STAGES[stageOf(sv.day)].name}）</div></div>
-    <div class="contained-list" style="grid-template-columns:1fr">${rows}</div>`;
+  const unknownRows = unknown.map((ab,i)=>`<div class="cont-row cont-row-unk">
+      <div class="thumb redacted-thumb" onclick="Game.openCodexDossier(${i})">${redactedPortrait(i)}</div>
+      <div class="mid">
+        <div class="nmline"><span class="nm nm-unk">？？？</span><span class="tag lv-unk-tag">等级 ???</span><span class="code">???-??</span></div>
+        <div class="lvline"><span class="stat muted">未登记 · 完成首次收容后建立 Lv.1 档案并逐级研究解密</span></div>
+      </div>
+      <div class="acts"><button class="btn" onclick="Game.openCodexDossier(${i})">档案</button></div>
+    </div>`).join('');
+  return `<div class="wb-top"><div class="wb-stat">已收容 <b>${containedCount()}</b> / 26 · 观察总等级 <b>${totalArchiveLevels()}</b> / 130 · 当前 DAY <b>${pad(sv.day)}</b>（${STAGES[stageOf(sv.day)].name}）</div>
+      <div class="wb-stat" style="margin-top:4px;color:#8fa5ba;font-size:9.5px">未登记的 ${unknown.length} 份收容物不显示名字、危险等级与立绘——完成首次收容后才会登记进图鉴。</div></div>
+    <div class="contained-list" style="grid-template-columns:1fr">${ownedRows}${unknownRows}</div>`;
 }
+Game.openCodexDossier = function(ci){
+  const sv = S.save; if(!sv) return;
+  const unknown = ABNORMALS.filter(a=>!sv.roster[a.id]).sort((a,b)=> a.idx-b.idx);
+  const ab = unknown[ci]; if(ab) Game.openDossier(ab.id);
+};
 
 /* ================= 卡组 / 装备 ================= */
 function loadoutBody(){
@@ -2606,6 +2737,7 @@ function helpBody(){
   return `<div class="help">
     <h4>◆ 50 天完整循环</h4>
     <p>每天有 <b>3 次工作许可</b>：先从 3 名今日候选中收容新异想体，或从“已收容”里选择旧异想体复工；完成至少 1 次成功收容后即可点击“结束本日”进入下一天。旧异想体可反复工作，用来刷满 Lv.1–Lv.5 观察档案、积攒研发值、挑战更高异化阶段与获取对应抗性的 E.G.O 套装。失败不消耗工作许可，可直接重试；已结算的档案与错词本保留，当次失败收益作废。</p>
+    <div class="unlock-toast" style="border-left-color:var(--amber);background:rgba(255,176,0,.06);color:#ffe6b8"><b style="color:var(--amber)">盲测收容 · 选怪前零情报</b><br>今日候选在收容前<b>不显示名字、编号、危险等级、立绘、外形、主 / 副伤害与段数</b>（档案与图鉴里也保持未登记）。只有完成首次收容工作，才会建立 <b>Lv.1</b> 档案并揭晓名字与风险等级；收容失败不会解密，可重整卡组与护甲后再来。</div>
     <h4>◆ 行动力（AP）硬约束</h4>
     <p>每回合基础 <b>3 AP</b>（仅极少数饰品如“渴望之心”可在首回合 +1 AP）。单卡费用 0–3 AP。每打出一张牌都要先通过英语单词判定才会生效。AP 不足的手牌会置灰锁定；<b>AP 归零时全部手牌锁定，必须点击“结束回合”</b>，触发敌方行动后进入下一回合恢复 AP。</p>
     <h4>◆ 答对 / 答错</h4>
@@ -2665,7 +2797,7 @@ function milestoneBody(arg){
     <div class="unlock-toast">这是收容战线的最后阶段。带上对色 E.G.O 护甲、压缩卡组、稳住错词本，撑到 Day 50。</div>`;
   }
   return `<div class="result-hero"><div class="result-kicker">RISK LEVEL UNLOCKED // DAY 30</div><div class="result-title" style="color:var(--red)">ALEPH 级接入候选池</div><div class="result-sub">HIGHEST RISK · 极度危险</div></div>
-    <div class="confirm-msg">从 Day 30 起，<b>ALEPH</b> 级异想体开始出现在今日候选中：白夜、沉默乐团、CENSORED、蓝星、融解之爱、「一无所有」。它们拥有独立的四色攻击模式、PALE 百分比伤害与极高基础数值。没有对应 Lv.5 E.G.O 护甲与成型卡组时，不要贸然收容。</div>
+    <div class="confirm-msg">从 Day 30 起，<b>ALEPH</b> 级异想体开始出现在今日候选池中。它们拥有极强的四色攻击模式、PALE 百分比伤害与极高基础数值——但候选阶段同样<b>不会显示任何身份、等级或立绘信息</b>，只能靠实战收容来确认。没有对应 Lv.5 E.G.O 护甲与成型卡组时，不要贸然收容。</div>
     <div class="unlock-toast">ALEPH 观察 Lv.5 后可研发当前版本最强的 E.G.O 武器与护甲，并解锁专属三费终结牌。</div>`;
 }
 function endingCalc(){
@@ -2752,9 +2884,14 @@ Game.newGame = async function(){
   saveGame(); closeModalDom();
   ensureDaily(false);
   switchScreen('hub'); renderHub(); initAudio(); sfx('unlock');
-  toast('DAY 01 · 从今日 3 名 ZAYIN 级候选中选择一名开始收容', 'ok');
+  toast('DAY 01 · 从今日 3 份未登记候选中盲选一名开始收容', 'ok');
 };
 Game.startWorkFromModal = function(abId){ closeModalDom(); Game.startWork(abId); };
+Game.startOfferedWorkFromModal = function(ci){
+  const o = S.save && S.save.daily && (S.save.daily.offered || [])[ci];
+  if(!o) return;
+  closeModalDom(); Game.startWork(o.id);
+};
 
 /* ---------- 员工 SVG（CSS 受击硬直 / 恐慌压迫由 class 驱动） ---------- */
 function employeeSVG(){
