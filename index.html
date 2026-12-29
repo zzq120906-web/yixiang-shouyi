@@ -1149,6 +1149,35 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .q-opt{min-height:38px;padding:5px 8px;font-size:12.5px}
   .q-feedback{padding:6px 8px;margin-top:5px}
 }
+
+/* ================= 生命值分级警报（1–3 级） ================= */
+.hud-alarm{font-style:normal;font-size:8px;font-weight:900;letter-spacing:.02em;padding:1px 4px;margin-left:4px;border-radius:2px;display:inline-block;vertical-align:middle;line-height:1.35;white-space:nowrap}
+.hud-alarm:empty{display:none}
+.hud-alarm.on.lv1{background:#4d3406;color:#ffd66b;border:1px solid #b98212;animation:hudAlarmPulse 1.5s ease-in-out infinite}
+.hud-alarm.on.lv2{background:#532008;color:#ffb086;border:1px solid #d65a1f;animation:hudAlarmPulse 0.95s ease-in-out infinite}
+.hud-alarm.on.lv3{background:#560812;color:#ffd6de;border:1px solid #ff3550;animation:hudAlarmPulse 0.5s ease-in-out infinite}
+.alarm-vignette{position:absolute;inset:0;z-index:34;pointer-events:none;opacity:0;transition:opacity .25s ease}
+.battle-screen.alarm-1 .alarm-vignette{opacity:1;box-shadow:inset 0 0 70px rgba(255,176,0,.26),inset 0 0 0 2px rgba(255,176,0,.34);animation:alarmVignette 1.7s ease-in-out infinite}
+.battle-screen.alarm-2 .alarm-vignette{opacity:1;box-shadow:inset 0 0 95px rgba(255,90,20,.4),inset 0 0 0 2px rgba(255,90,20,.55);animation:alarmVignette 1.05s ease-in-out infinite}
+.battle-screen.alarm-3 .alarm-vignette{opacity:1;box-shadow:inset 0 0 135px rgba(255,25,55,.62),inset 0 0 0 3px rgba(255,25,55,.78);animation:alarmVignette 0.55s ease-in-out infinite}
+.alarm-flash{position:absolute;inset:0;z-index:37;pointer-events:none;display:flex;align-items:center;justify-content:center;opacity:0;padding:12px}
+.alarm-flash.on{opacity:1;animation:alarmBanner 1.5s ease forwards}
+.alarm-flash .af-box{display:flex;flex-direction:column;align-items:center;gap:2px;max-width:min(86%,340px);padding:10px 20px 11px;border:2px solid #ff3550;border-radius:4px;background:rgba(13,4,7,.9);box-shadow:0 0 26px rgba(255,53,80,.55),inset 0 0 18px rgba(255,53,80,.16);text-align:center;backdrop-filter:blur(2px)}
+.alarm-flash .af-box span{font-size:8.5px;letter-spacing:.22em;color:#ff9aa8;line-height:1.3}
+.alarm-flash .af-box b{font-size:22px;font-weight:900;letter-spacing:.08em;line-height:1.15;color:#fff0f2;text-shadow:0 0 12px rgba(255,53,80,.7)}
+.alarm-flash .af-box small{font-size:9.5px;color:#f0c6cd;line-height:1.35}
+.alarm-flash.lv1 .af-box{border-color:#ffb000;box-shadow:0 0 22px rgba(255,176,0,.45),inset 0 0 16px rgba(255,176,0,.12)}
+.alarm-flash.lv1 .af-box span{color:#ffd77a}.alarm-flash.lv1 .af-box b{color:#fff6dc;text-shadow:0 0 10px rgba(255,176,0,.65)}
+.alarm-flash.lv2 .af-box{border-color:#ff6a2a;box-shadow:0 0 26px rgba(255,106,42,.5),inset 0 0 16px rgba(255,106,42,.14)}
+.alarm-flash.lv2 .af-box span{color:#ffb48f}.alarm-flash.lv2 .af-box b{color:#fff0e6;text-shadow:0 0 11px rgba(255,106,42,.7)}
+.alarm-flash.lv3 .af-box{border-color:#ff2a45;box-shadow:0 0 32px rgba(255,42,69,.65),inset 0 0 18px rgba(255,42,69,.2);animation:alarmShake .28s linear 2}
+@keyframes hudAlarmPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.45)}}
+@keyframes alarmVignette{0%,100%{opacity:.68}50%{opacity:1}}
+@keyframes alarmBanner{0%{opacity:0;transform:scale(1.1)}10%{opacity:1;transform:scale(1)}72%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.98)}}
+@keyframes alarmShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion: reduce){
+  .hud-alarm.on,.battle-screen .alarm-vignette,.alarm-flash.lv3 .af-box{animation:none}
+}
 </style>
 </head>
 <body>
@@ -1167,11 +1196,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       </div>
       <div class="bhud-r2">
         <div class="statbar hp">
-          <div class="sl"><span>HP · 生命</span><b id="hudHp">100/100</b></div>
+          <div class="sl"><span>HP · 生命<em class="hud-alarm" id="hudAlarm"></em></span><b id="hudHp">20/20</b></div>
           <div class="track"><i id="hudHpBar" style="width:100%"></i><span class="sh hidden" id="hudShield">护盾 0</span></div>
         </div>
         <div class="statbar sp" id="hudSpWrap">
-          <div class="sl"><span>SP · 精神</span><b id="hudSp">80/80</b></div>
+          <div class="sl"><span>SP · 精神</span><b id="hudSp">20/20</b></div>
           <div class="track"><i id="hudSpBar" style="width:100%"></i></div>
         </div>
       </div>
@@ -1213,6 +1242,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <div class="hand-hint">点击卡牌作答 · 答对全额生效 · 答错 40% 并遭反击 · AP 耗尽必须结束回合</div>
     </div>
 
+    <div class="alarm-vignette" aria-hidden="true"></div>
+    <div class="alarm-flash" id="alarmFlash" aria-hidden="true">
+      <div class="af-box"><span>CONTAINMENT ALERT</span><b id="alarmFlashTxt">1级警报</b><small id="alarmFlashSub">生命值 ≤ 60%</small></div>
+    </div>
     <div class="q-layer hidden" id="qLayer" aria-live="polite"></div>
   </section>
 
@@ -1582,7 +1615,7 @@ function enemyStats(ab, day){
 /* ===== 脑叶词典：收容战线 · 核心层 ===== */
 const VOCAB = window.VOCAB;
 const SAVE_KEY = 'lobotomy_lexicon_save_v3';
-const APP_VERSION = '2.2.0';
+const APP_VERSION = '2.3.0';
 
 /* ---------- 词库运行时 ---------- */
 const WORDS = VOCAB.WORDS.map((a,i)=>({ i, w:a[0], p:a[1], z:a[2], d:a[3], b:!!a[4] }));
@@ -1743,50 +1776,337 @@ function redactedPortrait(seed=0){
 </svg>`;
 }
 
-/* ---------- WebAudio 合成音效（零依赖） ---------- */
-let AC = null;
+/* ---------- WebAudio 合成音频引擎：背景音乐 + 全事件音效（零外链、单文件可用） ---------- */
+let AC = null, audioMaster = null, sfxBus = null, noiseBuffer = null;
+let musicState = null;
+let sfxHistory = [];
+const sfxLastAt = {};
+function musicEnabled(){ return !(S && S.save && S.save.settings && S.save.settings.music === false); }
+function sfxEnabled(){ return !!(S && S.save && S.save.settings && S.save.settings.sound !== false); }
+
 function initAudio(){
   try{
-    if(!AC){ const Ctx = window.AudioContext || window.webkitAudioContext; if(!Ctx) return; AC = new Ctx(); }
-    if(AC.state === 'suspended') AC.resume();
+    if(!AC){
+      const Ctx = window.AudioContext || window.webkitAudioContext; if(!Ctx) return;
+      AC = new Ctx();
+      audioMaster = AC.createGain(); audioMaster.gain.value = 1.0;
+      try{
+        if(AC.createDynamicsCompressor){
+          const comp = AC.createDynamicsCompressor();
+          comp.threshold.value = -16; comp.knee.value = 14; comp.ratio.value = 6;
+          comp.attack.value = 0.003; comp.release.value = 0.2;
+          audioMaster.connect(comp); comp.connect(AC.destination);
+        } else audioMaster.connect(AC.destination);
+      }catch(e){ audioMaster.connect(AC.destination); }
+      sfxBus = AC.createGain(); sfxBus.gain.value = 1.0; sfxBus.connect(audioMaster);
+      const len = Math.max(1, Math.floor(AC.sampleRate * 1.2));
+      noiseBuffer = AC.createBuffer(1, len, AC.sampleRate);
+      const nd = noiseBuffer.getChannelData(0);
+      for(let i=0;i<len;i++) nd[i] = Math.random() * 2 - 1;
+    }
+    if(AC.state === 'suspended'){ const p = AC.resume(); if(p && p.catch) p.catch(()=>{}); }
+    syncMusic();
   }catch(e){}
 }
-function tone(freq, dur, type='sine', vol=0.04, delay=0, slideTo=null){
-  if(!AC) return;
+
+function midiHz(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+
+function toneAt(bus, freq, when, dur, type='sine', vol=0.04, slideTo=null, opts={}){
+  if(!AC || !bus) return;
   try{
-    const t0 = AC.currentTime + Math.max(0,delay);
     const o = AC.createOscillator(), g = AC.createGain();
-    o.type = type; o.frequency.setValueAtTime(freq, t0);
-    if(slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20,slideTo), t0+dur);
-    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(Math.max(0.0002,vol), t0+0.008); g.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
-    o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0+dur+0.03);
+    o.type = type;
+    o.frequency.setValueAtTime(Math.max(20, freq), when);
+    if(slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), when + dur);
+    if(opts.detune) o.detune.setValueAtTime(opts.detune, when);
+    const atk = Math.min(opts.attack != null ? opts.attack : 0.008, dur * 0.4);
+    const rel = Math.min(opts.release != null ? opts.release : 0.06, dur * 0.45);
+    const peak = Math.max(0.0002, vol);
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.linearRampToValueAtTime(peak, when + atk);
+    g.gain.setValueAtTime(peak, when + dur - rel);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+    if(opts.filter){
+      const f = AC.createBiquadFilter();
+      f.type = opts.filter; f.frequency.setValueAtTime(opts.cutoff || 1000, when);
+      if(opts.cutoffTo) f.frequency.exponentialRampToValueAtTime(Math.max(20, opts.cutoffTo), when + dur);
+      f.Q.value = opts.q || 0.8;
+      o.connect(g); g.connect(f); f.connect(bus);
+    } else { o.connect(g); g.connect(bus); }
+    o.start(when); o.stop(when + dur + 0.04);
   }catch(e){}
 }
-function noiseBurst(dur=0.08, vol=0.05, delay=0){
-  if(!AC) return;
+
+function noiseAt(bus, when, dur, vol=0.04, opts={}){
+  if(!AC || !bus || !noiseBuffer) return;
   try{
-    const t0 = AC.currentTime + Math.max(0,delay);
-    const len = Math.max(1, Math.floor(AC.sampleRate * dur));
-    const buf = AC.createBuffer(1, len, AC.sampleRate), data = buf.getChannelData(0);
-    for(let i=0;i<len;i++) data[i] = (Math.random()*2-1) * (1 - i/len);
-    const src = AC.createBufferSource(), g = AC.createGain(), f = AC.createBiquadFilter();
-    f.type='lowpass'; f.frequency.value=1800; g.gain.value=vol;
-    src.buffer=buf; src.connect(f); f.connect(g); g.connect(AC.destination); src.start(t0);
+    const src = AC.createBufferSource(); src.buffer = noiseBuffer; src.loop = true;
+    if(opts.rate) src.playbackRate.value = opts.rate;
+    const f = AC.createBiquadFilter();
+    f.type = opts.type || 'highpass'; f.frequency.setValueAtTime(opts.freq || 3000, when);
+    if(opts.freqTo) f.frequency.exponentialRampToValueAtTime(Math.max(20, opts.freqTo), when + dur);
+    f.Q.value = opts.q || 0.7;
+    const g = AC.createGain();
+    const atk = Math.min(opts.attack != null ? opts.attack : 0.004, dur * 0.4);
+    const rel = Math.min(opts.release != null ? opts.release : 0.05, dur * 0.45);
+    const peak = Math.max(0.0002, vol);
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.linearRampToValueAtTime(peak, when + atk);
+    g.gain.setValueAtTime(peak, when + dur - rel);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+    src.connect(f); f.connect(g); g.connect(bus);
+    src.start(when, Math.random() * 0.8); src.stop(when + dur + 0.04);
   }catch(e){}
 }
-function sfx(name){
-  if(!S.save || !S.save.settings || !S.save.settings.sound) return;
-  initAudio(); if(!AC) return;
+
+function tone(freq, dur, type='sine', vol=0.04, delay=0, slideTo=null, when=null, bus=null, opts={}){
+  const b = bus || sfxBus; if(!AC || !b) return;
+  toneAt(b, freq, when != null ? when : AC.currentTime + Math.max(0, delay), dur, type, vol, slideTo, opts);
+}
+function noiseBurst(dur=0.08, vol=0.05, delay=0, opts={}, when=null, bus=null){
+  const b = bus || sfxBus; if(!AC || !b) return;
+  noiseAt(b, when != null ? when : AC.currentTime + Math.max(0, delay), dur, vol, opts);
+}
+
+/* ---------- 背景音乐：纯 WebAudio 实时合成（标题 / 收容所 / 战斗 / 终章） ---------- */
+const MUSIC_CHORDS = [
+  [50, 53, 57, 62],
+  [46, 50, 53, 58],
+  [43, 46, 50, 55],
+  [45, 50, 52, 57]
+];
+const MUSIC_ROOTS = [38, 34, 31, 33];
+const MUSIC_BATTLE_ARP = [74,0,69,0,65,69,74,0, 70,0,74,0,77,74,70,0, 67,0,74,0,70,74,77,0, 76,0,72,0,69,72,76,79];
+const MUSIC_DEFS = {
+  title:  { bpm: 56, vol: 0.50 },
+  hub:    { bpm: 84, vol: 0.45 },
+  battle: { bpm: 108, vol: 0.48 },
+  ending: { bpm: 64, vol: 0.52 }
+};
+
+function musicStep(mode, step, t, stepDur, bus, st){
+  const bar = Math.floor(step / 8) % 4, local = step % 8;
+  const chord = MUSIC_CHORDS[bar], root = MUSIC_ROOTS[bar];
+  if(mode === 'title' || mode === 'ending'){
+    if(local === 0){
+      chord.forEach((m,i)=>tone(midiHz(m), stepDur * 8 * 1.04, 'triangle', 0.03 / (0.5 + i * 0.28), 0, null, t, bus, {attack: stepDur * 1.2, release: stepDur * 2.2, filter:'lowpass', cutoff: 620 + i * 120}));
+      tone(midiHz(root), stepDur * 8, 'sine', 0.085, 0, null, t, bus, {attack: 0.4, release: stepDur * 1.6});
+      if(mode === 'ending') tone(midiHz(chord[3] + 12), stepDur * 6, 'sine', 0.024, 0, null, t, bus, {attack: stepDur * 1.5, release: stepDur * 2.5});
+      noiseBurst(stepDur * 5, 0.012, 0, {type:'bandpass', freq: 420, freqTo: 1400, q: 0.7, attack: stepDur * 1.6}, t, bus);
+    }
+    if(local === 2 || local === 6){
+      const pair = [[74,69],[70,65],[67,62],[64,69]][bar];
+      const m = pair[local === 2 ? 0 : 1] + (mode === 'ending' ? 12 : 0);
+      tone(midiHz(m), stepDur * 2.2, 'sine', 0.052, 0, null, t, bus, {attack: 0.012, release: stepDur * 1.8, filter:'lowpass', cutoff: 2400});
+      tone(midiHz(m + 12), stepDur * 1.2, 'triangle', 0.012, 0, null, t, bus, {attack: 0.01, release: stepDur});
+    }
+    if(mode === 'ending' && local === 4) tone(midiHz(chord[1] + 24), stepDur * 1.6, 'sine', 0.022, 0, null, t, bus, {attack: 0.02, release: stepDur * 1.4});
+    return;
+  }
+  if(mode === 'hub'){
+    if(local === 0){
+      chord.slice(0,3).forEach((m,i)=>tone(midiHz(m), stepDur * 8, 'triangle', 0.022 / (0.5 + i * 0.3), 0, null, t, bus, {attack: stepDur, release: stepDur * 1.8, filter:'lowpass', cutoff: 620 + i * 100}));
+      tone(midiHz(root), stepDur * 8, 'sine', 0.06, 0, null, t, bus, {attack: 0.35, release: stepDur * 1.4});
+    }
+    if(local === 0 || local === 3 || local === 6){
+      tone(midiHz(root + 12), stepDur * 0.8, 'triangle', local === 0 ? 0.075 : 0.05, 0, null, t, bus, {attack: 0.006, release: stepDur * 0.45, filter:'lowpass', cutoff: 420, q: 1.5});
+    }
+    if(local === 1 || local === 5) noiseBurst(0.022, 0.018, 0, {type:'highpass', freq: 5200}, t, bus);
+    if(local === 4){
+      noiseBurst(0.06, 0.026, 0, {type:'bandpass', freq: 950, q: 0.9}, t, bus);
+      tone(180, 0.07, 'square', 0.022, 0, null, t, bus, {filter:'lowpass', cutoff: 650});
+    }
+    if(local === 0 || local === 4){
+      const m = chord[local === 0 ? 0 : 2] + 12;
+      tone(midiHz(m), stepDur * 1.5, 'triangle', 0.03, 0, null, t, bus, {attack: 0.02, release: stepDur * 1.1});
+      tone(midiHz(m + 7), stepDur * 0.9, 'sine', 0.016, 0, null, t, bus, {attack: 0.02, release: stepDur * 0.8});
+    }
+    if(local === 2 || local === 6) tone(midiHz(chord[3] + 12), stepDur * 1.1, 'sine', 0.018, 0, null, t, bus, {attack: 0.02, release: stepDur * 0.9});
+    return;
+  }
+  if(mode === 'battle'){
+    const inten = st.intensity || 0;
+    if(local === 0 || local === 4 || (inten >= 1 && local === 3)) tone(135, 0.2, 'sine', local === 0 ? 0.16 : 0.12, 0, 42, t, bus, {attack: 0.003, release: 0.1});
+    if(local === 2 || local === 6){
+      noiseBurst(0.09, 0.055, 0, {type:'bandpass', freq: 1700, q: 0.8}, t, bus);
+      tone(190, 0.07, 'triangle', 0.03, 0, 120, t, bus, {attack: 0.002, release: 0.04});
+    }
+    if(local % 2 === 1 || inten >= 2) noiseBurst(inten >= 3 ? 0.022 : 0.028, inten >= 2 ? 0.022 : 0.017, 0, {type:'highpass', freq: 6200}, t, bus);
+    const bassPat = [1,0,1,1,1,0,1,1];
+    if(bassPat[local]){
+      const oct = (local === 3 || local === 7) ? 12 : 0;
+      tone(midiHz(root + 12 + oct), stepDur * 0.62, 'sawtooth', 0.045, 0, null, t, bus, {attack: 0.004, release: stepDur * 0.3, filter:'lowpass', cutoff: 520 + Math.min(3, inten) * 80, q: 1.8});
+    }
+    const m = MUSIC_BATTLE_ARP[step % MUSIC_BATTLE_ARP.length];
+    if(m){
+      tone(midiHz(m), stepDur * 0.9, 'square', 0.024, 0, null, t, bus, {attack: 0.008, release: stepDur * 0.55, filter:'lowpass', cutoff: 1800, q: 1.2});
+      if(inten >= 1) tone(midiHz(m + 12), stepDur * 0.5, 'triangle', 0.012, 0, null, t, bus, {attack: 0.006, release: stepDur * 0.4});
+    }
+    if(local === 0){
+      chord.slice(0,3).forEach((cm,i)=>tone(midiHz(cm), stepDur * 8, 'triangle', 0.016 / (0.5 + i * 0.3), 0, null, t, bus, {attack: stepDur * 1.6, release: stepDur * 2.0, filter:'lowpass', cutoff: 500 + i * 90}));
+      if(inten >= 3) tone(midiHz(root + 30), stepDur * 7, 'sawtooth', 0.014, 0, null, t, bus, {attack: stepDur * 2, release: stepDur * 2, filter:'lowpass', cutoff: 900});
+    }
+    if(inten >= 2 && local === 4) tone(midiHz(root + 36), stepDur * 0.5, 'square', 0.016, 0, null, t, bus, {attack: 0.004, release: stepDur * 0.3, filter:'highpass', cutoff: 400});
+  }
+}
+
+function musicTick(){
+  if(!AC || !musicState) return;
+  const st = musicState;
+  if(AC.state === 'suspended') return;
+  const ctx = AC;
+  const bpm = st.def.bpm + (st.mode === 'battle' ? (st.stage || 0) * 8 : 0);
+  const stepDur = 60 / bpm / 2;
+  if(st.nextTime < ctx.currentTime - 0.12) st.nextTime = ctx.currentTime + 0.05;
+  let guard = 0;
+  while(st.nextTime < ctx.currentTime + 0.28 && guard++ < 8){
+    musicStep(st.mode, st.step, st.nextTime, stepDur, st.bus, st);
+    st.step = (st.step + 1) % 32;
+    st.nextTime += stepDur;
+  }
+}
+function startMusic(mode, opts={}){
+  if(!AC || !audioMaster) return;
+  const def = MUSIC_DEFS[mode]; if(!def) return;
+  if(musicState && musicState.mode === mode){
+    musicState.stage = opts.stage || 0;
+    musicState.intensity = opts.intensity || 0;
+    return;
+  }
+  stopMusic(0.3);
+  const bus = AC.createGain();
+  const vol = def.vol * (opts.volume != null ? opts.volume : 1);
+  const now = AC.currentTime;
+  bus.gain.setValueAtTime(0.0001, now);
+  bus.gain.linearRampToValueAtTime(Math.max(0.0001, vol), now + 0.8);
+  bus.connect(audioMaster);
+  musicState = { mode, bus, vol, stage: opts.stage || 0, intensity: opts.intensity || 0, step: 0, nextTime: now + 0.06, def, timer: null };
+  musicState.timer = setInterval(musicTick, 90);
+  musicTick();
+}
+function stopMusic(fade=0.25){
+  if(!musicState) return;
+  const old = musicState; musicState = null;
+  if(old.timer) clearInterval(old.timer);
+  if(AC){
+    try{
+      const now = AC.currentTime;
+      old.bus.gain.cancelScheduledValues(now);
+      old.bus.gain.setValueAtTime(Math.max(0.0001, old.bus.gain.value), now);
+      old.bus.gain.linearRampToValueAtTime(0.0001, now + Math.max(0.05, fade));
+      setTimeout(()=>{ try{ old.bus.disconnect(); }catch(e){} }, (Math.max(0.05, fade) + 0.35) * 1000);
+    }catch(e){ try{ old.bus.disconnect(); }catch(_){} }
+  }
+}
+function syncMusic(){
+  if(!AC) return;
+  if(!musicEnabled()){ stopMusic(0.2); return; }
+  let mode = 'title', stage = 0, intensity = 0;
+  if(S.modalKind === 'ending') mode = 'ending';
+  else if(S.screen === 'battle' && B){
+    stage = B.stage || 0;
+    if(B.phase === 'defeat' || S.modalKind === 'defeat') mode = 'title';
+    else if(B.phase === 'victory') mode = 'hub';
+    else mode = 'battle';
+    intensity = Math.min(3, (B.stage || 0) + (B.alarmLv || 0) + (B.panic ? 1 : 0));
+  } else if(S.screen === 'hub' || S.screen === 'battle') mode = 'hub';
+  startMusic(mode, {stage, intensity});
+}
+function duckMusic(scale=0.45, hold=0.35){
+  if(!AC || !musicState) return;
+  try{
+    const st = musicState, now = AC.currentTime, g = st.bus.gain, base = st.vol;
+    g.cancelScheduledValues(now);
+    g.setValueAtTime(Math.max(0.0001, g.value), now);
+    g.linearRampToValueAtTime(Math.max(0.0001, base * scale), now + 0.04);
+    g.setValueAtTime(Math.max(0.0001, base * scale), now + 0.04 + hold);
+    g.linearRampToValueAtTime(base, now + 0.04 + hold + 0.28);
+  }catch(e){}
+}
+function getAudioDebug(){
+  return {
+    hasAC: !!AC,
+    ctxState: AC ? AC.state : 'none',
+    musicOn: musicEnabled(),
+    soundOn: sfxEnabled(),
+    mode: musicState ? musicState.mode : null,
+    intensity: musicState ? musicState.intensity : 0,
+    steps: musicState ? musicState.step : 0,
+    alarmLv: (typeof B !== 'undefined' && B) ? (B.alarmLv || 0) : 0,
+    sfxLog: sfxHistory.slice(-16)
+  };
+}
+
+/* ---------- 全事件音效 ---------- */
+function sfx(name, delay=0){
+  if(!sfxEnabled()) return;
+  initAudio(); if(!AC || !sfxBus) return;
+  const nowMs = Date.now();
+  if(!delay){
+    if(sfxLastAt[name] && nowMs - sfxLastAt[name] < 30) return;
+    sfxLastAt[name] = nowMs;
+  }
+  if(sfxHistory.length > 60) sfxHistory.shift();
+  sfxHistory.push(name);
+  const T = (freq,dur,type='sine',vol=0.04,d=0,slideTo=null,opts={})=>tone(freq, dur, type, vol, Math.max(0, delay) + d, slideTo, null, null, opts);
+  const N = (dur,vol,d=0,opts={})=>noiseBurst(dur, vol, Math.max(0, delay) + d, opts);
   switch(name){
-    case 'click': tone(680,0.045,'square',0.022); tone(900,0.04,'square',0.018,0.035); break;
-    case 'ok': tone(660,0.08,'triangle',0.045); tone(880,0.09,'triangle',0.045,0.07); tone(1320,0.12,'sine',0.03,0.15); break;
-    case 'bad': tone(190,0.2,'sawtooth',0.045,0,90); tone(110,0.26,'square',0.035,0.08,70); break;
-    case 'hit': noiseBurst(0.09,0.055); tone(150,0.14,'sine',0.07,0,60); tone(560,0.05,'square',0.022); break;
-    case 'shield': tone(980,0.06,'sine',0.04); tone(1280,0.09,'sine',0.035,0.05); break;
-    case 'alarm': tone(840,0.13,'square',0.032); tone(620,0.14,'square',0.032,0.15); break;
-    case 'unlock': tone(523,0.09,'triangle',0.045); tone(659,0.09,'triangle',0.045,0.09); tone(784,0.12,'triangle',0.045,0.18); tone(1046,0.18,'sine',0.035,0.28); break;
-    case 'end': tone(440,0.1,'triangle',0.035); tone(330,0.16,'triangle',0.035,0.1); break;
-    case 'coin': tone(1320,0.06,'square',0.025); tone(1760,0.09,'square',0.025,0.05); break;
+    case 'click': T(720,0.035,'square',0.02); T(960,0.03,'square',0.014,0.028); break;
+    case 'back': T(560,0.04,'square',0.018); T(380,0.07,'square',0.016,0.035); break;
+    case 'toggle': T(620,0.05,'triangle',0.03); T(880,0.075,'triangle',0.028,0.045); break;
+    case 'ok': T(660,0.07,'triangle',0.045); T(880,0.08,'triangle',0.045,0.06); T(1320,0.12,'sine',0.03,0.13); N(0.05,0.012,0.13,{type:'highpass',freq:4000}); break;
+    case 'bad': T(190,0.18,'sawtooth',0.045,0,95); T(120,0.24,'square',0.035,0.07,70); N(0.12,0.03,0,{type:'lowpass',freq:500}); break;
+    case 'combo': T(1046,0.05,'triangle',0.028); T(1318,0.06,'triangle',0.026,0.04); T(1568,0.08,'sine',0.022,0.08); break;
+    case 'card': N(0.09,0.03,0,{type:'bandpass',freq:1400,freqTo:3200,q:0.8}); T(420,0.05,'triangle',0.022); break;
+    case 'draw': N(0.045,0.018,0,{type:'highpass',freq:3500}); T(880,0.028,'sine',0.018); break;
+    case 'shuffle': N(0.16,0.035,0,{type:'bandpass',freq:2200,freqTo:900,q:1.2}); break;
+    case 'question': T(990,0.05,'triangle',0.032); T(1480,0.065,'sine',0.024,0.045); break;
+    case 'tick': T(1200,0.028,'square',0.018); break;
+    case 'timeout': T(300,0.18,'square',0.042,0,160); T(170,0.26,'sawtooth',0.035,0.08,90); break;
+    case 'attack': N(0.09,0.05,0,{type:'bandpass',freq:900,freqTo:2800,q:0.8}); T(520,0.07,'sawtooth',0.024,0,260); break;
+    case 'attack_heavy': N(0.16,0.065,0,{type:'bandpass',freq:600,freqTo:2000,q:0.7}); T(300,0.14,'sawtooth',0.035,0,120); T(700,0.06,'square',0.02,0.02); break;
+    case 'enemy_hurt': T(120,0.1,'sine',0.06,0,55); N(0.07,0.04,0,{type:'lowpass',freq:1200}); break;
+    case 'enemy_die': T(220,0.5,'sawtooth',0.045,0,55); N(0.3,0.06,0,{type:'lowpass',freq:900,freqTo:180}); T(880,0.2,'sine',0.026,0.12,1320); break;
+    case 'hit_red': N(0.13,0.07,0,{type:'bandpass',freq:2400,freqTo:600,q:0.9}); T(170,0.16,'sine',0.08,0,55); T(720,0.04,'square',0.025); break;
+    case 'hit_white': T(1480,0.3,'sine',0.04,0,980); T(1760,0.28,'sine',0.026,0.02,1120); T(2200,0.18,'sine',0.018,0.05,1600); N(0.08,0.02,0,{type:'highpass',freq:2500}); break;
+    case 'hit_black': T(110,0.34,'sawtooth',0.06,0,42); N(0.24,0.05,0,{type:'lowpass',freq:700,freqTo:180}); T(330,0.18,'square',0.022,0.02,120); break;
+    case 'hit_pale': T(880,0.42,'sine',0.045,0,220); T(440,0.5,'sine',0.04,0.05,110); N(0.24,0.026,0,{type:'bandpass',freq:1200,freqTo:300,q:0.7}); T(60,0.3,'sine',0.06,0.08,35); break;
+    case 'hit': N(0.09,0.055); T(150,0.14,'sine',0.07,0,60); T(560,0.05,'square',0.022); break;
+    case 'shield': T(980,0.06,'sine',0.04); T(1280,0.09,'sine',0.035,0.05); T(1760,0.08,'sine',0.018,0.09); break;
+    case 'shield_break': N(0.18,0.06,0,{type:'highpass',freq:1800,freqTo:5200}); T(320,0.22,'triangle',0.036,0,90); break;
+    case 'counter': T(880,0.07,'square',0.036); T(660,0.09,'square',0.036,0.08); T(330,0.16,'sawtooth',0.045,0.16,140); break;
+    case 'heal': T(660,0.1,'sine',0.035); T(880,0.12,'sine',0.032,0.08); T(1100,0.16,'sine',0.024,0.16); break;
+    case 'sp_heal': T(520,0.08,'triangle',0.035); T(780,0.1,'triangle',0.035,0.07); T(1040,0.14,'sine',0.03,0.14); break;
+    case 'buff': T(440,0.07,'triangle',0.036); T(660,0.08,'triangle',0.036,0.06); T(990,0.12,'sawtooth',0.018,0.12,1320); break;
+    case 'debuff': T(330,0.1,'sawtooth',0.036,0,240); T(220,0.16,'sawtooth',0.03,0.07,140); break;
+    case 'endturn': T(640,0.045,'square',0.026); T(420,0.09,'triangle',0.03,0.04,300); N(0.16,0.024,0.04,{type:'bandpass',freq:1800,freqTo:500,q:0.8}); break;
+    case 'enter': T(620,0.22,'sawtooth',0.04,0,320); T(460,0.26,'sawtooth',0.036,0.22,240); N(0.35,0.025,0,{type:'bandpass',freq:700,freqTo:300,q:0.8}); break;
+    case 'alarm': T(840,0.13,'square',0.032); T(620,0.14,'square',0.032,0.15); break;
+    case 'alarm1':
+      for(let i=0;i<2;i++){ T(520,0.18,'square',0.028,i*0.42); T(390,0.2,'square',0.028,i*0.42+0.2); }
+      break;
+    case 'alarm2':
+      for(let i=0;i<3;i++){ T(700,0.13,'square',0.034,i*0.28); T(520,0.14,'square',0.034,i*0.28+0.15); }
+      break;
+    case 'alarm3':
+      for(let i=0;i<4;i++){ T(940,0.17,'sawtooth',0.04,i*0.26,760); T(700,0.18,'square',0.036,i*0.26+0.14,520); if(i%2===0) T(70,0.22,'sine',0.06,i*0.26); }
+      N(0.5,0.024,0,{type:'bandpass',freq:1600,q:0.7});
+      break;
+    case 'panic': T(1040,0.35,'sawtooth',0.042,0,520); T(520,0.5,'sawtooth',0.04,0.18,130); T(80,0.4,'sine',0.07,0.05); N(0.25,0.035,0,{type:'bandpass',freq:1900,q:0.6}); break;
+    case 'unlock': T(523,0.09,'triangle',0.045); T(659,0.09,'triangle',0.045,0.09); T(784,0.12,'triangle',0.045,0.18); T(1046,0.18,'sine',0.035,0.28); N(0.12,0.014,0.28,{type:'highpass',freq:5000}); break;
+    case 'research': T(880,0.06,'square',0.028); T(1320,0.08,'square',0.026,0.05); T(1760,0.14,'triangle',0.03,0.13); N(0.16,0.02,0,{type:'bandpass',freq:2600,freqTo:900,q:1.2}); break;
+    case 'equip': N(0.06,0.03,0,{type:'bandpass',freq:2200,q:1.5}); T(520,0.05,'square',0.03); T(780,0.1,'triangle',0.028,0.04); break;
+    case 'levelup': [523,659,784,1046,1318].forEach((f,i)=>T(f,0.11,'triangle',0.04,i*0.075)); T(1568,0.2,'sine',0.025,0.36); break;
+    case 'result': T(587,0.16,'triangle',0.038); T(698,0.16,'triangle',0.036,0.1); T(880,0.22,'triangle',0.038,0.2); T(1174,0.3,'sine',0.028,0.32); break;
+    case 'victory': T(587,0.16,'triangle',0.04); T(740,0.16,'triangle',0.038,0.12); T(880,0.18,'triangle',0.04,0.24); T(1174,0.4,'sine',0.035,0.38); N(0.4,0.02,0.38,{type:'highpass',freq:4200}); break;
+    case 'defeat': T(220,0.35,'sawtooth',0.05,0,110); T(165,0.4,'sawtooth',0.045,0.28,82); T(110,0.6,'square',0.045,0.58,55); N(0.5,0.04,0.58,{type:'lowpass',freq:600}); break;
+    case 'end': T(440,0.1,'triangle',0.035); T(330,0.16,'triangle',0.035,0.1); N(0.18,0.02,0,{type:'bandpass',freq:900,freqTo:300,q:0.8}); break;
+    case 'day': T(523,0.12,'triangle',0.032); T(659,0.12,'triangle',0.032,0.1); T(784,0.16,'sine',0.026,0.2); break;
+    case 'chapter': T(392,0.3,'sawtooth',0.03,0,196); T(523,0.26,'triangle',0.036,0.12); T(659,0.26,'triangle',0.036,0.24); T(784,0.5,'triangle',0.038,0.36); N(0.5,0.02,0.36,{type:'bandpass',freq:1200,freqTo:4000,q:0.7}); break;
+    case 'ending': [294,440,587,698,880,1174].forEach((f,i)=>T(f,0.5,'sine',0.032,i*0.1)); T(1479,0.7,'sine',0.022,0.5); break;
+    case 'pause': T(520,0.07,'triangle',0.035); T(390,0.1,'triangle',0.03,0.06); break;
+    case 'resume': T(390,0.07,'triangle',0.03); T(520,0.09,'triangle',0.035,0.06); break;
+    case 'coin': T(1320,0.06,'square',0.025); T(1760,0.09,'square',0.025,0.05); break;
   }
 }
 
@@ -1799,7 +2119,7 @@ function newSave(){
     collection:{ ...BASE_COLLECTION }, deck:[ ...BASE_DECK ],
     wrong:{}, daily:{ slots:3, cleared:0, offered:null, history:[] },
     stats:{ works:0, wins:0, fails:0, questions:0, correct:0, bestCombo:0, rdTotal:0, obsTotal:0, daysEnded:0, unlocks:0, growHp:0, growSp:0 },
-    settings:{ sound:true }, createdAt:Date.now(), updatedAt:Date.now()
+    settings:{ sound:true, music:true }, createdAt:Date.now(), updatedAt:Date.now()
   };
 }
 function calcLv(obs){ let lv=1; for(let i=0;i<OBS_THRESHOLDS.length;i++){ if(obs >= OBS_THRESHOLDS[i]) lv=i+1; } return lv; }
@@ -1913,7 +2233,7 @@ function normalizeSave(raw){
   const rawHasGrowSp = raw.stats && typeof raw.stats.growSp === 'number' && Number.isFinite(raw.stats.growSp);
   if(!rawHasGrowHp) ns.stats.growHp = ns.stats.works * LEGACY_WORK_HP_GAIN;
   if(!rawHasGrowSp) ns.stats.growSp = ns.stats.works * LEGACY_WORK_SP_GAIN;
-  ns.settings = { sound: !(raw.settings && raw.settings.sound === false) };
+  ns.settings = { sound: !(raw.settings && raw.settings.sound === false), music: !(raw.settings && raw.settings.music === false) };
   ns.createdAt = Number(raw.createdAt) || Date.now();
   ns.updatedAt = Date.now();
   return ns;
@@ -2406,6 +2726,7 @@ function switchScreen(name){
     if(el) el.classList.toggle('active', n === name);
   }
   S.screen = name;
+  syncMusic();
 }
 function riskTag(ab, solid=false){
   const R = RISKS[ab.risk];
@@ -2634,10 +2955,12 @@ function modalShell({ title, sub='', body='', foot='', cls='', dismissible=true 
 function closeModalDom(){
   const root = $('#modalRoot'); if(root){ root.innerHTML=''; root.classList.remove('on'); }
   S.modalKind = null; S.modalArg = null; S.modalDismissible = true;
+  syncMusic();
 }
 function openModal(kind, arg=null){
   S.modalKind = kind; S.modalArg = arg;
   renderModal(false);
+  syncMusic();
 }
 function renderModal(preserve=false){
   const root = $('#modalRoot'); if(!root) return;
@@ -2702,14 +3025,14 @@ Game.closeModal = function(){
   if(!S.modalKind) return;
   if(['result','defeat','ending','midway','confirm'].includes(S.modalKind)){ return; }
   if(S.modalKind === 'pause'){ Game.resume(); return; }
-  closeModalDom();
+  closeModalDom(); sfx('back');
 };
 Game.backdropClose = function(){
   if(!S.modalKind) return;
   if(['result','defeat','ending','midway'].includes(S.modalKind)) return;
   if(S.modalKind === 'confirm'){ Game.confirmChoice(false); return; }
   if(S.modalKind === 'pause'){ Game.resume(); return; }
-  closeModalDom();
+  closeModalDom(); sfx('back');
 };
 Game.openDossier = function(abId){ if(!AB_BY_ID[abId]) return; openModal('dossier', abId); };
 Game.openOfferedDossier = function(ci){
@@ -2906,7 +3229,7 @@ Game.research = function(abId, kind){
     if(!S.save.inventory.armors.includes(ab.armor.id)) S.save.inventory.armors.push(ab.armor.id);
     S.save.equip.armor = ab.armor.id; msg = '已入库并自动装备';
   }
-  saveGame(); sfx('unlock');
+  saveGame(); sfx('research');
   if(S.screen === 'hub') renderHub();
   renderModal(true);
   toast(`${ab.name} · ${kind==='card'?ab.sig.name:kind==='weapon'?ab.weapon.name:ab.armor.name} 研发完成：${msg}`, 'ok');
@@ -3021,8 +3344,8 @@ function loadoutBody(){
   return h;
 }
 Game.setLoadoutTab = function(tab){ S.ui.loadoutTab = tab === 'deck' ? 'deck' : 'equip'; renderModal(false); };
-Game.equipWeapon = function(id){ if(!S.save || !S.save.inventory.weapons.includes(id)) return; S.save.equip.weapon = id; saveGame(); sfx('click'); renderModal(true); };
-Game.equipArmor = function(id){ if(!S.save || !S.save.inventory.armors.includes(id)) return; S.save.equip.armor = id; saveGame(); sfx('click'); renderModal(true); };
+Game.equipWeapon = function(id){ if(!S.save || !S.save.inventory.weapons.includes(id)) return; S.save.equip.weapon = id; saveGame(); sfx('equip'); renderModal(true); };
+Game.equipArmor = function(id){ if(!S.save || !S.save.inventory.armors.includes(id)) return; S.save.equip.armor = id; saveGame(); sfx('equip'); renderModal(true); };
 Game.toggleAcc = function(accId){
   if(!S.save) return;
   const accs = ownedAccessories(S.save);
@@ -3031,7 +3354,7 @@ Game.toggleAcc = function(accId){
   const idx = list.indexOf(accId);
   if(idx >= 0) list.splice(idx,1);
   else { if(list.length >= 3){ toast('最多只能装备 3 件饰品','bad'); return; } list.push(accId); }
-  saveGame(); sfx('click'); renderModal(true);
+  saveGame(); sfx('equip'); renderModal(true);
 };
 Game.deckAdd = function(id){
   if(!S.save || !CARDS[id]) return;
@@ -3105,7 +3428,8 @@ function dataBody(){
   </div>`;
   h += `<div class="data-box"><h4>接口 · 设置</h4>
     <p>浏览器控制台可使用 <code>LexiconAPI.exportSave()</code>、<code>LexiconAPI.importSave(json)</code>、<code>LexiconAPI.exportWrongBook()</code>、<code>LexiconAPI.importWrongBook(json)</code>、<code>LexiconAPI.getStats()</code>。所有函数返回 JSON 字符串或统计对象，导入接口失败时抛出错误。</p>
-    ${has ? `<div class="toggle-row"><button class="switch ${S.save.settings.sound?'on':''}" onclick="Game.toggleSound()" aria-label="音效开关"></button><span>合成音效（WebAudio，零外链资源）</span></div>` : ''}
+    ${has ? `<div class="toggle-row"><button class="switch ${S.save.settings.sound?'on':''}" onclick="Game.toggleSound()" aria-label="音效开关"></button><span>事件音效（WebAudio 合成，零外链资源）</span></div>
+    <div class="toggle-row"><button class="switch ${S.save.settings.music!==false?'on':''}" onclick="Game.toggleMusic()" aria-label="背景音乐开关"></button><span>背景音乐（标题 / 收容所 / 战斗 / 终章实时编曲）</span></div>` : ''}
     <div class="data-actions" style="margin-top:7px">
       ${has ? `<button class="btn" onclick="Game.toTitle()">保存并返回标题</button>` : ''}
       ${has ? `<button class="btn btn-danger" onclick="Game.resetAll()">重置全部进度</button>` : ''}
@@ -3219,10 +3543,20 @@ Game.handleImportFile = async function(ev){
 };
 Game.toggleSound = function(){
   if(!S.save) return;
+  if(!S.save.settings) S.save.settings = { sound:true, music:true };
   S.save.settings.sound = !S.save.settings.sound; saveGame();
   if(S.save.settings.sound){ initAudio(); sfx('ok'); }
   renderModal(true); if(S.screen==='hub') renderHub();
   toast(S.save.settings.sound?'音效已开启':'音效已静音');
+};
+Game.toggleMusic = function(){
+  if(!S.save) return;
+  if(!S.save.settings) S.save.settings = { sound:true, music:true };
+  S.save.settings.music = !(S.save.settings.music !== false); saveGame();
+  if(S.save.settings.music){ initAudio(); sfx('toggle'); }
+  syncMusic();
+  renderModal(true); if(S.screen==='hub') renderHub();
+  toast(S.save.settings.music?'背景音乐已开启':'背景音乐已关闭');
 };
 Game.toTitle = function(){ closeModalDom(); if(S.save) saveGame(); S.screen='title'; switchScreen('title'); renderTitle(); };
 Game.resetAll = async function(){
@@ -3257,6 +3591,7 @@ function helpBody(){
     <p style="margin-top:6px">承伤公式：<code>原始伤害 × 护甲四色倍率 × 等级压制倍率 × (1 + 易伤 − 削弱) × (1 − 减伤)</code>。等级压制：攻击者等级高于防御者时伤害放大，低于防御者时衰减（ZAYIN 武器打 ALEPH 仅 ×0.4，ALEPH 武器打 ZAYIN ×2.0）；异想体攻击同样按你的护甲等级压制。穿错护甲打高危异想体会被倍率惩罚。</p>
     <h4>◆ HP / SP 与恐慌</h4>
     <p>每场工作开始时 HP / SP 回满。护盾可吸收 RED / WHITE / BLACK 伤害，PALE 伤害穿透护盾。<b>SP 归零立即进入恐慌</b>：本回合剩余 AP 清零、手牌锁定；下回合 AP 上限 -1（变为 2），SP 仅恢复至最大值的 25%。HP 归零则收容失败。员工开局只有 20 最大 HP / 20 最大 SP；每完成 1 次<b>成功收容工作</b>，按该异想体<b>主伤害类型</b>定向成长：<b style="color:#9fe8ff">WHITE</b> → 最大 SP +${WORK_SP_GAIN}；<b style="color:#ff3550">RED / PALE</b> → 最大 HP +${WORK_HP_GAIN}；<b style="color:#b26bff">BLACK</b> → 最大 HP +${WORK_BLACK_HP_GAIN} 且最大 SP +${WORK_BLACK_SP_GAIN}（失败 / 放弃不计）。主伤害类型可在观察 Lv.3 档案中确认——想补 HP 就回炉 RED / PALE 异想体，想补 SP 就回炉 WHITE 异想体；饰品与护甲可额外加成。</p>
+    <div class="unlock-toast" style="border-left-color:#ff6a2a;background:rgba(255,90,20,.07);color:#ffd7c4"><b style="color:#ff8a52">生命值分级警报 · 1–3 级</b><br>战斗中 HP 降至最大值的 <b>≤60%</b> 触发 <b>1 级警报</b>（黄色警示边 + 双音警报）；<b>≤30%</b> 触发 <b>2 级警报</b>（橙色警示边 + 三连急促警报）；<b>≤10%</b> 触发 <b>3 级警报</b>（红色警示边 + 屏幕震动 + 高音警报）。警报触发会压低背景音乐并闪出警告横幅；回血后警报自动降级解除。<br>标题 / 收容所 / 战斗 / 终章均有实时合成的背景音乐，战斗会随异化阶段、恐慌与警报等级加强配乐。可在“数据 / 设置”中分别开关背景音乐与事件音效。</div>
     <h4>◆ 观察等级 Lv.1 → Lv.5</h4>
     <ul>
       <li><b>Lv.1</b>：名字、编号、难易程度 / 风险等级（ZAYIN / TETH / HE / WAW / ALEPH）。</li>
@@ -3399,7 +3734,7 @@ Game.endDay = function(){
     chapterBonus = CHAPTERS[chapterIdx].bonus;
     S.save.rd += chapterBonus;
   }
-  resetDaily(); saveGame(); S.ui.hubScroll = 0; renderHub(); sfx('end');
+  resetDaily(); saveGame(); S.ui.hubScroll = 0; renderHub(); sfx('end'); sfx('day', 0.28);
   if(d === 16) openModal('milestone', { kind:'manic', day:d });
   else if(d === 36) openModal('milestone', { kind:'erosion', day:d });
   else if(d === 30) openModal('milestone', { kind:'aleph', day:d });
@@ -3410,6 +3745,67 @@ Game.endDay = function(){
 let qTimer = 0;
 let qFeedbackTimer = 0;
 let enemyTimer = 0;
+let alarmFlashTimer = 0;
+
+/* ---------- HP 分级警报：≤60% 1级 / ≤30% 2级 / ≤10% 3级 ---------- */
+const ALARM_LEVELS = {
+  1: { pct: 0.60, label: '1级警报', desc: '生命值 ≤ 60%' },
+  2: { pct: 0.30, label: '2级警报', desc: '生命值 ≤ 30%' },
+  3: { pct: 0.10, label: '3级警报', desc: '生命值 ≤ 10%' }
+};
+function calcAlarmLevel(hp, maxHp){
+  if(!(maxHp > 0) || !Number.isFinite(hp)) return 0;
+  const r = hp / maxHp;
+  if(r <= 0.10) return 3;
+  if(r <= 0.30) return 2;
+  if(r <= 0.60) return 1;
+  return 0;
+}
+function applyAlarmDom(lv, flash=false){
+  const bs = $('#screenBattle');
+  if(bs){ bs.classList.remove('alarm-1','alarm-2','alarm-3'); if(lv > 0) bs.classList.add('alarm-' + lv); }
+  const ha = $('#hudAlarm');
+  if(ha){
+    if(lv > 0){ ha.textContent = ALARM_LEVELS[lv].label; ha.className = 'hud-alarm on lv' + lv; }
+    else { ha.textContent = ''; ha.className = 'hud-alarm'; }
+  }
+  const fl = $('#alarmFlash');
+  if(flash && lv > 0 && B && fl){
+    const info = ALARM_LEVELS[lv];
+    const txt = $('#alarmFlashTxt'); if(txt) txt.textContent = info.label;
+    const sub = $('#alarmFlashSub'); if(sub) sub.textContent = `${info.desc} · HP ${Math.max(0, Math.round(B.hp))}/${B.maxHp}`;
+    fl.className = 'alarm-flash on lv' + lv;
+    clearTimeout(alarmFlashTimer);
+    alarmFlashTimer = setTimeout(()=>{ const f = $('#alarmFlash'); if(f) f.className = 'alarm-flash'; }, 1550);
+  } else if(lv <= 0 && fl && fl.classList.contains('on')){
+    clearTimeout(alarmFlashTimer);
+    fl.className = 'alarm-flash';
+  }
+}
+function resetAlarmDom(){
+  clearTimeout(alarmFlashTimer);
+  const bs = $('#screenBattle'); if(bs) bs.classList.remove('alarm-1','alarm-2','alarm-3');
+  const ha = $('#hudAlarm'); if(ha){ ha.textContent = ''; ha.className = 'hud-alarm'; }
+  const fl = $('#alarmFlash'); if(fl) fl.className = 'alarm-flash';
+}
+function updateAlarm(trigger=true){
+  if(!B) return 0;
+  const lv = calcAlarmLevel(B.hp, B.maxHp);
+  const prev = B.alarmLv || 0;
+  B.alarmLv = lv;
+  applyAlarmDom(lv, !!(trigger && lv > prev));
+  if(trigger && lv > prev){
+    const info = ALARM_LEVELS[lv];
+    sfx('alarm' + lv);
+    duckMusic(Math.max(0.32, 0.55 - lv * 0.07), 0.32 + lv * 0.14);
+    if(lv >= 2) alarmFlash();
+    toast(`⚠ ${info.label} · ${info.desc}（HP ${Math.max(0, Math.round(B.hp))}/${B.maxHp}）`, 'bad');
+    syncMusic();
+  } else if(lv !== prev){
+    syncMusic();
+  }
+  return lv;
+}
 
 /* ---------- 立绘降级钩子 ---------- */
 Game.imgFail = function(img, abId){
@@ -3540,6 +3936,7 @@ function startWorkInternal(ab){
     combo:0, maxCombo:0, qTotal:0, qCorrect:0, speedSum:0, speedN:0,
     dmgBoost:0, firstAtkUsed:false, vuln:0, weaken:0, shieldTax:0, dmgDealt:0,
     panic:false, panicNext:false, panicNote:'', nextVuln:0, nextDrawPenalty:0, nextTax:0,
+    alarmLv:0,
     drawPenalty:0, taxRate:0, taxed:false, enemyMaxHp:E.hp, enemyHp:E.hp,
     hand:[], drawPile:[], discard:[], asked:new Set(), uid:0, pendingCard:null,
     enemySeq:[], enemyIdx:0, result:null, startedAt:Date.now()
@@ -3549,6 +3946,7 @@ function startWorkInternal(ab){
   clearTimeout(qFeedbackTimer); clearTimeout(enemyTimer);
   Q = null;
   const root = $('#screenBattle'); if(root) root.classList.remove('panic-on');
+  resetAlarmDom();
   const ql = $('#qLayer'); if(ql){ ql.classList.add('hidden'); ql.innerHTML = ''; }
   const scene = $('#scene'); if(scene){ scene.classList.remove('alarm-on'); scene.dataset.stage = String(B.stage); }
   setModalRootHidden();
@@ -3562,7 +3960,7 @@ function startWorkInternal(ab){
   B.drawPile = shuffle(sv.deck.map(id=>makeCard(id)));
   B.discard = []; B.hand = [];
   startTurn(true);
-  sfx('alarm');
+  sfx('enter');
   setTimeout(()=>{
     if(!B) return;
     let tip;
@@ -3583,7 +3981,7 @@ function setModalRootHidden(){
 function drawOne(){
   if(!B) return null;
   if(!B.drawPile.length){
-    if(B.discard.length){ B.drawPile = shuffle(B.discard); B.discard = []; }
+    if(B.discard.length){ B.drawPile = shuffle(B.discard); B.discard = []; sfx('shuffle'); }
     else return null;
   }
   const c = B.drawPile.pop(); if(!c) return null;
@@ -3623,6 +4021,7 @@ function startTurn(isFirst=false){
   // 抽牌：5 - drawPenalty（侵蚀突破态 WAW / ALEPH）
   const drawN = Math.max(2, 5 - B.drawPenalty);
   for(let i=0;i<drawN;i++) drawOne();
+  if(!isFirst) sfx('draw');
   // 每回合清掉上一回合残留的侵蚀税，再随机给 1 张手牌 +1 费（避免税费随弃牌洗回无限累积）
   B.hand.forEach(c=>{ c._tax = 0; });
   if(B.taxRate > 0 && B.hand.length){
@@ -3630,6 +4029,7 @@ function startTurn(isFirst=false){
     if(c){ c._tax = 1; B.taxed = true; }
   }
   renderBattle(); renderHand(true);
+  if(wasPanic) syncMusic();
   if(B.panicNote){ sfx('bad'); toast(B.panicNote + ' · SP 恢复至最大值 25%','bad'); }
   else if(B.drawPenalty){ toast(`侵蚀干扰：本回合抽牌 -${B.drawPenalty}（仅抽 ${drawN} 张）`,'bad'); }
   else if(B.taxed){ toast('侵蚀税：随机 1 张手牌费用 +1','bad'); }
@@ -3732,6 +4132,7 @@ function renderBattle(){
   const scene = $('#scene'); if(scene) scene.dataset.stage = String(B.stage);
   const bs = $('#screenBattle');
   if(bs){ bs.classList.toggle('panic-on', !!B.panic && B.phase !== 'victory' && B.phase !== 'defeat'); }
+  applyAlarmDom(calcAlarmLevel(B.hp, B.maxHp), false);
   // 第一行
   $('#hudDay').textContent = `DAY ${pad(B.day)}/${MAX_DAY}`;
   $('#hudRd').textContent = fmtNum(sv.rd);
@@ -3824,7 +4225,7 @@ Game.playCard = function(uid){
   // 注意：打出的牌先留在 pendingCard，结算完才进弃牌堆；否则“抽牌”效果可能把它自己洗回牌堆再抽到
   B.pendingCard = card;
   B.phase = 'question';
-  sfx('click');
+  sfx('card');
   renderBattle(); renderHand();
   initQuestion();
 };
@@ -3880,8 +4281,9 @@ function renderQuestion(){
 function initQuestion(){
   Q = makeQuestion(B.day);
   const limit = B.day <= 10 ? 18 : B.day <= 30 ? 15 : 12;
-  Q.timeLimit = limit; Q.timeLeft = limit; Q.ended = false; Q.locked = false; Q.selected = -1; Q.correct = null;
+  Q.timeLimit = limit; Q.timeLeft = limit; Q.ended = false; Q.locked = false; Q.selected = -1; Q.correct = null; Q._lastTick = null;
   renderQuestion();
+  sfx('question');
   startQTimer();
 }
 function stopQTimer(){
@@ -3913,6 +4315,10 @@ function updateQTimerUI(){
   const ratio = clamp(Q.timeLeft / Q.timeLimit, 0, 1);
   if(fill) fill.style.width = (ratio * 100).toFixed(1) + '%';
   if(tEl){ tEl.textContent = Math.max(0, Q.timeLeft).toFixed(1) + 's'; tEl.classList.toggle('danger', Q.timeLeft <= 4 && !Q.ended); }
+  if(!Q.ended && Q.timeLeft > 0 && Q.timeLeft <= 3.5){
+    const sec = Math.ceil(Q.timeLeft);
+    if(Q._lastTick !== sec){ Q._lastTick = sec; if(sec >= 1 && sec <= 3) sfx('tick'); }
+  }
 }
 Game.answer = function(idx){ submitAnswer(idx, false); };
 Game.speak = function(text){
@@ -3944,6 +4350,7 @@ function submitAnswer(idx, timeout=false){
       }
     }
     sfx('ok');
+    if(B.combo >= 2 && B.combo % 2 === 0) sfx('combo', 0.12);
   } else {
     B.combo = 0;
     if(Q.wordIndex !== undefined){
@@ -3951,7 +4358,7 @@ function submitAnswer(idx, timeout=false){
       if(w){ w.n = (w.n || 1) + 1; w.m = 0; w.t = Date.now(); }
       else S.save.wrong[Q.wordIndex] = { n:1, m:0, t:Date.now() };
     }
-    sfx('bad');
+    sfx(timeout ? 'timeout' : 'bad');
   }
   saveGame();
   // 选项着色
@@ -4028,8 +4435,8 @@ function damageEnemy(amount, dtype, opts={}){
   tintScene(type);
   const wrap = $('#enemyWrap');
   if(wrap){ wrap.classList.remove('hit'); void wrap.offsetWidth; wrap.classList.add('hit'); setTimeout(()=>{ try{ wrap.classList.remove('hit'); }catch(e){} }, 360); }
-  sfx('hit');
   const crit = amount >= Math.max(55, B.enemyMaxHp * 0.2);
+  sfx(crit ? 'attack_heavy' : 'enemy_hurt');
   spawnPop(`-${amount}`, type + (crit ? ' crit' : ''), 0.5, 0.34);
   spawnPop(`${COLORS[type].zh}伤害`, 'small ' + type, 0.5, 0.42, 110);
   renderBattle();
@@ -4038,11 +4445,13 @@ function resolveCard(card, correct, q){
   if(!B) return;
   const factor = correct ? 1 : 0.4;
   const P = B.P, eff = P.eff;
+  const hpStart = B.hp;
   // 1) 攻击（先结算，若击杀则不再反击）
   // 连击已在答对时 +1：答对按当前连击层数加成；答错连击清零，不再错误获得 1 层连击加成
   if(card.dmg > 0){
     const isFirst = !B.firstAtkUsed;
     if(isFirst) B.firstAtkUsed = true;
+    sfx(card.cost >= 2 ? 'attack_heavy' : 'attack');
     const dmg = calcAttackDamage(card, factor, correct ? B.combo : 0, isFirst);
     const dtype = card.dtype || B.ab.primary;
     damageEnemy(dmg, dtype);
@@ -4056,28 +4465,30 @@ function resolveCard(card, correct, q){
   if(card.sp > 0){
     const gain = Math.max(0, Math.round(card.sp * factor));
     const before = B.sp; B.sp = Math.min(B.maxSp, B.sp + gain);
-    if(B.sp > before) spawnPop(`+${B.sp - before} SP`, 'heal', 0.26, 0.56, card.dmg ? 170 : 80);
+    if(B.sp > before){ spawnPop(`+${B.sp - before} SP`, 'heal', 0.26, 0.56, card.dmg ? 170 : 80); sfx('sp_heal'); }
   }
   // 4) 治疗
   if(card.heal > 0){
     const h = Math.max(0, Math.round(card.heal * factor));
     const before = B.hp; B.hp = Math.min(B.maxHp, B.hp + h);
-    if(B.hp > before) spawnPop(`+${B.hp - before} HP`, 'heal', 0.19, 0.40, card.dmg ? 200 : 100);
+    if(B.hp > before){ spawnPop(`+${B.hp - before} HP`, 'heal', 0.19, 0.40, card.dmg ? 200 : 100); sfx('heal'); }
   }
   // 5) 本回合增伤
   if(card.buff > 0){
     const bv = card.buff * factor; B.dmgBoost += bv;
     spawnPop(`增伤 +${Math.round(bv*100)}%`, 'BUFF', 0.29, 0.64, 150);
+    if(bv > 0) sfx('buff');
   }
   // 6) 敌方伤害削弱（本回合，不作用于答错立即反击）
   if(card.weaken > 0){
     const wv = card.weaken * factor; B.weaken = Math.min(0.5, B.weaken + wv);
     spawnPop(`敌伤 -${Math.round(wv*100)}%`, 'DEBUFF', 0.5, 0.62, 170);
+    if(wv > 0) sfx('debuff');
   }
   // 7) 抽牌（仅答对生效）
   if(card.draw > 0 && correct){
     let n = 0; for(let i=0;i<card.draw;i++){ if(drawOne()) n++; }
-    if(n > 0) spawnPop(`抽 ${n} 张牌`, 'BUFF', 0.5, 0.7, 210);
+    if(n > 0){ spawnPop(`抽 ${n} 张牌`, 'BUFF', 0.5, 0.7, 210); sfx('draw'); }
   }
   // 结算完毕，清掉本回合临时税费后才进入弃牌堆
   card._tax = 0;
@@ -4088,8 +4499,9 @@ function resolveCard(card, correct, q){
     if(eff.correctSp > 0){ const before = B.sp; B.sp = Math.min(B.maxSp, B.sp + eff.correctSp); if(B.sp > before) parts.push(`SP+${Math.round(B.sp - before)}`); }
     if(eff.correctHeal > 0){ const before = B.hp; B.hp = Math.min(B.maxHp, B.hp + eff.correctHeal); if(B.hp > before) parts.push(`HP+${Math.round(B.hp - before)}`); }
     if(eff.correctShield > 0){ B.shield += eff.correctShield; parts.push(`护盾+${eff.correctShield}`); }
-    if(parts.length) spawnPop('回馈 ' + parts.join(' '), 'BUFF', 0.3, 0.72, 250);
+    if(parts.length){ spawnPop('回馈 ' + parts.join(' '), 'BUFF', 0.3, 0.72, 250); if(eff.correctHeal > 0) sfx('heal', 0.06); if(eff.correctSp > 0 && eff.correctHeal <= 0) sfx('sp_heal', 0.06); }
   }
+  if(B.hp > hpStart) updateAlarm(false);
   renderBattle();
   if(B.hp <= 0){ B.phase = 'defeat'; renderHand(); defeat(); return; }
   if(B.enemyHp <= 0){ renderHand(); victory(); return; }
@@ -4109,7 +4521,8 @@ function triggerPanic(){
   B.panic = true; B.panicNext = true; B.combo = 0; B.ap = 0;
   const emp = $('#employee'); if(emp) emp.classList.add('panic');
   const bs = $('#screenBattle'); if(bs) bs.classList.add('panic-on');
-  sfx('alarm');
+  sfx('panic');
+  syncMusic();
   try{ renderBattle(); renderHand(); }catch(e){}
 }
 function applyEnemyHit(type, amount, isCounter=false){
@@ -4121,14 +4534,18 @@ function applyEnemyHit(type, amount, isCounter=false){
   alarmFlash();
   const emp = $('#employee');
   if(emp){ emp.classList.remove('hit'); void emp.offsetWidth; emp.classList.add('hit'); setTimeout(()=>{ try{ emp.classList.remove('hit'); }catch(e){} }, 460); }
-  sfx('hit');
+  const hitType = COLORS[type] ? type.toLowerCase() : 'red';
+  sfx('hit_' + hitType);
   renderBattle();
   let effective = amount, blocked = 0;
+  const hadShield = B.shield > 0;
   if(type !== 'PALE' && B.shield > 0){
     blocked = Math.min(B.shield, amount);
     B.shield = Math.round((B.shield - blocked) * 10) / 10;
     effective = amount - blocked;
   }
+  if(blocked > 0) sfx('shield', 0.03);
+  if(hadShield && B.shield <= 0) sfx('shield_break', 0.06);
   let hpLoss = 0, spLoss = 0;
   if(type === 'RED') hpLoss = effective;
   else if(type === 'WHITE') spLoss = effective;
@@ -4141,6 +4558,7 @@ function applyEnemyHit(type, amount, isCounter=false){
   if(blocked > 0) spawnPop(`护盾 -${Math.round(blocked)}`, 'shieldpop', 0.16, 0.43, 160);
   if(type === 'PALE' && B.shield > 0) spawnPop('PALE 无视护盾', 'small PALE', 0.5, 0.64, 180);
   if(hpLoss === 0 && spLoss === 0 && blocked > 0) spawnPop('护盾完全吸收', 'shieldpop', 0.2, 0.42, 220);
+  if(hpLoss > 0 || B.hp !== B.maxHp) updateAlarm(true);
   let becamePanic = false;
   if(B.sp <= 0 && B.hp > 0 && !B.panic){
     triggerPanic(); becamePanic = true;
@@ -4156,6 +4574,7 @@ function performCounter(){
   const type = B.ab.primary;
   const dmg = incomingDamage(type, true);
   B.phase = 'counter-anim';
+  sfx('counter');
   applyEnemyHit(type, dmg, true);
   if(B.hp <= 0){ B.phase = 'defeat'; renderBattle(); renderHand(); defeat(); return; }
   enemyTimer = setTimeout(()=>{
@@ -4202,7 +4621,7 @@ function finishEnemyTurn(){
 Game.endTurn = function(){
   if(!B || B.phase !== 'idle' || S.modalKind) return;
   stopQTimer(); clearTimeout(enemyTimer);
-  sfx('click');
+  sfx('endturn');
   B.phase = 'enemy';
   renderBattle(); renderHand();
   enemyTurn();
@@ -4211,13 +4630,13 @@ Game.endTurn = function(){
 /* ---------- 暂停 / 放弃 ---------- */
 Game.pause = function(){
   if(!B || B.phase !== 'idle' || S.modalKind) return;
-  sfx('click');
+  sfx('pause');
   openModal('pause');
   renderBattle(); renderHand();
 };
 Game.resume = function(){
   if(!B || S.modalKind !== 'pause') return;
-  closeModalDom(); sfx('click');
+  closeModalDom(); sfx('resume');
   renderBattle(); renderHand();
 };
 Game.abandonWork = async function(){
@@ -4240,7 +4659,8 @@ function victory(){
   Q = null;
   const wrap = $('#enemyWrap'); if(wrap) wrap.classList.add('dead');
   const bs = $('#screenBattle'); if(bs) bs.classList.remove('panic-on');
-  FX.death(); sfx('unlock');
+  syncMusic();
+  FX.death(); sfx('enemy_die'); sfx('unlock', 0.2);
   renderBattle(); renderHand();
   setTimeout(()=>{ if(B && B.phase === 'victory' && !S.modalKind) computeResult(); }, 820);
 }
@@ -4321,6 +4741,8 @@ function computeResult(){
   B.result = res;
   S.ui.result = res;
   saveGame();
+  sfx('result');
+  if(unlockList.length) sfx('levelup', 0.55);
   openModal('result');
 }
 function resultModalHTML(){
@@ -4395,7 +4817,8 @@ function defeat(){
   const ql = $('#qLayer'); if(ql){ ql.classList.add('hidden'); ql.innerHTML = ''; }
   Q = null;
   const bs = $('#screenBattle'); if(bs) bs.classList.remove('panic-on');
-  sfx('bad'); alarmFlash(); shakeScene(3);
+  sfx('defeat'); alarmFlash(); shakeScene(3);
+  syncMusic();
   renderBattle(); renderHand();
   openModal('defeat');
 }
@@ -4510,12 +4933,31 @@ function boot(){
   S.save = loadSave();
   switchScreen('title');
   renderTitle();
-  // 为按钮/点击提供首次音频解锁
-  document.addEventListener('pointerdown', function once(){ initAudio(); document.removeEventListener('pointerdown', once); });
+  // 首次手势创建 / 恢复 AudioContext（移动端自动播放策略），已创建后每次手势仅做 resume
+  document.addEventListener('pointerdown', ()=>{ initAudio(); }, {passive:true});
+  document.addEventListener('keydown', ()=>{ if(!AC || AC.state === 'suspended') initAudio(); }, {passive:true});
+  document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && AC && AC.state === 'suspended'){ const p = AC.resume(); if(p && p.catch) p.catch(()=>{}); } });
+  // 全局按钮点击反馈音（答题选项 / 卡牌 / 开关 / 结束回合 / 暂停各有专属音效，不叠加 click）
+  document.addEventListener('click', function(ev){
+    const t = ev.target && ev.target.closest ? ev.target.closest('button, .modal-backdrop') : null;
+    if(!t) return;
+    if(t.disabled) return;
+    if(t.classList && (t.classList.contains('q-opt') || t.classList.contains('switch') || t.classList.contains('card') || t.classList.contains('btn-endturn') || t.classList.contains('pause-btn') || t.classList.contains('q-speak'))) return;
+    if(t.classList.contains('modal-backdrop')) return;
+    sfx('click');
+  });
   window.Game = Game;
   window.LexiconAPI = LexiconAPI;
   if(/[?&]debug=1/.test(location.search)){
-    window.__LEX__ = { getB:()=>B, getQ:()=>Q, getS:()=>S, triggerPanic:()=>{ if(B) triggerPanic(); }, render:()=>{ if(B){ renderBattle(); renderHand(); } } };
+    window.__LEX__ = {
+      getB:()=>B, getQ:()=>Q, getS:()=>S,
+      triggerPanic:()=>{ if(B) triggerPanic(); },
+      updateAlarm:()=>updateAlarm(true),
+      calcAlarmLevel:(hp,maxHp)=>calcAlarmLevel(hp,maxHp),
+      applyEnemyHit:(t,a,c)=>applyEnemyHit(t,a,c),
+      getAudio:()=>getAudioDebug(),
+      render:()=>{ if(B){ renderBattle(); renderHand(); } }
+    };
   }
 }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
