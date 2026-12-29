@@ -1262,9 +1262,30 @@ const ATK_VS_DEF = [
   [2.0, 1.5, 1.2, 1.0, 1.0],
 ];
 const OBS_THRESHOLDS = [0, 22, 52, 90, 140];
-// 员工成长：基础 HP/SP + 每完成 1 次成功收容工作的成长（不再随天数白送）
-const BASE_HP = 100, BASE_SP = 80, WORK_HP_GAIN = 3, WORK_SP_GAIN = 2;
-function workGrowth(sv){ const w = Math.max(0, intv(sv && sv.stats ? sv.stats.works : 0, 0)); return { works:w, hp:w*WORK_HP_GAIN, sp:w*WORK_SP_GAIN }; }
+// 员工成长：初始 20 HP / 20 SP；每次成功收容按该异想体的主伤害类型定向成长
+// RED / PALE → 最大 HP +3；WHITE → 最大 SP +3；BLACK（同时伤 HP 与 SP）→ 最大 HP +2 且最大 SP +2
+const BASE_HP = 20, BASE_SP = 20, WORK_HP_GAIN = 3, WORK_SP_GAIN = 3, WORK_BLACK_HP_GAIN = 2, WORK_BLACK_SP_GAIN = 2;
+const LEGACY_WORK_HP_GAIN = 3, LEGACY_WORK_SP_GAIN = 2; // v2.1 及更早存档迁移用
+function workGrowthByType(primary){
+  if(primary === 'WHITE') return { hp:0, sp:WORK_SP_GAIN, stat:'sp' };
+  if(primary === 'BLACK') return { hp:WORK_BLACK_HP_GAIN, sp:WORK_BLACK_SP_GAIN, stat:'both' };
+  return { hp:WORK_HP_GAIN, sp:0, stat:'hp' }; // RED / PALE 都扣 HP
+}
+function growthForAb(ab){ return workGrowthByType(ab && ab.primary); }
+function growthLabelForType(primary){
+  const g = workGrowthByType(primary), p = [];
+  if(g.hp) p.push('最大 HP +' + g.hp);
+  if(g.sp) p.push('最大 SP +' + g.sp);
+  return p.join(' · ');
+}
+function workGrowth(sv){
+  const st = (sv && sv.stats) ? sv.stats : {};
+  const w = Math.max(0, intv(st.works, 0));
+  // 新字段缺失时按旧版规则（+3 HP / +2 SP）回填，保证老存档已获得的成长不丢失
+  const hp = (typeof st.growHp === 'number' && Number.isFinite(st.growHp)) ? Math.max(0, intv(st.growHp, 0)) : w * LEGACY_WORK_HP_GAIN;
+  const sp = (typeof st.growSp === 'number' && Number.isFinite(st.growSp)) ? Math.max(0, intv(st.growSp, 0)) : w * LEGACY_WORK_SP_GAIN;
+  return { works:w, hp, sp };
+}
 const RD_COSTS = {
   card:   [15, 25, 40, 62, 88],
   weapon: [15, 25, 40, 62, 90],
@@ -1561,7 +1582,7 @@ function enemyStats(ab, day){
 /* ===== 脑叶词典：收容战线 · 核心层 ===== */
 const VOCAB = window.VOCAB;
 const SAVE_KEY = 'lobotomy_lexicon_save_v3';
-const APP_VERSION = '2.1.0';
+const APP_VERSION = '2.2.0';
 
 /* ---------- 词库运行时 ---------- */
 const WORDS = VOCAB.WORDS.map((a,i)=>({ i, w:a[0], p:a[1], z:a[2], d:a[3], b:!!a[4] }));
@@ -1777,7 +1798,7 @@ function newSave(){
     equip:{ weapon:'base_w', armor:'base_a', acc:[] },
     collection:{ ...BASE_COLLECTION }, deck:[ ...BASE_DECK ],
     wrong:{}, daily:{ slots:3, cleared:0, offered:null, history:[] },
-    stats:{ works:0, wins:0, fails:0, questions:0, correct:0, bestCombo:0, rdTotal:0, obsTotal:0, daysEnded:0, unlocks:0 },
+    stats:{ works:0, wins:0, fails:0, questions:0, correct:0, bestCombo:0, rdTotal:0, obsTotal:0, daysEnded:0, unlocks:0, growHp:0, growSp:0 },
     settings:{ sound:true }, createdAt:Date.now(), updatedAt:Date.now()
   };
 }
@@ -1887,6 +1908,11 @@ function normalizeSave(raw){
     ns.stats.works = Math.max(ns.stats.works, rosterWorks);
     ns.stats.wins = Math.max(ns.stats.wins, rosterWorks);
   }
+  // v2.1 及更早存档没有分类型成长字段：按旧版每成功工作 +3 HP / +2 SP 回填，保留老玩家已有成长
+  const rawHasGrowHp = raw.stats && typeof raw.stats.growHp === 'number' && Number.isFinite(raw.stats.growHp);
+  const rawHasGrowSp = raw.stats && typeof raw.stats.growSp === 'number' && Number.isFinite(raw.stats.growSp);
+  if(!rawHasGrowHp) ns.stats.growHp = ns.stats.works * LEGACY_WORK_HP_GAIN;
+  if(!rawHasGrowSp) ns.stats.growSp = ns.stats.works * LEGACY_WORK_SP_GAIN;
   ns.settings = { sound: !(raw.settings && raw.settings.sound === false) };
   ns.createdAt = Number(raw.createdAt) || Date.now();
   ns.updatedAt = Date.now();
@@ -1990,7 +2016,7 @@ function computePlayer(sv, day){
   accs.forEach(acc=>{ const e=acc.eff||{}; eff.hp+=e.hp||0; eff.sp+=e.sp||0; eff.firstAtk+=e.firstAtk||0; eff.firstAp+=e.firstAp||0; eff.dmgReduce+=e.dmgReduce||0; eff.shieldStart+=e.shieldStart||0; eff.spRegen+=e.spRegen||0; eff.correctSp+=e.correctSp||0; eff.correctHeal+=e.correctHeal||0; eff.correctShield+=e.correctShield||0; });
   if(weapon.eff){ eff.firstAtk += weapon.eff.firstAtk||0; eff.correctSp += weapon.eff.sp||0; eff.correctHeal += weapon.eff.heal||0; eff.correctShield += weapon.eff.shield||0; eff.firstAp += weapon.eff.firstAp||0; eff.dmgReduce += weapon.eff.dmgReduce||0; eff.shieldStart += weapon.eff.shieldStart||0; eff.spRegen += weapon.eff.spRegen||0; }
   eff.dmgReduce = Math.min(0.6, Math.max(0, eff.dmgReduce));
-  // HP/SP 随「成功收容工作次数」成长，而不是随天数白送：新员工 100 HP / 80 SP，每成功工作 1 次 +3 HP / +2 SP
+  // HP/SP 初始 20/20，随「成功收容」按异想体主伤害类型定向成长（不再是旧版固定 +3 HP / +2 SP，也不随天数白送）
   const wg = workGrowth(sv);
   const maxHp = Math.round(BASE_HP + wg.hp + eff.hp);
   const maxSp = Math.round(BASE_SP + wg.sp + eff.sp);
@@ -2727,7 +2753,7 @@ function dossierBody(ab){
       <div class="intel-cell"><span class="ik">每回合段数</span><b>${E.hits} 段</b></div>
       <div class="intel-cell"><span class="ik">答错反击</span><b style="color:${COLORS[ab.primary].color}">${ab.primary} 反击</b></div>
     </div>
-    <div class="intel-note"><b>主 ${ab.primary}</b>：${dmgRule(ab.primary)}${ab.secondary !== ab.primary ? `；<b>副 ${ab.secondary}</b>：${dmgRule(ab.secondary)}` : ''}。最大 HP 已随 Lv.2 档案登记，具体伤害数值为当前 Day ${day} · ${stage.name} 面板。</div>
+    <div class="intel-note"><b>主 ${ab.primary}</b>：${dmgRule(ab.primary)}${ab.secondary !== ab.primary ? `；<b>副 ${ab.secondary}</b>：${dmgRule(ab.secondary)}` : ''}。最大 HP 已随 Lv.2 档案登记，具体伤害数值为当前 Day ${day} · ${stage.name} 面板。成功收容后员工定向成长：<b style="color:${COLORS[ab.primary].color}">${growthLabelForType(ab.primary)}</b>。</div>
   </div>`;
     } else {
       // Lv.1 只登记名字/编号/风险；Lv.2 才显现外形/立绘/最大HP；伤害/段数/反击需 Lv.3
@@ -2795,7 +2821,7 @@ function dossierBody(ab){
   let arch = '';
   arch += contained ? un(1, '名称 · 难易程度 / 风险等级', `<div><b>${esc(ab.name)}</b>${r.lv>=2 ? ` <span class="muted">/ ${esc(ab.en)}</span>` : ''}</div><div style="margin-top:3px">收容编号 <b>${esc(ab.code)}</b> · 风险等级 ${riskTag(ab)} · ${esc(RISKS[ab.risk].k)}：${esc(RISK_DESC[ab.risk])}</div>`) : lock(1,'名称 · 难易程度 / 风险等级','完成首次收容');
   arch += (contained && r.lv>=2) ? un(2, '外形 · 最大 HP', `<div>${esc(ab.appearance)}</div><div class="arch-sub">当前最大 HP：<b style="color:#ff8a9b">${fmtNum(E.hp)}</b>（Day ${day} · ${stage.name} ×${stage.hp}；基础 HP ${RISKS[ab.risk].hp}）</div>`) : lock(2,'外形 · 最大 HP','需 Lv.2 观察');
-  arch += (contained && r.lv>=3) ? un(3, '伤害类型 · 具体伤害值', `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px"><span class="tag" style="color:${COLORS[ab.primary].color}">主 ${ab.primary} · ${COLORS[ab.primary].zh}</span><span class="tag" style="color:${COLORS[ab.secondary].color}">副 ${ab.secondary} · ${COLORS[ab.secondary].zh}</span></div><div>主伤害单次约 <b>${primDetail}</b>；副伤害 <b>${secDetail}</b>；当前每回合 <b>${E.hits} 段</b>（${stage.name}）。</div><div class="arch-sub">答错反击约 ${E.counterFlat} 点（${ab.primary==='PALE'?`PALE ${(E.counterPale*100).toFixed(1)}% 最大HP`:ab.primary}）。RED 扣 HP；WHITE 扣 SP；BLACK 同时扣 HP 与 SP；PALE 按最大 HP 百分比结算且无视护盾。</div>`) : lock(3,'伤害类型 · 具体伤害值','需 Lv.3 观察');
+  arch += (contained && r.lv>=3) ? un(3, '伤害类型 · 具体伤害值', `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px"><span class="tag" style="color:${COLORS[ab.primary].color}">主 ${ab.primary} · ${COLORS[ab.primary].zh}</span><span class="tag" style="color:${COLORS[ab.secondary].color}">副 ${ab.secondary} · ${COLORS[ab.secondary].zh}</span></div><div>主伤害单次约 <b>${primDetail}</b>；副伤害 <b>${secDetail}</b>；当前每回合 <b>${E.hits} 段</b>（${stage.name}）。</div><div class="arch-sub">答错反击约 ${E.counterFlat} 点（${ab.primary==='PALE'?`PALE ${(E.counterPale*100).toFixed(1)}% 最大HP`:ab.primary}）。RED 扣 HP；WHITE 扣 SP；BLACK 同时扣 HP 与 SP；PALE 按最大 HP 百分比结算且无视护盾。成功收容后员工成长：<b>${growthLabelForType(ab.primary)}</b>。</div>`) : lock(3,'伤害类型 · 具体伤害值','需 Lv.3 观察');
   arch += accOwned ? un(4, '饰品 · 特殊效果', `<div class="gear-box" style="margin-top:0"><div class="gname">${esc(ab.acc.name)} ${accOwned?'<span class="pill-ok" style="font-size:8px;padding:1px 5px">已获得</span>':''}</div><div class="gtxt">${esc(ab.acc.desc)}</div></div>`, '饰品自动进入饰品库，可在“卡组 / 装备”中最多装备 3 件。') : lock(4,'饰品 · 特殊效果','需 Lv.4 观察');
   if(contained && r.lv>=5){
     const wTag = ab.weapon.canon === false ? ' <span class="tag fanon">同人补全</span>' : '';
@@ -2934,7 +2960,7 @@ function loadoutBody(){
       <div class="es"><b>+${P.weaponAtk}</b><span>武器攻击加成</span></div>
       <div class="es"><b>${RISKS[P.armorRank].k}</b><span>护甲等级</span></div>
     </div>
-    <div class="dos-tip" style="margin-top:0;margin-bottom:8px">员工基础 <b>100 HP / 80 SP</b>；每完成 1 次成功收容工作，最大 HP <b>+${WORK_HP_GAIN}</b>、最大 SP <b>+${WORK_SP_GAIN}</b>（${P.workCount} 次成功工作 → 工作成长 +${P.workHp} HP / +${P.workSp} SP）。护甲与饰品再叠加固定加成——不是靠天数白送，而是靠实际收容经验把血条练厚。</div>`;
+    <div class="dos-tip" style="margin-top:0;margin-bottom:8px">员工初始 <b>20 HP / 20 SP</b>；每次成功收容按该异想体<b>主伤害类型</b>定向成长：<b style="color:#ff3550">RED / PALE</b> → 最大 HP +${WORK_HP_GAIN}；<b style="color:#9fe8ff">WHITE</b> → 最大 SP +${WORK_SP_GAIN}；<b style="color:#b26bff">BLACK</b> → 最大 HP +${WORK_BLACK_HP_GAIN} 且最大 SP +${WORK_BLACK_SP_GAIN}。当前 ${P.workCount} 次成功工作 → 累计成长 +${P.workHp} HP / +${P.workSp} SP；失败或放弃不计。护甲与饰品再叠加固定加成，主伤害类型达到观察 Lv.3 后可在档案中确认。</div>`;
     const slotRow = (isW, item)=>{
       const rank = RISKS[item.rank].k;
       const fanon = item.canon === false ? ' <span class="tag fanon">同人补全</span>' : '';
@@ -3230,7 +3256,7 @@ function helpBody(){
     </div>
     <p style="margin-top:6px">承伤公式：<code>原始伤害 × 护甲四色倍率 × 等级压制倍率 × (1 + 易伤 − 削弱) × (1 − 减伤)</code>。等级压制：攻击者等级高于防御者时伤害放大，低于防御者时衰减（ZAYIN 武器打 ALEPH 仅 ×0.4，ALEPH 武器打 ZAYIN ×2.0）；异想体攻击同样按你的护甲等级压制。穿错护甲打高危异想体会被倍率惩罚。</p>
     <h4>◆ HP / SP 与恐慌</h4>
-    <p>每场工作开始时 HP / SP 回满。护盾可吸收 RED / WHITE / BLACK 伤害，PALE 伤害穿透护盾。<b>SP 归零立即进入恐慌</b>：本回合剩余 AP 清零、手牌锁定；下回合 AP 上限 -1（变为 2），SP 仅恢复至最大值的 25%。HP 归零则收容失败。员工开局只有 100 最大 HP / 80 最大 SP；每完成 1 次<b>成功收容工作</b>，最大 HP +3、最大 SP +2（失败 / 放弃不计），饰品与护甲可额外加成。</p>
+    <p>每场工作开始时 HP / SP 回满。护盾可吸收 RED / WHITE / BLACK 伤害，PALE 伤害穿透护盾。<b>SP 归零立即进入恐慌</b>：本回合剩余 AP 清零、手牌锁定；下回合 AP 上限 -1（变为 2），SP 仅恢复至最大值的 25%。HP 归零则收容失败。员工开局只有 20 最大 HP / 20 最大 SP；每完成 1 次<b>成功收容工作</b>，按该异想体<b>主伤害类型</b>定向成长：<b style="color:#9fe8ff">WHITE</b> → 最大 SP +${WORK_SP_GAIN}；<b style="color:#ff3550">RED / PALE</b> → 最大 HP +${WORK_HP_GAIN}；<b style="color:#b26bff">BLACK</b> → 最大 HP +${WORK_BLACK_HP_GAIN} 且最大 SP +${WORK_BLACK_SP_GAIN}（失败 / 放弃不计）。主伤害类型可在观察 Lv.3 档案中确认——想补 HP 就回炉 RED / PALE 异想体，想补 SP 就回炉 WHITE 异想体；饰品与护甲可额外加成。</p>
     <h4>◆ 观察等级 Lv.1 → Lv.5</h4>
     <ul>
       <li><b>Lv.1</b>：名字、编号、难易程度 / 风险等级（ZAYIN / TETH / HE / WAW / ALEPH）。</li>
@@ -4242,6 +4268,12 @@ function computeResult(){
   if(newLv >= 4) rec.acc = true;
   sv.roster[ab.id] = rec;
   // 统计
+  // 成功收容按异想体主伤害类型定向成长：WHITE → SP；RED / PALE → HP；BLACK → HP 与 SP 各 +2
+  const growth = growthForAb(ab);
+  if(typeof sv.stats.growHp !== 'number' || !Number.isFinite(sv.stats.growHp)) sv.stats.growHp = Math.max(0, intv(sv.stats.works, 0)) * LEGACY_WORK_HP_GAIN;
+  if(typeof sv.stats.growSp !== 'number' || !Number.isFinite(sv.stats.growSp)) sv.stats.growSp = Math.max(0, intv(sv.stats.works, 0)) * LEGACY_WORK_SP_GAIN;
+  sv.stats.growHp += growth.hp;
+  sv.stats.growSp += growth.sp;
   sv.rd += rdGain;
   sv.stats.works++; sv.stats.wins++;
   sv.stats.questions += B.qTotal; sv.stats.correct += B.qCorrect;
@@ -4281,7 +4313,9 @@ function computeResult(){
     abId:ab.id, day, acc, qCorrect:B.qCorrect, qTotal:B.qTotal, avgSpeed, perf,
     maxCombo:B.maxCombo, turn:B.turn, dmgDealt:B.dmgDealt, obsGain, rdGain, first,
     oldLv, newLv, oldObs, newObs, newWorks, works:newWorks, stage:B.stage,
-    workerWorks:sv.stats.works, workHp:WORK_HP_GAIN, workSp:WORK_SP_GAIN,
+    workerWorks:sv.stats.works, workHp:growth.hp, workSp:growth.sp,
+    workHpTotal:sv.stats.growHp, workSpTotal:sv.stats.growSp,
+    workPrimary:ab.primary, workTypeKnown:newLv >= 3,
     unlocks:unlockList, rdNote, accAuto, cardCost:cardCostNow, gearCostW:RD_COSTS.weapon[ab.risk], gearCostA:RD_COSTS.armor[ab.risk]
   };
   B.result = res;
@@ -4297,6 +4331,13 @@ function resultModalHTML(){
   const resPic = res.newLv >= 2
     ? `<img src="${escAttr(portraitSrc(ab))}" alt="${escAttr(ab.name)}" style="width:42px;height:42px;object-fit:contain;border:1px solid #33495d;border-radius:3px;background:#070b10" onerror="Game.imgFail(this,'${ab.id}')">`
     : `<span style="display:inline-block;width:42px;height:42px;flex:none;overflow:hidden;border:1px solid #33495d;border-radius:3px;background:#070b10">${redactedPortrait(ab.idx + res.day)}</span>`;
+  const growParts = [];
+  if(res.workHp > 0) growParts.push(`最大 HP +${res.workHp}`);
+  if(res.workSp > 0) growParts.push(`最大 SP +${res.workSp}`);
+  // 观察 Lv.3 才解密敌方主伤害类型；未到 Lv.3 只显示成长结果，不在文案中写出 WHITE/RED 等类型
+  const growRule = res.workTypeKnown
+    ? `主伤害 ${res.workPrimary} → ${res.workPrimary === 'WHITE' ? '最大 SP' : res.workPrimary === 'BLACK' ? '最大 HP 与 SP' : '最大 HP'}`
+    : '主伤害类型 Lv.3 解密';
   const body = `<div class="result-hero">
       <div class="result-kicker">CONTAINMENT SUCCESS // DAY ${pad(res.day)}</div>
       <div class="result-title">收容成功</div>
@@ -4317,8 +4358,8 @@ function resultModalHTML(){
     <div class="reward-panel">
       <div class="reward-line"><span>观察值${res.first ? '（含首次收容 +12）' : ''}</span><b>+${res.obsGain}</b></div>
       <div class="reward-line rd"><span>研发值 R&amp;D${res.first ? '（含首次收容 +10）' : ''}</span><b>+${res.rdGain}</b></div>
-      <div class="reward-line"><span>员工成长（累计成功收容 ${res.workerWorks} 次）</span><b>最大 HP +${res.workHp} · 最大 SP +${res.workSp}</b></div>
-      <div class="reward-note">表现度 = 0.60 + 0.55×正确率 + 0.15×连击(最高6) + 0.20×平均响应；正确率与响应速度越高，观察值与研发值越多。风险等级 &amp; 天数越高，基础收益越高。HP/SP 只随成功收容次数成长（每次 +${res.workHp} HP / +${res.workSp} SP），失败或放弃不计。</div>
+      <div class="reward-line" id="workGrowthLine" data-grow-hp="${res.workHp}" data-grow-sp="${res.workSp}" style="align-items:flex-start;flex-wrap:wrap;gap:4px 10px"><span>员工成长（累计成功收容 ${res.workerWorks} 次）<br><small style="opacity:.72;font-size:11px;font-weight:400">${growRule} · 失败或放弃不计</small></span><b style="white-space:nowrap">${growParts.join(' · ')}</b></div>
+      <div class="reward-note">表现度 = 0.60 + 0.55×正确率 + 0.15×连击(最高6) + 0.20×平均响应；正确率与响应速度越高，观察值与研发值越多。风险等级 &amp; 天数越高，基础收益越高。员工初始 20 HP / 20 SP，HP/SP 只随成功收容按异想体主伤害类型定向成长（累计工作成长 +${res.workHpTotal} HP / +${res.workSpTotal} SP；失败或放弃不计；主伤害类型在观察 Lv.3 解密）。</div>
     </div>
     <div class="unlock-toast">观察档案：${res.oldLv ? `Lv.${res.oldLv} → ` : '新收容 → '}<b>Lv.${res.newLv}</b> · 累计观察 ${res.newObs} · 已完成 ${res.newWorks} 次工作${nextThreshold(res.newLv) !== null ? ` · 距 Lv.${res.newLv+1} 还需 ${Math.max(0, nextThreshold(res.newLv) - res.newObs)} 观察` : ' · 已达 Lv.5 满级'}</div>
     ${res.unlocks.length
