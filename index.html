@@ -792,6 +792,290 @@ input,textarea{font-family:inherit}
 }
 .cand .cand-lv{display:inline-flex;align-items:center;padding:1px 4px;border-radius:2px;font-size:8px;font-weight:800;letter-spacing:.01em;line-height:1.45;white-space:nowrap}
 .cand .meta .lv{font-size:8px;line-height:1.45}
+
+/* ===== E.G.O 官方名核对 / 同人补全标记 / 研发终端加密行 ===== */
+.tag.fanon{color:#8fa8bf;border-style:dashed;background:rgba(143,168,191,.08);letter-spacing:.04em}
+.rd-row.rd-locked .rdnm{color:#9db2c6;letter-spacing:.04em}
+.rd-row.rd-locked .rddesc{color:#687c90}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+/* ===== 平板适配（iPad / Android 平板 竖屏 + 横屏；不影响手机横屏矮视口） ===== */
+@media (min-width:700px) and (min-height:560px){
+  /* HUB */
+  .hub-top{padding:12px 22px;gap:10px 14px}
+  .hub-brand{gap:10px}
+  .hub-brand .sigil{width:34px;height:34px;font-size:17px}
+  .hub-brand .t{font-size:19px}
+  .hub-brand .d{font-size:11px}
+  .hub-top .chips{gap:6px}
+  .hub-top .chip{font-size:12px;padding:4px 9px;border-radius:4px}
+  .save-ind{font-size:10px}
+  .hub-scroll{padding:18px 22px 42px}
+  .hub-wrap{max-width:1000px}
+  .brief{padding:18px 20px;gap:10px 18px;grid-template-columns:minmax(0,1fr) 220px;grid-template-areas:"top actions" "goal actions" "hint actions";align-items:start}
+  .brief-top{grid-area:top;flex-direction:row;align-items:flex-start;flex-wrap:wrap;gap:8px 16px}
+  .brief-stage{align-items:flex-start;text-align:left;margin-left:0}
+  .brief-goal{grid-area:goal;margin-top:0;justify-self:start;align-self:start}
+  .brief-hint{grid-area:hint;align-self:start}
+  .brief-actions{grid-area:actions;flex-direction:column;align-items:stretch;justify-content:center;align-self:stretch;min-width:0}
+  .brief-actions .btn-endday{min-width:0;width:100%}
+  .brief-day{font-size:32px}
+  .brief-day em{font-size:15px}
+  .brief-stage .sname{font-size:15px}
+  .brief-stage small{font-size:11px}
+  .brief-goal{font-size:15px;gap:7px 16px}
+  .brief-hint{font-size:12px}
+  .brief-actions .btn-endday{min-height:52px;font-size:15px}
+  .quick-nav{gap:10px;margin-top:14px}
+  .qnav{min-height:64px;padding:10px 14px;gap:4px}
+  .qnav .ico{font-size:20px}
+  .qnav .lb{font-size:15px}
+  .qnav .sub{font-size:11px}
+  .sec-head{margin:22px 0 10px;gap:10px}
+  .sec-head .bar{width:4px;height:20px}
+  .sec-head h2{font-size:20px}
+  .sec-head .en{font-size:11px}
+  .sec-head .count{font-size:12px}
+  .cand-tip{font-size:12px;line-height:1.65;padding:9px 11px;margin-bottom:10px}
+  .cand-grid{gap:14px}
+  .cand{border-radius:8px}
+  .cand .pic{aspect-ratio:1.55/1;max-height:205px}
+  .cand .code{font-size:10px;padding:2px 6px}
+  .cand .newdot{font-size:9px;padding:2px 6px}
+  .cand .info{padding:11px 13px 13px;gap:7px}
+  .cand .nm{font-size:17px}
+  .cand .en{font-size:11px}
+  .cand .meta{min-height:22px}
+  .cand .meta .lv{font-size:11px}
+  .cand .cand-lv{font-size:10px;padding:2px 6px}
+  .cand-intel.cand-intel-unk{font-size:10px;padding:3px 6px}
+  .cand-intel.cand-intel-unk .ci-unk{font-size:10px}
+  .cand .cand-desc{font-size:11.5px;line-height:1.55}
+  .cand .btns .btn{min-height:44px;font-size:14px;border-radius:5px}
+  .cand .btns .btn.icon{flex:0 0 44px}
+  .contained-list{gap:10px}
+  .cont-row{padding:10px;gap:11px}
+  .cont-row .thumb{width:64px;height:64px}
+  .cont-row .nm{font-size:15px}
+  .cont-row .code{font-size:10px}
+  .cont-row .stat{font-size:11px}
+  .cont-row .acts .btn{min-height:38px;font-size:12px;padding:6px 12px}
+  .empty-box{font-size:13px;padding:22px}
+  .log-row{font-size:12px;padding:7px 10px}
+  .hub-foot{font-size:10px}
+  /* TITLE */
+  .title-emblem{width:150px;height:150px;margin:24px 0 14px}
+  .title-emblem .core{width:100px;height:100px;font-size:44px}
+  .title-desc{font-size:16px;max-width:640px}
+  .title-tag{font-size:12px}
+  .title-actions{width:380px}
+  .title-actions .btn{min-height:56px;font-size:16px}
+  .title-secondary{width:380px}
+  .title-secondary .btn{min-height:46px;font-size:13px}
+  .title-meta .chip{font-size:11px;padding:4px 10px}
+  .title-foot{font-size:11px}
+  /* MODALS / DOSSIER / LOADOUT / WORDBOOK */
+  .modal-backdrop{padding:24px}
+  .modal-head{padding:14px 18px}
+  .modal-head .mt h3{font-size:19px}
+  .modal-head .mt small{font-size:10px}
+  .modal-body{padding:16px 18px}
+  .modal-foot{padding:12px 18px}
+  .modal-foot .btn{min-height:44px;font-size:14px;padding:8px 16px}
+  .dos-hero{gap:14px;margin-bottom:12px}
+  .dos-pic{width:150px;height:150px}
+  .dos-code{font-size:11px}
+  .dos-name{font-size:26px}
+  .dos-en{font-size:12px}
+  .dos-badges .tag{font-size:11px;padding:2px 7px}
+  .dos-quote{font-size:13.5px}
+  .obs-panel{padding:11px 12px}
+  .obs-top{font-size:12px}
+  .obs-top .lvbig{font-size:15px}
+  .arch-list{gap:8px}
+  .arch{padding:11px 12px}
+  .arch-head{gap:7px;margin-bottom:5px}
+  .arch-lv{font-size:11px;padding:2px 7px}
+  .arch-title{font-size:15px}
+  .arch-lock{font-size:11px}
+  .arch-body{font-size:13.5px;line-height:1.75}
+  .arch.locked .arch-body{font-size:12px}
+  .arch-sub{font-size:12px}
+  .gear-box{padding:10px 11px}
+  .gear-box .gname{font-size:15px}
+  .gear-box .gtxt{font-size:12.5px}
+  .gear-box .gstats{font-size:11.5px}
+  .rd-panel{padding:12px}
+  .rd-head h4{font-size:16px}
+  .rd-head .rdnow{font-size:14px}
+  .rd-row{padding:9px 0;gap:10px}
+  .rd-row .rdnm{font-size:14px}
+  .rd-row .rddesc{font-size:12px;line-height:1.55}
+  .rd-row .btn{min-width:96px;min-height:40px;font-size:13px}
+  .dos-tip{font-size:12px;line-height:1.7}
+  .intel-panel{padding:11px 12px}
+  .intel-kicker{font-size:11px}
+  .intel-desc{font-size:13.5px}
+  .intel-cell{font-size:12.5px;padding:5px 8px}
+  .intel-cell .ik{font-size:11px}
+  .intel-note{font-size:12px}
+  .tabs{gap:8px}
+  .tab{min-height:46px;font-size:15px}
+  .gear-sec h4{font-size:15px}
+  .gear-sec h4 small{font-size:11px}
+  .equip-summary .es b{font-size:18px}
+  .equip-summary .es span{font-size:10.5px}
+  .slot-row{padding:11px}
+  .slot-ico{width:46px;height:46px;font-size:21px}
+  .slot-name{font-size:15px}
+  .slot-desc{font-size:12px}
+  .owned-row{padding:9px 10px}
+  .owned-row .on{font-size:14px}
+  .owned-row .od{font-size:12px}
+  .owned-row .btn{min-height:38px;font-size:13px}
+  .owned-list{max-height:320px}
+  .acc-row{padding:9px 10px}
+  .acc-row .an{font-size:14px}
+  .acc-row .ad{font-size:12px}
+  .acc-row .btn{min-height:38px;font-size:13px}
+  .deck-top{font-size:13px}
+  .deck-row{padding:8px 10px}
+  .deck-row .dn{font-size:14px;min-width:110px}
+  .deck-row .dc{font-size:12px}
+  .deck-row .dq{font-size:11px}
+  .deck-row .btn{width:34px;height:34px;font-size:18px}
+  .coll-row{padding:8px 10px}
+  .coll-row .cn{font-size:14px;min-width:120px}
+  .coll-row .cc{font-size:12px}
+  .coll-row .cq{font-size:11.5px}
+  .coll-row .btn{width:36px;height:34px;font-size:18px}
+  .wb-stat{font-size:13px}
+  .wb-top .btn{min-height:38px;font-size:12px}
+  .wb-row{padding:8px 10px}
+  .wb-row .ww{font-size:15px}
+  .wb-row .wz{font-size:12px}
+  .wb-row .wr{font-size:11px}
+  .wb-row .sp{width:36px;height:36px;font-size:16px}
+  .help p,.help li{font-size:13.5px}
+  .help h4{font-size:15px}
+  .cl-item{font-size:12.5px}
+  .data-box p{font-size:12px}
+  .data-actions .btn{min-height:40px;font-size:12.5px}
+  .json-preview{font-size:11.5px}
+  .toggle-row{font-size:13px}
+  .result-title{font-size:28px}
+  .result-sub{font-size:12.5px}
+  .result-ab{font-size:16px}
+  .result-grid{gap:8px}
+  .result-cell{padding:10px 6px}
+  .result-cell b{font-size:21px}
+  .result-cell span{font-size:10.5px}
+  .reward-line{font-size:13.5px}
+  .reward-line b{font-size:18px}
+  .reward-note,.unlock-toast{font-size:12px}
+  .ending-title{font-size:28px}
+  .ending-text{font-size:14px}
+  .confirm-msg{font-size:15px}
+  /* BATTLE */
+  .battle-screen{max-width:980px}
+  .bhud{padding:11px 16px 10px}
+  .bhud-r1{gap:6px;margin-bottom:7px}
+  .bhud-day{font-size:15px}
+  .bhud-r1 .chip{font-size:12px;padding:3px 8px}
+  .bhud-r2{gap:12px}
+  .statbar .sl{font-size:11.5px;margin-bottom:4px}
+  .statbar .sl b{font-size:13px}
+  .statbar .track{height:15px}
+  .statbar .sh{font-size:10px}
+  .bhud-r3{gap:8px;margin-top:7px}
+  .ap-wrap{gap:6px}
+  .ap-wrap .aplabel{font-size:11px}
+  .ap-pips i{width:16px;height:16px}
+  .bhud-tag{font-size:11px;padding:3px 8px}
+  .scene{min-height:260px}
+  .scene-top{gap:8px;padding:10px 12px 0}
+  .turn-badge{padding:5px 9px;min-width:78px}
+  .turn-badge b{font-size:12px}
+  .turn-badge span{font-size:10px}
+  .enemy-top{padding:6px 10px 7px}
+  .enemy-top .ename{font-size:16px}
+  .enemy-top .ecode{font-size:10px}
+  .enemy-top .estage{font-size:10px;padding:1px 6px}
+  .ehp-track{height:9px;margin-top:5px}
+  .ehp-num{font-size:10px;margin-top:2px}
+  .pause-btn{width:42px;height:42px;font-size:18px}
+  .enemy-wrap{top:13%;height:42%;min-height:170px;max-height:260px;max-width:48%;padding:7px}
+  .enemy-wrap::before{font-size:8.5px;left:7px;top:7px;padding:1px 5px}
+  .enemy-name-under{font-size:11px;bottom:12px;padding:2px 10px}
+  .intent-chip{right:12px;bottom:12px;padding:7px 10px;max-width:52%}
+  .intent-chip .it{font-size:10px}
+  .intent-pill{font-size:12px;padding:2px 8px}
+  .intent-pill small{font-size:10px}
+  .intent-sub{font-size:10.5px}
+  .employee{left:8%;height:40%;max-height:170px;bottom:8%}
+  .employee .emp-label{font-size:9.5px;bottom:-14px}
+  .dmg-pop{font-size:26px}
+  .dmg-pop.crit{font-size:34px}
+  .hand-panel{max-height:44dvh}
+  .ap-warning{font-size:12px;padding:6px 10px}
+  .hand-head{padding:9px 16px 5px;width:100%;max-width:900px;margin:0 auto}
+  .hand-info{font-size:11.5px;gap:8px}
+  .hand-info .ht{font-size:14px}
+  .deck-pill{font-size:10.5px;padding:2px 7px}
+  .btn-endturn{min-height:48px;padding:9px 20px;font-size:15px;border-radius:6px}
+  .hand{width:100%;max-width:900px;margin:0 auto;padding:8px 16px 14px;gap:10px;min-height:170px;align-items:stretch}
+  .card{flex:1 0 136px;width:auto;max-width:178px;min-height:150px;max-height:180px;padding:11px 11px 9px}
+  .card .cost{width:36px;height:31px;font-size:18px}
+  .card .ctype{font-size:10px;margin-left:32px}
+  .card .cname{font-size:16px;margin:5px 0 4px}
+  .card .cdesc{font-size:11.5px;line-height:1.45}
+  .card .cprev{font-size:11.5px;margin-top:5px}
+  .card .sigmark{font-size:9px}
+  .card:disabled::after{font-size:12px;padding:3px 10px}
+  .hand-empty{min-height:140px;font-size:13px}
+  /* QUESTION LAYER */
+  .q-layer{padding:16px}
+  .q-card{max-width:680px;padding:18px 20px 20px;border-radius:12px}
+  .q-head{gap:9px;margin-bottom:9px}
+  .q-badge{font-size:12px;padding:3px 9px}
+  .q-cardinfo{font-size:11.5px}
+  .q-time{font-size:13px}
+  .q-timer{height:5px;margin-bottom:14px}
+  .q-prompt{padding:4px 2px 10px}
+  .q-kicker{font-size:11px}
+  .q-word{font-size:clamp(34px,6vw,50px);gap:12px}
+  .q-word .pos{font-size:14px;padding:2px 7px}
+  .q-sentence{font-size:20px;line-height:1.7;padding:12px 14px}
+  .q-sentence .blank{min-width:90px}
+  .q-speak{width:38px;height:38px;font-size:17px}
+  .q-options{gap:10px;margin-top:8px}
+  .q-opt{min-height:62px;font-size:16.5px;padding:11px 14px;gap:10px;border-radius:6px}
+  .q-opt .ol{width:28px;height:28px;font-size:13px}
+  .q-feedback{padding:12px 13px;margin-top:10px}
+  .q-fb-line{font-size:16px}
+  .q-fb-line small{font-size:11px}
+  .q-fb-body{font-size:13px;margin-top:6px}
+  .q-fb-note{font-size:11.5px}
+  .q-continue{min-height:40px;padding:7px 14px;font-size:13px}
+  .toast{font-size:14px;padding:11px 18px;max-width:70vw}
+}
+/* 平板横屏（矮而宽的 1024×768 / 1180×820）：标题页压缩为双列按钮，整屏可见 */
+@media (min-width:900px) and (min-height:560px) and (max-height:840px) and (orientation:landscape){
+  .title-screen{padding:16px 16px 14px;justify-content:flex-start}
+  .title-emblem{width:84px;height:84px;margin:10px 0 6px}
+  .title-emblem .core{width:58px;height:58px;font-size:26px}
+  .title-screen h1{font-size:44px}
+  .title-en{font-size:12px;margin-top:5px}
+  .title-tag{margin-top:6px;font-size:11px}
+  .title-desc{font-size:13.5px;line-height:1.65;margin-top:9px;max-width:700px}
+  .title-actions{flex-direction:row;width:min(560px,100%);margin-top:12px;gap:10px}
+  .title-actions .btn{min-height:48px;font-size:15px;flex:1}
+  .title-secondary{width:min(560px,100%);margin-top:8px}
+  .title-secondary .btn{min-height:40px;font-size:12px}
+  .title-meta{margin-top:10px;gap:5px}
+  .title-foot{margin-top:8px;font-size:9.5px}
+  .title-save-info{margin-top:6px}
+}
 </style>
 </head>
 <body>
@@ -903,7 +1187,7 @@ const RD_COSTS = {
 };
 const PORTRAITS = {"beauty":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IUf8bvNvSo6mVOx2mbacEeT1nng","big_bird":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HOtGbXc8pohd7Mxtlv0cPUgenid","bloodbath":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JIEHbhWEzohHz1xoSjlciNe0nTh","blue_star":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AYT3bt7W6o7PqGxSoaScv4wMneh","burrowing":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O7ysbA8kPopS9BxmHbjcgCNknUd","censored":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WCjibiwokoyM53xkhx5ciW1pnwf","fairy":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PMmgb8yD0oomi2xDV2icjTDXnW2","funeral":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NRDdb53w8omkZ5xNZo5cb2BWnag","helper":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Vi2ibn46YoX8UpxYAwBc39n1nWh","laetitia":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H2Yhbyu2eoJJsqxHDzOcsdcanof","little_red":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LOfrbvvlIoFacIxO8RGc5pGJn0b","melting":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Xr1sbB63IoLbwbxYnm2cvRlGnNe","mhz":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/K8xVbxHyeo2ho8x3TD9cYo8nnYf","nothing":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RPmtbpDXXo79T6xOSfWcpcC7njb","old_lady":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SGabb0vLAouuqyxGs9lcc7zgnyh","one_sin":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WmLnbNHOvobZRjxLHhOcIXggnNb","orchestra":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TM0mbkKYMoxwjfxFLjxcbxBonsb","punishing":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VOHmbsE9IoSz9XxpxSvceMfcn2g","queen_bee":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RS9PbAe1EoxIylx7cqXcUslknve","queen_hatred":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ad0ibs8GqoFly4xxuGjcNdOMnWN","scorched":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PeLcbMGOjoFL2KxzlkscOsxFnGf","singing":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Q7XIbJdvmoTwLIxXiImcQU2xnp8","snow_queen":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SSjXb9tYfo66qGxCH52cyyuyndY","whitenight":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZEGJbTZFHoGWYCx9150cztQQnic","woodsman":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WLFQb5n6sopWe7xCcxgcLHkRnRf","you_happy":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HcfIbOv7SotRdTxR4FscDUyNnSb"};
 
-function effText(eff){
+function effText(eff, kind){
   if(!eff) return '';
   const map = {
     hp: v=>`最大HP +${v}`, sp: v=>`最大SP +${v}`, atk: v=>`攻击牌伤害 +${v}`,
@@ -912,7 +1196,16 @@ function effText(eff){
     firstAp: v=>`每场工作首回合 AP +1`, dmgReduce: v=>`受到所有伤害 -${Math.round(v*100)}%`,
     shieldStart: v=>`每回合开始获得 ${v} 护盾`, spRegen: v=>`每回合开始回复 ${v} SP`
   };
+  if(kind === 'weapon'){
+    // 武器词条在 computePlayer 中映射为「每次答对」触发
+    map.sp = v=>`每次答对回复 ${v} SP`;
+    map.heal = v=>`每次答对回复 ${v} HP`;
+    map.shield = v=>`每次答对获得 ${v} 护盾`;
+  }
   return Object.keys(eff).filter(k=>map[k]).map(k=>map[k](eff[k])).join('；');
+}
+function resText(res){
+  return ['RED','WHITE','BLACK','PALE'].map(k=>`${k} ${res[k].toFixed(2)}`).join(' / ');
 }
 
 const AB_SEED = [
@@ -921,9 +1214,9 @@ const AB_SEED = [
     appearance:'悬浮在收容室中央的苍白颅骨，被荆棘缠绕，沉默地注视每一名员工。它不主动攻击，却从不移开视线。',
     acc:{name:'荆棘冠冕', eff:{sp:10, correctSp:1}},
     weapon:{name:'忏悔', atk:4, eff:{sp:2}},
-    armorName:'忏悔之袍',
+    armorName:'忏悔',
     sig:{name:'忏悔之钉', cost:2, dtype:'WHITE', dmg:26, sp:8, desc:'攻击 26（WHITE），若命中则回复 8 SP'} },
-  { id:'you_happy', code:'T-09-94', name:'你必须要幸福', en:'You Must Be Happy', risk:0, primary:'WHITE', secondary:'RED', portrait:'you_happy',
+  { id:'you_happy', code:'T-09-94', name:'你必须要幸福', en:'You Must Be Happy', risk:0, primary:'WHITE', secondary:'RED', portrait:'you_happy', weaponCanon:false, armorCanon:false,
     tagline:'「幸福，只需要轻轻一按。」',
     appearance:'一把巨大的座椅与无数按钮组成的机器，屏幕上永远显示着 YES 或 NO。没人知道按下去之后，坐上去的人去了哪里。',
     acc:{name:'渴望之心', eff:{firstAp:1}},
@@ -934,174 +1227,174 @@ const AB_SEED = [
     tagline:'「来参加盛宴吧，每一口都是祝福。」',
     appearance:'由鲜花、藤蔓与小小翅膀围成的盛宴，中央是永远无法满足的饥饿。它们热情地邀请每一位路过的员工。',
     acc:{name:'精灵花粉', eff:{correctShield:2}},
-    weapon:{name:'妖精之牙', atk:4, eff:{shield:2}},
-    armorName:'花藤礼装',
+    weapon:{name:'翅振', atk:4, eff:{shield:2}},
+    armorName:'翅振',
     sig:{name:'妖精祝祷', cost:1, shield:12, sp:6, desc:'护盾 12，回复 6 SP'} },
 
   { id:'scorched', code:'F-01-02', name:'焦化少女', en:'Scorched Girl', risk:1, primary:'RED', secondary:'RED', portrait:'scorched',
     tagline:'「火柴燃尽时，我会找到回家的路。」',
     appearance:'被烧焦的火柴少女，胸口插着半截未燃尽的火柴，头顶跳动着微弱的火星。她一直在寻找第四个家人。',
     acc:{name:'四号火柴', eff:{firstAtk:3}},
-    weapon:{name:'焦黑火柴', atk:6, eff:{firstAtk:4}},
-    armorName:'余烬外衣',
+    weapon:{name:'终末火柴之光', atk:6, eff:{firstAtk:4}},
+    armorName:'终末火柴之光',
     sig:{name:'四号火柴', cost:2, dtype:'RED', dmg:24, buff:0.15, desc:'攻击 24（RED），本回合增伤 +15%'} },
   { id:'old_lady', code:'O-01-12', name:'老妇人', en:'Old Lady', risk:1, primary:'WHITE', secondary:'WHITE', portrait:'old_lady',
     tagline:'「好孩子，来陪陪我吧。」',
     appearance:'坐在摇椅上的巨大老妇人，手里不断编织着永远织不完的围巾。她的孤独会一点点渗进你的精神。',
     acc:{name:'旧毛线团', eff:{sp:8}},
-    weapon:{name:'孤独织针', atk:6, eff:{sp:2}},
-    armorName:'老妇披肩',
+    weapon:{name:'孤独', atk:6, eff:{sp:2}},
+    armorName:'孤独',
     sig:{name:'孤独絮语', cost:1, shield:8, weaken:0.2, desc:'护盾 8，本回合敌方伤害 -20%'} },
   { id:'mhz', code:'T-06-27', name:'1.76 兆赫', en:'1.76 MHz', risk:1, primary:'WHITE', secondary:'WHITE', portrait:'mhz',
     tagline:'「这是录音，记录着我们绝不该忘记的那一天。」',
     appearance:'收容单元里没有实体，只有满屏跳动的静电与永不停止的广播噪音。盯着屏幕看太久，会听见熟悉的人声。',
     acc:{name:'失真耳机', eff:{sp:12}},
-    weapon:{name:'白噪调谐器', atk:5, eff:{firstAtk:5}},
-    armorName:'静电屏蔽服',
+    weapon:{name:'噪音', atk:5, eff:{firstAtk:5}},
+    armorName:'噪音',
     sig:{name:'白噪干扰', cost:1, draw:2, buff:0.10, desc:'抽 2 张牌，本回合增伤 +10%'} },
   { id:'punishing', code:'O-02-56', name:'惩戒鸟', en:'Punishing Bird', risk:1, primary:'RED', secondary:'WHITE', portrait:'punishing',
     tagline:'「啄食罪恶，直到世界安静。」',
     appearance:'一只白色小鸟，红色眼睛，黑色喙。体型虽小，却总在你不注意时靠近，然后狠狠啄下去。',
     acc:{name:'白色羽毛', eff:{correctShield:2}},
-    weapon:{name:'惩戒之喙', atk:6, eff:{firstAtk:3}},
-    armorName:'鸟羽斗篷',
+    weapon:{name:'小喙', atk:6, eff:{firstAtk:3}},
+    armorName:'小喙',
     sig:{name:'惩罚啄击', cost:2, dtype:'RED', dmg:28, draw:1, desc:'攻击 28（RED），抽 1 张'} },
   { id:'beauty', code:'F-02-44', name:'美女和野兽', en:'Beauty and the Beast', risk:1, primary:'WHITE', secondary:'RED', portrait:'beauty',
     tagline:'「无论你变成什么模样，我都会留下。」',
     appearance:'被藤蔓与烛台环绕的巨兽，仍然保留着人类般哀伤的眼神。它不断在墙上刻下同一个名字。',
     acc:{name:'枯萎玫瑰', eff:{hp:10}},
-    weapon:{name:'荆棘烛台', atk:6, eff:{heal:2}},
-    armorName:'玫瑰藤甲',
+    weapon:{name:'犄角', atk:6, eff:{heal:2}},
+    armorName:'犄角',
     sig:{name:'荆棘之心', cost:1, shield:16, desc:'护盾 16'} },
   { id:'bloodbath', code:'T-05-51', name:'血浴缸', en:'Bloodbath', risk:1, primary:'WHITE', secondary:'RED', portrait:'bloodbath',
     tagline:'「水龙头里流出的，从来都不是水。」',
     appearance:'锈迹斑斑的浴缸，暗红色液体不断从龙头滴落，映出扭曲的人影。水面偶尔会浮起一只苍白的手。',
     acc:{name:'锈蚀水龙头', eff:{correctHeal:2}},
-    weapon:{name:'血浴水管', atk:7, eff:{heal:2}},
-    armorName:'血渍雨衣',
+    weapon:{name:'割腕者', atk:7, eff:{heal:2}},
+    armorName:'割腕者',
     sig:{name:'血浴', cost:2, dtype:'RED', dmg:22, heal:8, desc:'攻击 22（RED），回复 8 HP'} },
 
   { id:'snow_queen', code:'F-01-37', name:'冰雪女皇', en:'The Snow Queen', risk:2, primary:'WHITE', secondary:'WHITE', portrait:'snow_queen',
     tagline:'「雪一直下……春天，还会来吗？」',
     appearance:'头戴冰冠、披着雪白长袍的女皇，所到之处结满冰晶与寒霜。她一直在等待一个不会再回来的孩子。',
     acc:{name:'冰晶碎片', eff:{sp:12}},
-    weapon:{name:'冰晶细剑', atk:9, eff:{shield:3}},
-    armorName:'冰雪女皇长袍',
+    weapon:{name:'霜之碎片', atk:9, eff:{shield:3}},
+    armorName:'霜之碎片',
     sig:{name:'冰封之吻', cost:2, dtype:'WHITE', dmg:24, weaken:0.2, desc:'攻击 24（WHITE），本回合敌方伤害 -20%'} },
-  { id:'singing', code:'O-05-30', name:'歌唱机', en:'Singing Machine', risk:2, primary:'WHITE', secondary:'WHITE', portrait:'singing',
+  { id:'singing', code:'O-05-30', name:'歌唱机', en:'Singing Machine', risk:2, primary:'WHITE', secondary:'WHITE', portrait:'singing', armorCanon:false,
     tagline:'「听啊，多美的歌声……进来吧，成为它的一部分。」',
     appearance:'生锈的机器中央有两只巨大的扬声器，像眼睛一样凝视着门口。它的旋律会让员工不由自主地走向它。',
     acc:{name:'金色音符', eff:{sp:8, hp:8}},
-    weapon:{name:'高音喇叭', atk:8, eff:{sp:3}},
+    weapon:{name:'协奏放射器', atk:8, eff:{sp:3}},
     armorName:'隔音外壳',
     sig:{name:'安魂曲', cost:2, dtype:'WHITE', dmg:22, draw:1, desc:'攻击 22（WHITE），抽 1 张'} },
   { id:'woodsman', code:'F-05-32', name:'热心的樵夫', en:'Warm-Hearted Woodsman', risk:2, primary:'WHITE', secondary:'RED', portrait:'woodsman',
     tagline:'「我的心……被谁拿走了？」',
     appearance:'由钢铁与苔藓构成的巨人，单膝跪地，双手握着一把沾满锈血的巨斧。它的胸腔里只剩下一个空洞。',
     acc:{name:'苔藓铁片', eff:{hp:14}},
-    weapon:{name:'空心巨斧', atk:9, eff:{firstAtk:6}},
-    armorName:'空心铁甲',
+    weapon:{name:'伐木者', atk:9, eff:{firstAtk:6}},
+    armorName:'伐木者',
     sig:{name:'空心巨斧', cost:2, dtype:'RED', dmg:28, buff:0.10, desc:'攻击 28（RED），本回合增伤 +10%'} },
   { id:'funeral', code:'T-01-68', name:'亡蝶葬仪', en:'Funeral of the Dead Butterflies', risk:2, primary:'WHITE', secondary:'BLACK', portrait:'funeral',
     tagline:'「愿逝者安息，愿生者不再哭泣。」',
     appearance:'披着黑色斗篷的高挑身影，脸被蝴蝶遮盖，手中捧着小小的棺木。它只为那些无人送别的人而来。',
     acc:{name:'黑蝶标本', eff:{sp:12}},
-    weapon:{name:'送葬之刃', atk:9, eff:{heal:2}},
-    armorName:'葬仪黑衣',
+    weapon:{name:'圣宣', atk:9, eff:{heal:2}},
+    armorName:'圣宣',
     sig:{name:'蝶葬', cost:1, shield:8, draw:1, desc:'护盾 8，抽 1 张'} },
   { id:'laetitia', code:'O-01-67', name:'蕾蒂希娅', en:'Laetitia', risk:2, primary:'BLACK', secondary:'RED', portrait:'laetitia',
     tagline:'「来拆礼物吧！里面一定是你最喜欢的东西。」',
     appearance:'抱着礼物盒的小女孩，笑容天真，身后的影子却长出无数细小的手。她的礼物，从来没有人能完好无损地拆开。',
     acc:{name:'礼物缎带', eff:{correctShield:3}},
-    weapon:{name:'礼物盒', atk:8, eff:{sp:2}},
-    armorName:'礼物包装',
+    weapon:{name:'蕾蒂希娅', atk:8, eff:{sp:2}},
+    armorName:'蕾蒂希娅',
     sig:{name:'礼物盒', cost:1, dtype:'BLACK', dmg:12, draw:1, desc:'攻击 12（BLACK），抽 1 张'} },
   { id:'helper', code:'T-05-41', name:'小帮手', en:'All-Around Helper', risk:2, primary:'RED', secondary:'RED', portrait:'helper',
     tagline:'「血覆盖了整个地板，尖叫声四起，人们四散奔逃……」',
     appearance:'圆滚滚的白色清洁机器人，红色电子眼弯成笑意，四只机械爪沾满血污。它只是想把这个地方打扫干净。',
     acc:{name:'清洁刷头', eff:{firstAtk:4}},
-    weapon:{name:'高速旋转刃', atk:10, eff:{firstAtk:5}},
-    armorName:'清洁外壳',
+    weapon:{name:'粉碎机Mk4', atk:10, eff:{firstAtk:5}},
+    armorName:'粉碎机Mk4',
     sig:{name:'清扫模式', cost:2, dtype:'RED', dmg:26, shield:8, desc:'攻击 26（RED），护盾 8'} },
 
   { id:'big_bird', code:'O-02-40', name:'大鸟', en:'Big Bird', risk:3, primary:'BLACK', secondary:'RED', portrait:'big_bird',
     tagline:'「灯亮了，别害怕……让我带你回家。」',
     appearance:'由树枝、羽毛与无数眼睛构成的巨大怪鸟，提着一盏昏黄的灯。它坚信自己是在保护迷路的人。',
     acc:{name:'不灭提灯', eff:{sp:10, correctSp:1}},
-    weapon:{name:'提灯之眼', atk:11, eff:{shield:3}},
-    armorName:'黑羽斗篷',
+    weapon:{name:'目灯', atk:11, eff:{shield:3}},
+    armorName:'目灯',
     sig:{name:'提灯之眼', cost:2, dtype:'BLACK', dmg:24, weaken:0.15, desc:'攻击 24（BLACK），本回合敌方伤害 -15%'} },
   { id:'queen_hatred', code:'O-01-04', name:'憎恶女王', en:'The Queen of Hatred', risk:3, primary:'BLACK', secondary:'WHITE', portrait:'queen_hatred',
     tagline:'「爱与憎恶，本来就只有一线之隔。」',
     appearance:'穿着魔法少女裙装的少女，心形法杖顶端却睁开了令人不安的独眼。她曾经是守护城市的希望。',
     acc:{name:'破碎心形石', eff:{sp:10, hp:10}},
-    weapon:{name:'憎恶法杖', atk:12, eff:{sp:3}},
-    armorName:'憎恶礼裙',
+    weapon:{name:'以爱与恨之名', atk:12, eff:{sp:3}},
+    armorName:'以爱与恨之名',
     sig:{name:'憎恶波动', cost:2, dtype:'BLACK', dmg:26, draw:1, desc:'攻击 26（BLACK），抽 1 张'} },
   { id:'queen_bee', code:'T-04-50', name:'蜂后', en:'Queen Bee', risk:3, primary:'RED', secondary:'BLACK', portrait:'queen_bee',
     tagline:'「工蜂们，把入侵者带回巢里。」',
     appearance:'巨大的蜂巢悬在收容室顶部，蜂后臃肿的腹部微微起伏，空气中满是翅鸣。整间收容室都是它的巢。',
     acc:{name:'蜂王浆', eff:{correctHeal:2}},
-    weapon:{name:'蜂后毒刺', atk:11, eff:{heal:3}},
-    armorName:'蜂巢甲壳',
+    weapon:{name:'黄蜂', atk:11, eff:{heal:3}},
+    armorName:'黄蜂',
     sig:{name:'蜂群毒素', cost:2, dtype:'RED', dmg:24, shield:10, desc:'攻击 24（RED），护盾 10'} },
   { id:'little_red', code:'F-01-57', name:'小红帽雇佣兵', en:'Little Red Riding Hooded Mercenary', risk:3, primary:'RED', secondary:'RED', portrait:'little_red',
     tagline:'「大灰狼，不管追到天涯海角，我都会杀了你。」',
     appearance:'披着猩红兜帽的雇佣兵，手持双枪与猎刀，眼神比狼更凶狠。她的猎物只有一个。',
     acc:{name:'红色兜帽', eff:{firstAtk:5}},
-    weapon:{name:'猎狼双刃', atk:13, eff:{firstAtk:7}},
-    armorName:'猎狼皮甲',
+    weapon:{name:'猩红创痕', atk:13, eff:{firstAtk:7}},
+    armorName:'猩红创痕',
     sig:{name:'猎狼斩', cost:3, dtype:'RED', dmg:42, desc:'攻击 42（RED）'} },
-  { id:'burrowing', code:'O-04-72', name:'掘地天堂', en:'The Burrowing Heaven', risk:3, primary:'BLACK', secondary:'RED', portrait:'burrowing',
+  { id:'burrowing', code:'O-04-72', name:'穿刺乐园', en:'The Burrowing Heaven', risk:3, primary:'BLACK', secondary:'RED', portrait:'burrowing',
     tagline:'「不要移开视线……否则它就会出现在你身后。」',
     appearance:'长满眼睛与荆棘的黑色巨树，树根像触手一样不断向天花板与地板掘进。被它注视时，连呼吸都变得困难。',
     acc:{name:'荆棘之眼', eff:{sp:12, firstAtk:3}},
-    weapon:{name:'掘地荆棘', atk:12, eff:{firstAtk:6}},
-    armorName:'天堂荆棘',
+    weapon:{name:'穿刺极乐', atk:12, eff:{firstAtk:6}},
+    armorName:'穿刺极乐',
     sig:{name:'穿刺', cost:2, dtype:'BLACK', dmg:16, buff:0.25, desc:'攻击 16（BLACK），本回合增伤 +25%'} },
 
   { id:'nothing', code:'O-06-20', name:'「一无所有」', en:'Nothing There', risk:4, primary:'RED', secondary:'BLACK', portrait:'nothing',
     tagline:'「我——要——回——家——」',
     appearance:'披着人皮的怪肉，不断模仿着它曾吞噬过的员工，声音扭曲而悲伤。它学得越来越像了。',
     acc:{name:'拟态皮膜', eff:{hp:25, firstAtk:4}},
-    weapon:{name:'拟态巨刃', atk:14, eff:{heal:3}},
-    armorName:'拟态外壳',
+    weapon:{name:'拟态', atk:14, eff:{heal:3}},
+    armorName:'拟态',
     sig:{name:'拟态', cost:2, dtype:'RED', dmg:30, heal:6, desc:'攻击 30（RED），回复 6 HP'} },
   { id:'whitenight', code:'T-03-46', name:'白夜', en:'WhiteNight', risk:4, primary:'PALE', secondary:'WHITE', portrait:'whitenight',
     tagline:'「我必再来，在第七日。」',
     appearance:'六翼天使般的发光体，十二只翅膀上长满眼睛，头顶悬浮着荆棘与光环。它的降临，本身就是一种救赎与毁灭。',
     acc:{name:'圣光羽翼', eff:{sp:15, hp:20, correctHeal:1}},
-    weapon:{name:'白夜圣杖', atk:15, eff:{sp:4}},
-    armorName:'白夜圣衣',
+    weapon:{name:'失乐园', atk:15, eff:{sp:4}},
+    armorName:'失乐园',
     sig:{name:'白夜降临', cost:3, dtype:'PALE', dmg:40, sp:10, desc:'攻击 40（PALE），回复 10 SP'} },
   { id:'orchestra', code:'T-01-31', name:'沉默乐团', en:'The Silent Orchestra', risk:4, primary:'WHITE', secondary:'BLACK', portrait:'orchestra',
     tagline:'「演出开始，请保持安静。」',
     appearance:'四个无面乐手站在聚光灯下，指挥抬起双手，整个收容室便陷入无声的掌声。没有人能听完第四乐章。',
     acc:{name:'指挥棒', eff:{sp:12, firstAtk:5}},
-    weapon:{name:'终曲指挥棒', atk:14, eff:{shield:4}},
-    armorName:'演奏燕尾服',
+    weapon:{name:'Da Capo', atk:14, eff:{shield:4}},
+    armorName:'Da Capo',
     sig:{name:'第四乐章', cost:3, dtype:'WHITE', dmg:38, desc:'攻击 38（WHITE）'} },
-  { id:'censored', code:'O-03-89', name:'「CENSORED」', en:'CENSORED', risk:4, primary:'BLACK', secondary:'WHITE', portrait:'censored',
+  { id:'censored', code:'O-03-89', name:'「CENSORED」', en:'CENSORED', risk:4, primary:'BLACK', secondary:'WHITE', portrait:'censored', armorCanon:false,
     tagline:'「▇▇▇▇▇▇▇▇！」',
     appearance:'无法被完整观测的存在，所有关于它的影像都会被自动涂黑，只看一眼就会让精神崩溃。它的名字本身就是一种污染。',
     acc:{name:'涂黑胶带', eff:{hp:15, sp:15}},
-    weapon:{name:'数据删除刃', atk:15, eff:{firstAtk:8}},
+    weapon:{name:'「CENSORED」', atk:15, eff:{firstAtk:8}},
     armorName:'认知滤网',
     sig:{name:'数据删除', cost:3, dtype:'BLACK', dmg:34, buff:0.20, desc:'攻击 34（BLACK），本回合增伤 +20%'} },
   { id:'blue_star', code:'O-03-93', name:'蓝星', en:'Blue Star', risk:4, primary:'WHITE', secondary:'BLACK', portrait:'blue_star',
     tagline:'「仰望星空吧，然后成为它的一部分。」',
     appearance:'一团深蓝色的星云悬浮在收容室正中央，内部闪烁着无数只眼睛与低语。它看上去那么温柔，那么值得靠近。',
     acc:{name:'星尘碎片', eff:{sp:14, correctSp:1}},
-    weapon:{name:'星海权杖', atk:13, eff:{sp:4}},
-    armorName:'星海长袍',
+    weapon:{name:'新星之声', atk:13, eff:{sp:4}},
+    armorName:'新星之声',
     sig:{name:'星海引力', cost:2, dtype:'WHITE', dmg:18, draw:2, desc:'攻击 18（WHITE），抽 2 张'} },
-  { id:'melting', code:'D-03-109', name:'融解之爱', en:'Melting Love', risk:4, primary:'BLACK', secondary:'RED', portrait:'melting',
+  { id:'melting', code:'D-03-109', name:'溶解之爱', en:'Melting Love', risk:4, primary:'BLACK', secondary:'RED', portrait:'melting',
     tagline:'「请……抱抱我……」',
     appearance:'粉色的黏液不断从天花板滴落，聚合成一个渴望拥抱的人形，所触之物尽数融解。它只是太想被爱了。',
     acc:{name:'粉色黏液', eff:{correctHeal:2, correctShield:2}},
-    weapon:{name:'融解之触', atk:14, eff:{heal:4}},
-    armorName:'融解外膜',
-    sig:{name:'融解之爱', cost:2, dtype:'BLACK', dmg:26, heal:8, desc:'攻击 26（BLACK），回复 8 HP'} },
+    weapon:{name:'爱慕', atk:14, eff:{heal:4}},
+    armorName:'爱慕',
+    sig:{name:'溶解之拥', cost:2, dtype:'BLACK', dmg:26, heal:8, desc:'攻击 26（BLACK），回复 8 HP'} },
 ];
 
 const ABNORMALS = AB_SEED.map((a, idx) => {
@@ -1127,8 +1420,8 @@ const ABNORMALS = AB_SEED.map((a, idx) => {
     ...a, idx, riskKey: RISKS[r].k,
     portraitUrl: PORTRAITS[a.portrait] || '',
     acc: { ...a.acc, id:'acc_'+a.id, desc: effText(a.acc.eff) },
-    weapon: { ...a.weapon, id:'w_'+a.id, rank:r, desc: `攻击牌 +${a.weapon.atk} 伤害；${effText(a.weapon.eff)}` },
-    armor: { id:'a_'+a.id, name:a.armorName, rank:r, res, eff:aeff, desc:`四色倍率 RED ${res.RED} / WHITE ${res.WHITE} / BLACK ${res.BLACK} / PALE ${res.PALE}；${effText(aeff)}` },
+    weapon: { ...a.weapon, id:'w_'+a.id, rank:r, canon:a.weaponCanon!==false, desc: `攻击牌 +${a.weapon.atk} 伤害；${effText(a.weapon.eff,'weapon')}` },
+    armor: { id:'a_'+a.id, name:a.armorName, rank:r, canon:a.armorCanon!==false, res, eff:aeff, desc:`四色倍率 ${resText(res)}；${effText(aeff)}` },
     cardId: 'sig_'+a.id,
   };
 });
@@ -2336,32 +2629,41 @@ function dossierBody(ab){
   arch += (contained && r.lv>=3) ? un(3, '伤害类型 · 具体伤害值', `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px"><span class="tag" style="color:${COLORS[ab.primary].color}">主 ${ab.primary} · ${COLORS[ab.primary].zh}</span><span class="tag" style="color:${COLORS[ab.secondary].color}">副 ${ab.secondary} · ${COLORS[ab.secondary].zh}</span></div><div>主伤害单次约 <b>${primDetail}</b>；副伤害 <b>${secDetail}</b>；当前每回合 <b>${E.hits} 段</b>（${stage.name}）。</div><div class="arch-sub">答错反击约 ${E.counterFlat} 点（${ab.primary==='PALE'?`PALE ${(E.counterPale*100).toFixed(1)}% 最大HP`:ab.primary}）。RED 扣 HP；WHITE 扣 SP；BLACK 同时扣 HP 与 SP；PALE 按最大 HP 百分比结算且无视护盾。</div>`) : lock(3,'伤害类型 · 具体伤害值','需 Lv.3 观察');
   arch += accOwned ? un(4, '饰品 · 特殊效果', `<div class="gear-box" style="margin-top:0"><div class="gname">${esc(ab.acc.name)} ${accOwned?'<span class="pill-ok" style="font-size:8px;padding:1px 5px">已获得</span>':''}</div><div class="gtxt">${esc(ab.acc.desc)}</div></div>`, '饰品自动进入饰品库，可在“卡组 / 装备”中最多装备 3 件。') : lock(4,'饰品 · 特殊效果','需 Lv.4 观察');
   if(contained && r.lv>=5){
+    const wTag = ab.weapon.canon === false ? ' <span class="tag fanon">同人补全</span>' : '';
+    const aTag = ab.armor.canon === false ? ' <span class="tag fanon">同人补全</span>' : '';
     arch += un(5, 'E.G.O 武器 · E.G.O 护甲', `<div class="gear-grid">
-      <div class="gear-box"><div class="gname">${esc(ab.weapon.name)} <span class="tag risk-${ab.riskKey}">${ab.riskKey}</span></div><div class="gtxt">E.G.O 武器 · 攻击牌 <b>+${ab.weapon.atk}</b> 伤害；${esc(effText(ab.weapon.eff))}</div><div class="gstats">等级压制：作为攻击方时按 ${ab.riskKey} 级武器计算伤害倍率。</div></div>
-      <div class="gear-box"><div class="gname">${esc(ab.armor.name)} <span class="tag risk-${ab.riskKey}">${ab.riskKey}</span></div><div class="gtxt">${resChips(ab.armor.res)}</div><div class="gstats">${esc(effText(ab.armor.eff))}。作为受击方时按 ${ab.riskKey} 级护甲承受等级压制与四色倍率。</div></div>
-    </div>`, '在下方研发终端消耗研发值研发后，将自动入库并装备。');
+      <div class="gear-box"><div class="gname">${esc(ab.weapon.name)} <span class="tag risk-${ab.riskKey}">${ab.riskKey}</span>${wTag}</div><div class="gtxt">E.G.O 武器 · 攻击牌 <b>+${ab.weapon.atk}</b> 伤害；${esc(effText(ab.weapon.eff,'weapon'))}</div><div class="gstats">等级压制：作为攻击方时按 ${ab.riskKey} 级武器计算伤害倍率。</div></div>
+      <div class="gear-box"><div class="gname">${esc(ab.armor.name)} <span class="tag risk-${ab.riskKey}">${ab.riskKey}</span>${aTag}</div><div class="gtxt">${resChips(ab.armor.res)}</div><div class="gstats">${esc(effText(ab.armor.eff))}。作为受击方时按 ${ab.riskKey} 级护甲承受等级压制与四色倍率。</div></div>
+    </div>`, '在下方研发终端消耗研发值研发后，将自动入库并装备。非官方标注项为原版未提供对应 E.G.O 时的同人补全。');
   } else {
     arch += lock(5,'E.G.O 武器 · E.G.O 护甲','需 Lv.5 观察');
   }
 
   let rd = '';
   if(contained){
+    // 未达对应观察等级时，研发终端不泄露专属卡牌 / 武器 / 护甲的名称与词条
     const mk = (kind, nm, desc, reqLv, done, cost)=>{
+      const locked = r.lv < reqLv;
+      const kindName = kind === 'card' ? '专属卡牌' : kind === 'weapon' ? 'E.G.O 武器' : 'E.G.O 护甲';
+      const dispNm = locked ? '？？？' : nm;
+      const dispDesc = locked ? `【档案加密】达到 Lv.${reqLv} 观察等级后解锁${kindName}研发（需 ${cost} R&D）。` : desc;
       let status = '';
       if(done) status = `<span class="pill-ok">已研发</span>`;
       else {
         const can = r.lv >= reqLv && sv.rd >= cost;
         status = `<button class="btn ${can?'btn-primary':''} btn-sm" ${can?'':'disabled'} onclick="Game.research('${ab.id}','${kind}')">研发 ${cost} R&amp;D</button>`;
       }
-      const lockTxt = r.lv < reqLv ? `需 Lv.${reqLv} 观察` : '';
-      return `<div class="rd-row"><div class="rdinfo"><div class="rdnm">${esc(nm)} ${lockTxt?`<span class="muted" style="font-size:9px;font-weight:400">· ${lockTxt}</span>`:''}</div><div class="rddesc">${esc(desc)}</div></div>${status}</div>`;
+      const lockTxt = locked ? `需 Lv.${reqLv} 观察` : '';
+      return `<div class="rd-row${locked?' rd-locked':''}"><div class="rdinfo"><div class="rdnm">${esc(dispNm)} ${lockTxt?`<span class="muted" style="font-size:9px;font-weight:400">· ${lockTxt}</span>`:''}</div><div class="rddesc">${esc(dispDesc)}</div></div>${status}</div>`;
     };
+    const wFanon = ab.weapon.canon === false ? '（同人补全）' : '';
+    const aFanon = ab.armor.canon === false ? '（同人补全）' : '';
     rd = `<div class="rd-panel">
       <div class="rd-head"><h4>研发终端 // R&amp;D TERMINAL</h4><span class="rdnow">可用研发值 ${fmtNum(sv.rd)}</span></div>
       ${mk('card', `专属卡牌 · ${card.name}`, `${card.cost} AP · ${card.desc}。研发后收入卡组（卡组已满 16 张时需手动调整）。`, 2, !!r.card, RD_COSTS.card[ab.risk])}
-      ${mk('weapon', `E.G.O 武器 · ${ab.weapon.name}`, `攻击牌 +${ab.weapon.atk} 伤害；${effText(ab.weapon.eff)}。研发后自动装备。`, 5, !!r.weapon, RD_COSTS.weapon[ab.risk])}
-      ${mk('armor', `E.G.O 护甲 · ${ab.armor.name}`, `${resChips(ab.armor.res)}；${effText(ab.armor.eff)}。研发后自动装备。`, 5, !!r.armor, RD_COSTS.armor[ab.risk])}
-      <div class="dos-tip">研发值通过每次成功收容工作结算获得；回炉旧异想体、挑战高观察奖励，是凑齐 E.G.O 套装与专属卡组的唯一途径。</div>
+      ${mk('weapon', `E.G.O 武器 · ${ab.weapon.name}${wFanon}`, `攻击牌 +${ab.weapon.atk} 伤害；${effText(ab.weapon.eff,'weapon')}。研发后自动装备。`, 5, !!r.weapon, RD_COSTS.weapon[ab.risk])}
+      ${mk('armor', `E.G.O 护甲 · ${ab.armor.name}${aFanon}`, `${resText(ab.armor.res)}；${effText(ab.armor.eff)}。研发后自动装备。`, 5, !!r.armor, RD_COSTS.armor[ab.risk])}
+      <div class="dos-tip">研发值通过每次成功收容工作结算获得；回炉旧异想体、挑战高观察奖励，是凑齐 E.G.O 套装与专属卡组的唯一途径。E.G.O 名称按《脑叶公司》Wiki 武器 / 护甲速查表核对；原版未提供对应护甲的异想体以“同人补全”标注。</div>
     </div>`;
   } else {
     rd = `<div class="dos-tip" style="margin-top:10px">收容后解锁研发终端：Lv.2 可研发专属卡牌，Lv.4 获得饰品，Lv.5 解锁并研发 E.G.O 武器与护甲。</div>`;
@@ -2464,7 +2766,8 @@ function loadoutBody(){
     </div>`;
     const slotRow = (isW, item)=>{
       const rank = RISKS[item.rank].k;
-      return `<div class="slot-row"><div class="slot-ico">${isW?'⚔':'⛨'}</div><div class="slot-main"><div class="slot-name">${esc(item.name)} <span class="tag risk-${rank}">${rank}</span> <span class="muted" style="font-size:9px;font-weight:400">${isW?'E.G.O 武器':'E.G.O 护甲'}</span></div><div class="slot-desc">${esc(item.desc)}</div></div></div>`;
+      const fanon = item.canon === false ? ' <span class="tag fanon">同人补全</span>' : '';
+      return `<div class="slot-row"><div class="slot-ico">${isW?'⚔':'⛨'}</div><div class="slot-main"><div class="slot-name">${esc(item.name)} <span class="tag risk-${rank}">${rank}</span>${fanon} <span class="muted" style="font-size:9px;font-weight:400">${isW?'E.G.O 武器':'E.G.O 护甲'}</span></div><div class="slot-desc">${esc(item.desc)}</div></div></div>`;
     };
     h += `<div class="gear-sec"><h4>当前装备 <small>下一场收容工作时生效</small></h4>${slotRow(true, P.weapon)}${slotRow(false, P.armor)}</div>`;
     // 饰品
@@ -2485,7 +2788,7 @@ function loadoutBody(){
     sv.inventory.weapons.forEach(id=>{
       const w = WEAPONS[id]; if(!w) return;
       const eq = sv.equip.weapon === id; const rank = RISKS[w.rank].k;
-      h += `<div class="owned-row"><div class="oi"><div class="on">${esc(w.name)} <span class="tag risk-${rank}">${rank}</span>${eq?' <span class="tag" style="color:var(--green)">装备中</span>':''}</div><div class="od">攻击牌 +${w.atk}；${esc(effText(w.eff)||'无附加效果')}</div></div><button class="btn btn-sm ${eq?'':'btn-cyan'}" ${eq?'disabled':''} onclick="Game.equipWeapon('${id}')">${eq?'已装备':'装备'}</button></div>`;
+      h += `<div class="owned-row"><div class="oi"><div class="on">${esc(w.name)} <span class="tag risk-${rank}">${rank}</span>${w.canon===false?' <span class="tag fanon">同人补全</span>':''}${eq?' <span class="tag" style="color:var(--green)">装备中</span>':''}</div><div class="od">攻击牌 +${w.atk}；${esc(effText(w.eff,'weapon')||'无附加效果')}</div></div><button class="btn btn-sm ${eq?'':'btn-cyan'}" ${eq?'disabled':''} onclick="Game.equipWeapon('${id}')">${eq?'已装备':'装备'}</button></div>`;
     });
     h += `</div></div>`;
     // 护甲库
@@ -2493,7 +2796,7 @@ function loadoutBody(){
     sv.inventory.armors.forEach(id=>{
       const a = ARMORS[id]; if(!a) return;
       const eq = sv.equip.armor === id; const rank = RISKS[a.rank].k;
-      h += `<div class="owned-row"><div class="oi"><div class="on">${esc(a.name)} <span class="tag risk-${rank}">${rank}</span>${eq?' <span class="tag" style="color:var(--green)">装备中</span>':''}</div><div class="od">四色：${resChips(a.res)}；${esc(effText(a.eff)||'无附加效果')}</div></div><button class="btn btn-sm ${eq?'':'btn-cyan'}" ${eq?'disabled':''} onclick="Game.equipArmor('${id}')">${eq?'已装备':'装备'}</button></div>`;
+      h += `<div class="owned-row"><div class="oi"><div class="on">${esc(a.name)} <span class="tag risk-${rank}">${rank}</span>${a.canon===false?' <span class="tag fanon">同人补全</span>':''}${eq?' <span class="tag" style="color:var(--green)">装备中</span>':''}</div><div class="od">四色：${resChips(a.res)}；${esc(effText(a.eff)||'无附加效果')}</div></div><button class="btn btn-sm ${eq?'':'btn-cyan'}" ${eq?'disabled':''} onclick="Game.equipArmor('${id}')">${eq?'已装备':'装备'}</button></div>`;
     });
     h += `</div></div>
     <div class="dos-tip">四色伤害：RED 扣 HP；WHITE 扣 SP；BLACK 同时扣 HP/SP；PALE 按最大 HP 百分比扣血并无视护盾。最终承伤 = 原始伤害 × 属性倍率 × 异想体等级压制 × 护甲等级×四色倍率 × 易伤/削弱/减伤。装备高等级 E.G.O 护甲打低阶异想体会受到更少伤害；低阶护甲打 ALEPH 会被等级压制狠狠放大。</div>`;
