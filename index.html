@@ -27,7 +27,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;padding:0;curs
 button:disabled{cursor:not-allowed}
 input,textarea{font-family:inherit}
 ::selection{background:var(--amber);color:#111}
-#app{position:relative;width:100%;height:100dvh;height:100vh;overflow:hidden}
+#app{position:relative;width:100%;height:100vh;height:100dvh;height:var(--app-h,100dvh);overflow:hidden}
 .screen{display:none;width:100%;height:100%;position:relative}
 .screen.active{display:flex}
 .mono{font-family:var(--mono)}
@@ -73,14 +73,15 @@ input,textarea{font-family:inherit}
 .sec-head .count{font-size:10px;color:var(--muted)}
 
 /* ===== title ===== */
-.title-screen{flex-direction:column;align-items:center;justify-content:center;overflow-y:auto;padding:28px 16px 20px;background:
+.title-screen{flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;padding:28px 16px 22px;background:
   radial-gradient(ellipse 70% 46% at 50% 32%,rgba(255,176,0,.12),transparent 62%),
   radial-gradient(ellipse 70% 54% at 50% 88%,rgba(63,198,255,.1),transparent 65%),
   repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
   linear-gradient(180deg,#06090d,#080c12 45%,#05070a)}
 .title-screen::before,.title-screen::after{content:"";position:fixed;left:0;right:0;height:10px;background:repeating-linear-gradient(135deg,#ffb000 0 12px,#0a0b0c 12px 24px);opacity:.65;z-index:3}
 .title-screen::before{top:0}.title-screen::after{bottom:0}
-.title-frame{position:relative;width:100%;max-width:880px;display:flex;flex-direction:column;align-items:center;text-align:center;z-index:2}
+.title-frame{position:relative;width:100%;max-width:880px;display:flex;flex-direction:column;align-items:center;text-align:center;z-index:2;margin:auto 0}
+.title-left,.title-right{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0}
 .title-kicker{font-size:9.5px;letter-spacing:.26em;color:var(--amber);border:1px solid rgba(255,176,0,.35);padding:4px 10px;background:rgba(255,176,0,.06)}
 .title-emblem{position:relative;width:118px;height:118px;margin:22px 0 12px;display:grid;place-items:center}
 .title-emblem .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,176,0,.55);box-shadow:0 0 34px rgba(255,176,0,.18),inset 0 0 24px rgba(255,176,0,.1);animation:spin 26s linear infinite}
@@ -190,7 +191,7 @@ input,textarea{font-family:inherit}
 #modalRoot{position:fixed;inset:0;z-index:100;display:none}
 #modalRoot.on{display:block}
 .modal-backdrop{position:absolute;inset:0;background:rgba(2,4,7,.82);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:10px;z-index:100}
-.modal{width:100%;max-width:700px;max-height:92dvh;max-height:92vh;background:linear-gradient(180deg,#101821,#0a0f15);border:1px solid #33485c;border-top:2px solid var(--amber);border-radius:8px;box-shadow:0 28px 80px rgba(0,0,0,.75);display:flex;flex-direction:column;overflow:hidden;animation:modalIn .18s ease}
+.modal{width:100%;max-width:700px;max-height:92vh;max-height:92dvh;max-height:min(92dvh,calc(var(--app-h,100dvh) - 16px));background:linear-gradient(180deg,#101821,#0a0f15);border:1px solid #33485c;border-top:2px solid var(--amber);border-radius:8px;box-shadow:0 28px 80px rgba(0,0,0,.75);display:flex;flex-direction:column;overflow:hidden;animation:modalIn .18s ease}
 .modal.modal-wide{max-width:820px}
 .modal.modal-narrow{max-width:460px}
 .modal.modal-result{border-top-color:var(--amber)}
@@ -364,7 +365,7 @@ input,textarea{font-family:inherit}
 .confirm-actions .btn{flex:1}
 
 /* ===== battle ===== */
-.battle-screen{flex-direction:column;max-width:980px;margin:0 auto;height:100dvh;height:100vh;background:#04060a;overflow:hidden;position:relative}
+.battle-screen{flex-direction:column;width:100%;max-width:none;margin:0;height:100%;background:#04060a;overflow:hidden;position:relative}
 .bhud{flex:none;background:linear-gradient(180deg,#0f161e,#080c11);border-bottom:1px solid #243545;padding:7px 10px 6px;position:relative;z-index:30}
 .bhud-r1{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;margin-bottom:5px}
 .bhud-day{font-weight:900;font-size:11.5px;color:var(--amber);letter-spacing:.03em;white-space:nowrap;margin-right:2px}
@@ -501,7 +502,7 @@ input,textarea{font-family:inherit}
 .panic-overlay .ps{font-size:10px;letter-spacing:.14em;color:#ffd3d9;margin-top:5px}
 .panic-overlay .pline{width:160px;height:1px;background:linear-gradient(90deg,transparent,#ff334b,transparent);margin:7px auto 0}
 
-.hand-panel{flex:none;position:relative;z-index:30;background:linear-gradient(180deg,#0e151d,#070b0f);border-top:1px solid #2a3d50;padding-bottom:env(safe-area-inset-bottom,0);display:flex;flex-direction:column;max-height:47dvh}
+.hand-panel{flex:none;position:relative;z-index:30;background:linear-gradient(180deg,#0e151d,#070b0f);border-top:1px solid #2a3d50;padding-bottom:env(safe-area-inset-bottom,0);display:flex;flex-direction:column;max-height:min(47dvh,calc(var(--app-h,100dvh) * .48))}
 .ap-warning{display:none;align-items:center;justify-content:center;gap:6px;background:linear-gradient(90deg,rgba(255,176,0,.14),rgba(255,53,80,.18));border-bottom:1px solid rgba(255,176,0,.35);color:#ffd27a;font-size:9.5px;letter-spacing:.04em;padding:4px 8px;text-align:center}
 .ap-warning.on{display:flex;animation:blinkSoft 1.3s ease-in-out infinite}
 .hand-head{display:flex;align-items:center;gap:8px;padding:6px 10px 4px}
@@ -537,7 +538,7 @@ input,textarea{font-family:inherit}
 
 /* question layer */
 .q-layer{position:absolute;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(3,5,8,.72),rgba(3,5,8,.94));backdrop-filter:blur(3px);padding:9px;animation:qFade .16s ease}
-.q-card{width:100%;max-width:590px;max-height:calc(100dvh - 18px);overflow-y:auto;background:linear-gradient(180deg,#111a24,#0a0f15);border:1px solid #3a4f64;border-top:3px solid var(--qc,var(--amber));border-radius:10px;padding:11px 11px 12px;box-shadow:0 24px 70px rgba(0,0,0,.8),0 0 34px color-mix(in srgb,var(--qc,var(--amber)) 12%,transparent);animation:qIn .2s cubic-bezier(.2,.8,.3,1);scrollbar-width:thin}
+.q-card{width:100%;max-width:590px;max-height:calc(var(--app-h,100dvh) - 18px);overflow-y:auto;background:linear-gradient(180deg,#111a24,#0a0f15);border:1px solid #3a4f64;border-top:3px solid var(--qc,var(--amber));border-radius:10px;padding:11px 11px 12px;box-shadow:0 24px 70px rgba(0,0,0,.8),0 0 34px color-mix(in srgb,var(--qc,var(--amber)) 12%,transparent);animation:qIn .2s cubic-bezier(.2,.8,.3,1);scrollbar-width:thin}
 .q-head{display:flex;align-items:center;gap:7px;margin-bottom:7px}
 .q-badge{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--qc,var(--amber));color:var(--qc,var(--amber));padding:2px 7px;font-size:9.5px;font-weight:800;letter-spacing:.06em;border-radius:2px;white-space:nowrap}
 .q-cardinfo{flex:1;min-width:0;font-size:9.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -811,7 +812,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .hub-top .chip{font-size:12px;padding:4px 9px;border-radius:4px}
   .save-ind{font-size:10px}
   .hub-scroll{padding:18px 22px 42px}
-  .hub-wrap{max-width:1000px}
+  .hub-wrap{max-width:none}
   .brief{padding:18px 20px;gap:10px 18px;grid-template-columns:minmax(0,1fr) 220px;grid-template-areas:"top actions" "goal actions" "hint actions";align-items:start}
   .brief-top{grid-area:top;flex-direction:row;align-items:flex-start;flex-wrap:wrap;gap:8px 16px}
   .brief-stage{align-items:flex-start;text-align:left;margin-left:0}
@@ -863,19 +864,27 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .empty-box{font-size:13px;padding:22px}
   .log-row{font-size:12px;padding:7px 10px}
   .hub-foot{font-size:10px}
-  /* TITLE */
-  .title-emblem{width:150px;height:150px;margin:24px 0 14px}
-  .title-emblem .core{width:100px;height:100px;font-size:44px}
-  .title-desc{font-size:16px;max-width:640px}
-  .title-tag{font-size:12px}
-  .title-actions{width:380px}
-  .title-actions .btn{min-height:56px;font-size:16px}
-  .title-secondary{width:380px}
-  .title-secondary .btn{min-height:46px;font-size:13px}
-  .title-meta .chip{font-size:11px;padding:4px 10px}
-  .title-foot{font-size:11px}
+  /* TITLE：平板竖屏也铺满宽度、压缩纵向高度，内容不足时自动居中、超出时可滚动不裁切 */
+  .title-screen{justify-content:flex-start;padding:max(26px,env(safe-area-inset-top)) 26px max(26px,env(safe-area-inset-bottom))}
+  .title-frame{max-width:840px;margin:auto 0}
+  .title-emblem{width:118px;height:118px;margin:14px 0 10px}
+  .title-emblem .core{width:80px;height:80px;font-size:36px}
+  .title-screen h1{font-size:clamp(46px,6.6vw,62px)}
+  .title-desc{font-size:15px;line-height:1.72;margin-top:12px;max-width:680px}
+  .title-tag{font-size:11.5px}
+  .title-actions{width:min(420px,100%);margin-top:16px}
+  .title-actions .btn{min-height:52px;font-size:15px}
+  .title-secondary{width:min(420px,100%)}
+  .title-secondary .btn{min-height:44px;font-size:13px}
+  .title-save-info{margin-top:8px}
+  .title-meta{margin-top:12px;gap:6px;max-width:760px}
+  .title-meta .chip{font-size:10.5px;padding:3px 9px}
+  .title-foot{font-size:10px;margin-top:10px;max-width:720px}
   /* MODALS / DOSSIER / LOADOUT / WORDBOOK */
   .modal-backdrop{padding:24px}
+  .modal{max-width:min(820px,calc(100vw - 48px))}
+  .modal.modal-wide{max-width:min(1060px,calc(100vw - 48px))}
+  .modal.modal-narrow{max-width:520px}
   .modal-head{padding:14px 18px}
   .modal-head .mt h3{font-size:19px}
   .modal-head .mt small{font-size:10px}
@@ -976,9 +985,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .ending-title{font-size:28px}
   .ending-text{font-size:14px}
   .confirm-msg{font-size:15px}
-  /* BATTLE */
-  .battle-screen{max-width:980px}
-  .bhud{padding:11px 16px 10px}
+  /* BATTLE：平板铺满全宽，不再被 980px 居中限宽 */
+  .battle-screen{max-width:none;width:100%;margin:0}
+  .bhud{padding:11px 18px 10px}
   .bhud-r1{gap:6px;margin-bottom:7px}
   .bhud-day{font-size:15px}
   .bhud-r1 .chip{font-size:12px;padding:3px 8px}
@@ -1004,7 +1013,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .ehp-track{height:9px;margin-top:5px}
   .ehp-num{font-size:10px;margin-top:2px}
   .pause-btn{width:42px;height:42px;font-size:18px}
-  .enemy-wrap{top:13%;height:42%;min-height:170px;max-height:260px;max-width:48%;padding:7px}
+  .enemy-wrap{top:13%;height:44%;min-height:170px;max-height:330px;max-width:40%;padding:7px}
   .enemy-wrap::before{font-size:8.5px;left:7px;top:7px;padding:1px 5px}
   .enemy-name-under{font-size:11px;bottom:12px;padding:2px 10px}
   .intent-chip{right:12px;bottom:12px;padding:7px 10px;max-width:52%}
@@ -1016,15 +1025,17 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .employee .emp-label{font-size:9.5px;bottom:-14px}
   .dmg-pop{font-size:26px}
   .dmg-pop.crit{font-size:34px}
-  .hand-panel{max-height:44dvh}
+  .hand-panel{max-height:min(44dvh,calc(var(--app-h,100dvh) * .46))}
   .ap-warning{font-size:12px;padding:6px 10px}
-  .hand-head{padding:9px 16px 5px;width:100%;max-width:900px;margin:0 auto}
+  .hand-head{padding:9px 22px 5px;width:100%;max-width:none;margin:0}
   .hand-info{font-size:11.5px;gap:8px}
   .hand-info .ht{font-size:14px}
   .deck-pill{font-size:10.5px;padding:2px 7px}
-  .btn-endturn{min-height:48px;padding:9px 20px;font-size:15px;border-radius:6px}
-  .hand{width:100%;max-width:900px;margin:0 auto;padding:8px 16px 14px;gap:10px;min-height:170px;align-items:stretch}
-  .card{flex:1 0 136px;width:auto;max-width:178px;min-height:150px;max-height:180px;padding:11px 11px 9px}
+  .btn-endturn{min-height:48px;padding:9px 22px;font-size:15px;border-radius:6px}
+  .hand{width:100%;max-width:none;margin:0;justify-content:flex-start;padding:8px 22px 14px;gap:10px;min-height:170px;align-items:stretch}
+  .hand .card:first-child{margin-left:auto}
+  .hand .card:last-child{margin-right:auto}
+  .card{flex:1 0 136px;width:auto;max-width:184px;min-height:150px;max-height:184px;padding:11px 11px 9px}
   .card .cost{width:36px;height:31px;font-size:18px}
   .card .ctype{font-size:10px;margin-left:32px}
   .card .cname{font-size:16px;margin:5px 0 4px}
@@ -1035,7 +1046,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .hand-empty{min-height:140px;font-size:13px}
   /* QUESTION LAYER */
   .q-layer{padding:16px}
-  .q-card{max-width:680px;padding:18px 20px 20px;border-radius:12px}
+  .q-card{max-width:min(760px,calc(100vw - 32px));max-height:calc(var(--app-h,100dvh) - 32px);padding:18px 20px 20px;border-radius:12px}
   .q-head{gap:9px;margin-bottom:9px}
   .q-badge{font-size:12px;padding:3px 9px}
   .q-cardinfo{font-size:11.5px}
@@ -1059,22 +1070,84 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .q-continue{min-height:40px;padding:7px 14px;font-size:13px}
   .toast{font-size:14px;padding:11px 18px;max-width:70vw}
 }
-/* 平板横屏（矮而宽的 1024×768 / 1180×820）：标题页压缩为双列按钮，整屏可见 */
-@media (min-width:900px) and (min-height:560px) and (max-height:840px) and (orientation:landscape){
-  .title-screen{padding:16px 16px 14px;justify-content:flex-start}
-  .title-emblem{width:84px;height:84px;margin:10px 0 6px}
-  .title-emblem .core{width:58px;height:58px;font-size:26px}
-  .title-screen h1{font-size:44px}
-  .title-en{font-size:12px;margin-top:5px}
-  .title-tag{margin-top:6px;font-size:11px}
-  .title-desc{font-size:13.5px;line-height:1.65;margin-top:9px;max-width:700px}
-  .title-actions{flex-direction:row;width:min(560px,100%);margin-top:12px;gap:10px}
-  .title-actions .btn{min-height:48px;font-size:15px;flex:1}
-  .title-secondary{width:min(560px,100%);margin-top:8px}
-  .title-secondary .btn{min-height:40px;font-size:12px}
-  .title-meta{margin-top:10px;gap:5px}
-  .title-foot{margin-top:8px;font-size:9.5px}
-  .title-save-info{margin-top:6px}
+/* 平板横屏（1024×768 / 1180×820 / 1280×800 / 1366×1024 / 800×1280 等）：标题改双列铺满全宽，战斗/手牌全宽铺满，矮视口下不裁切 */
+@media (min-width:900px) and (min-height:560px) and (orientation:landscape){
+  .title-screen{padding:max(18px,env(safe-area-inset-top)) clamp(24px,4vw,52px) max(18px,env(safe-area-inset-bottom))}
+  .title-frame{max-width:1280px;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);column-gap:clamp(28px,4.5vw,64px);align-items:center;text-align:left;margin:auto 0}
+  .title-left,.title-right{align-items:flex-start;text-align:left}
+  .title-kicker{align-self:flex-start}
+  .title-emblem{width:112px;height:112px;margin:12px 0 8px}
+  .title-emblem .core{width:76px;height:76px;font-size:34px}
+  .title-screen h1{font-size:clamp(42px,5vw,64px);text-align:left}
+  .title-en{font-size:13px;letter-spacing:.34em;margin-top:6px;text-indent:0}
+  .title-tag{margin-top:7px;font-size:11.5px}
+  .title-desc{max-width:none;margin:0;font-size:clamp(13.5px,1.45vw,16px);line-height:1.72;text-align:left}
+  .title-actions{flex-direction:row;width:100%;max-width:560px;margin-top:14px;gap:10px}
+  .title-actions .btn{min-height:50px;font-size:15px;flex:1}
+  .title-secondary{width:100%;max-width:560px;margin-top:8px}
+  .title-secondary .btn{min-height:42px;font-size:12.5px}
+  .title-save-info{margin-top:10px;font-size:11px;text-align:left}
+  .title-meta{justify-content:flex-start;max-width:none;margin-top:12px;gap:5px}
+  .title-meta .chip{font-size:10px;padding:3px 8px}
+  .title-foot{text-align:left;max-width:none;margin-top:9px;font-size:9.5px;line-height:1.7}
+  /* 横屏但可视高度偏矮的平板/分屏：压缩战斗区与标题动作区，确保顶栏与底部手牌都在视口内 */
+  .battle-screen{height:100%}
+  .bhud{padding:8px 16px 7px}
+  .bhud-r1{margin-bottom:5px}
+  .bhud-r3{margin-top:5px}
+  .scene{min-height:180px}
+  .enemy-wrap{top:15%;height:47%;min-height:120px;max-height:250px;max-width:38%}
+  .employee{height:38%;max-height:132px}
+  .hand-panel{max-height:min(42dvh,calc(var(--app-h,100dvh) * .43))}
+  .hand{min-height:152px;padding-top:6px;padding-bottom:10px}
+  .card{min-height:136px;max-height:164px;padding:9px 10px 8px}
+  .card .cname{font-size:14.5px;margin:4px 0 3px}
+  .card .cdesc{font-size:10.5px}
+  .q-card{max-height:calc(var(--app-h,100dvh) - 20px);padding:14px 18px 15px}
+  .q-opt{min-height:54px;padding:9px 12px;font-size:15.5px}
+  .q-prompt{padding:2px 2px 7px}
+}
+/* 超宽平板/桌面横屏：适度放大主视觉，避免大屏显得空 */
+@media (min-width:1200px) and (min-height:640px){
+  .hub-scroll{padding:22px 26px 48px}
+  .hub-top{padding:12px 26px}
+  .battle-screen .bhud{padding-left:26px;padding-right:26px}
+  .hand-head{padding-left:30px;padding-right:30px}
+  .hand{padding-left:30px;padding-right:30px}
+  .enemy-wrap{max-height:360px;max-width:34%}
+  .employee{max-height:200px}
+  .scene-top{padding:14px 20px 0}
+  .intent-chip{right:20px;bottom:16px}
+  .enemy-name-under{bottom:16px}
+}
+/* 手机横屏矮视口：避免手牌区挤占场景导致上下裁切 */
+@media (max-height:560px) and (orientation:landscape){
+  .battle-screen{height:100%}
+  .bhud{padding:5px 10px 5px}
+  .bhud-r1{margin-bottom:3px}
+  .bhud-r2{gap:6px}
+  .statbar .track{height:9px}
+  .bhud-r3{margin-top:3px}
+  .scene{min-height:120px}
+  .enemy-wrap{top:16%;height:52%;min-height:86px;max-height:160px}
+  .employee{height:46%;max-height:112px;bottom:4%}
+  .intent-chip{padding:3px 6px;bottom:5px;right:6px}
+  .enemy-name-under{bottom:6px;font-size:8px;padding:1px 6px}
+  .hand-panel{max-height:50%}
+  .hand-head{padding:4px 10px 2px}
+  .btn-endturn{min-height:34px;padding:4px 11px;font-size:11px}
+  .hand{padding:4px 10px 6px;min-height:96px}
+  .card{flex-basis:108px;width:108px;min-height:92px;max-height:118px;padding:6px 7px 5px}
+  .card .cname{font-size:11.5px;margin:2px 0}
+  .card .cdesc{font-size:8.5px}
+  .card .cprev{font-size:8.5px;margin-top:2px}
+  .hand-empty{min-height:86px}
+  .q-card{max-height:calc(var(--app-h,100dvh) - 10px);padding:8px 12px 9px}
+  .q-prompt{padding:0 2px 5px}
+  .q-word{font-size:24px}
+  .q-sentence{font-size:14px;padding:6px 8px}
+  .q-opt{min-height:38px;padding:5px 8px;font-size:12.5px}
+  .q-feedback{padding:6px 8px;margin-top:5px}
 }
 </style>
 </head>
@@ -1189,6 +1262,9 @@ const ATK_VS_DEF = [
   [2.0, 1.5, 1.2, 1.0, 1.0],
 ];
 const OBS_THRESHOLDS = [0, 22, 52, 90, 140];
+// 员工成长：基础 HP/SP + 每完成 1 次成功收容工作的成长（不再随天数白送）
+const BASE_HP = 100, BASE_SP = 80, WORK_HP_GAIN = 3, WORK_SP_GAIN = 2;
+function workGrowth(sv){ const w = Math.max(0, intv(sv && sv.stats ? sv.stats.works : 0, 0)); return { works:w, hp:w*WORK_HP_GAIN, sp:w*WORK_SP_GAIN }; }
 const RD_COSTS = {
   card:   [15, 25, 40, 62, 88],
   weapon: [15, 25, 40, 62, 90],
@@ -1477,7 +1553,7 @@ function enemyStats(ab, day){
   const hp = Math.round(R.hp * dayHpFactor(day) * stage.hp);
   const perHitFlat = Math.round(R.dmg * dayDmgFactor(day) * stage.dmg);
   const palePct = R.pale * dayPaleFactor(day) * stage.dmg;
-  const hits = R.hits[st] + (st >= 1 && ab.risk >= 2 ? 0 : 0); // hits already staged
+  const hits = R.hits[st]; // 攻击段数已按异化阶段写入 RISKS.hits
   const counterFlat = Math.max(1, Math.round(R.dmg * dayDmgFactor(day) * (st===2?1.15:st===1?1.05:0.9) * (ab.risk>=3?0.62:0.52)));
   const counterPale = palePct * 0.42;
   return { hp, perHitFlat, palePct, hits, counterFlat, counterPale, stage, st, R };
@@ -1485,7 +1561,7 @@ function enemyStats(ab, day){
 /* ===== 脑叶词典：收容战线 · 核心层 ===== */
 const VOCAB = window.VOCAB;
 const SAVE_KEY = 'lobotomy_lexicon_save_v3';
-const APP_VERSION = '2.0.0';
+const APP_VERSION = '2.1.0';
 
 /* ---------- 词库运行时 ---------- */
 const WORDS = VOCAB.WORDS.map((a,i)=>({ i, w:a[0], p:a[1], z:a[2], d:a[3], b:!!a[4] }));
@@ -1524,6 +1600,20 @@ function wait(ms){ return new Promise(res=>setTimeout(res,ms)); }
 function pct(x){ return Math.round(x*100)+'%'; }
 function fmtTime(ts){ try{ const d=new Date(ts); return `${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; }catch(e){ return '—'; } }
 function fmtNum(n){ return Math.round(n).toLocaleString('en-US'); }
+/* 动态可视视口高度：平板/手机浏览器地址栏收起或弹出时，保证全屏布局始终贴合真实可见区域，不裁切上下内容 */
+function syncViewportHeight(){
+  try{
+    const vv = window.visualViewport;
+    const h = (vv && vv.height) ? vv.height : window.innerHeight;
+    if(h > 0) document.documentElement.style.setProperty('--app-h', Math.round(h) + 'px');
+  }catch(e){}
+}
+window.addEventListener('resize', syncViewportHeight);
+window.addEventListener('orientationchange', ()=>{ syncViewportHeight(); setTimeout(syncViewportHeight, 120); setTimeout(syncViewportHeight, 420); });
+if(window.visualViewport){
+  try{ window.visualViewport.addEventListener('resize', syncViewportHeight); }catch(e){}
+}
+syncViewportHeight();
 function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 const TYPE_ZH = { atk:'攻击', shield:'护盾', sp:'精神', buff:'战术' };
 const RISK_DESC = [
@@ -1703,6 +1793,9 @@ function normalizeSave(raw){
   // 旧版 50 天“已结业”存档在 250 天版本中视为未结业，可继续从 Day 50 推进
   ns.finished = !!raw.finished && ns.day >= MAX_DAY;
   // roster
+  const rosterWorks = raw.roster && typeof raw.roster === 'object'
+    ? Object.keys(raw.roster).reduce((s,id)=>{ const a=AB_BY_ID[id], r=raw.roster[id]; return (a && r && typeof r==='object') ? s + Math.max(1, intv(r.works,1)) : s; }, 0)
+    : 0;
   if(raw.roster && typeof raw.roster === 'object'){
     for(const [id, r] of Object.entries(raw.roster)){
       const ab = AB_BY_ID[id]; if(!ab || !r || typeof r !== 'object') continue;
@@ -1710,10 +1803,18 @@ function normalizeSave(raw){
       ns.roster[id] = { obs, lv, works:Math.max(1, intv(r.works, 1)), card:!!r.card, weapon:!!r.weapon, armor:!!r.armor, acc: lv>=4 || !!r.acc };
     }
   }
-  // inventory / equip
-  const invW = [...new Set(['base_w', ...((raw.inventory && Array.isArray(raw.inventory.weapons)) ? raw.inventory.weapons : []).filter(x=>WEAPONS[x])])];
-  const invA = [...new Set(['base_a', ...((raw.inventory && Array.isArray(raw.inventory.armors)) ? raw.inventory.armors : []).filter(x=>ARMORS[x])])];
-  ns.inventory = { weapons:invW, armors:invA };
+  // inventory / equip：只保留与已研发档案一致的 E.G.O，避免脏存档绕过研发或出现“库里有但档案未研发”
+  const ownedW = new Set(['base_w']), ownedA = new Set(['base_a']);
+  for(const ab of ABNORMALS){
+    const r = ns.roster[ab.id]; if(!r) continue;
+    if(r.weapon) ownedW.add(ab.weapon.id);
+    if(r.armor) ownedA.add(ab.armor.id);
+  }
+  const rawW = (raw.inventory && Array.isArray(raw.inventory.weapons)) ? raw.inventory.weapons : [];
+  const rawA = (raw.inventory && Array.isArray(raw.inventory.armors)) ? raw.inventory.armors : [];
+  const invW = ['base_w', ...ABNORMALS.filter(a=>ns.roster[a.id] && ns.roster[a.id].weapon).map(a=>a.weapon.id), ...rawW.filter(x=>WEAPONS[x] && ownedW.has(x))];
+  const invA = ['base_a', ...ABNORMALS.filter(a=>ns.roster[a.id] && ns.roster[a.id].armor).map(a=>a.armor.id), ...rawA.filter(x=>ARMORS[x] && ownedA.has(x))];
+  ns.inventory = { weapons:[...new Set(invW)], armors:[...new Set(invA)] };
   const eq = raw.equip && typeof raw.equip === 'object' ? raw.equip : {};
   const ew = invW.includes(eq.weapon) ? eq.weapon : 'base_w';
   const ea = invA.includes(eq.armor) ? eq.armor : 'base_a';
@@ -1726,10 +1827,10 @@ function normalizeSave(raw){
     }
   }
   ns.equip = { weapon:ew, armor:ea, acc:eacc };
-  // collection
+  // collection：专属卡牌只认已研发的档案标记（防止导入/脏存档白嫖未研发专属卡）
   const col = { ...BASE_COLLECTION };
   if(raw.collection && typeof raw.collection === 'object'){
-    for(const [id, n] of Object.entries(raw.collection)){ if(CARDS[id]) col[id] = Math.max(col[id]||0, intv(n, 0)); }
+    for(const [id, n] of Object.entries(raw.collection)){ if(CARDS[id] && !CARDS[id].sig) col[id] = Math.max(col[id]||0, intv(n, 0)); }
   }
   Object.keys(BASE_COLLECTION).forEach(id=>{ col[id] = Math.max(col[id]||0, BASE_COLLECTION[id]); });
   for(const ab of ABNORMALS){ if(ns.roster[ab.id] && ns.roster[ab.id].card) col[ab.cardId] = Math.max(1, col[ab.cardId]||0); }
@@ -1780,6 +1881,11 @@ function normalizeSave(raw){
   // stats
   if(raw.stats && typeof raw.stats === 'object'){
     for(const k of Object.keys(ns.stats)){ if(typeof raw.stats[k] === 'number' && Number.isFinite(raw.stats[k])) ns.stats[k] = Math.max(0, Math.round(raw.stats[k])); }
+  }
+  // 旧/精简存档缺失 stats.works 时，用全部异想体的工作次数兜底（保证 HP/SP 成长不丢失）
+  if(!(raw.stats && typeof raw.stats.works === 'number' && Number.isFinite(raw.stats.works)) && rosterWorks > 0){
+    ns.stats.works = Math.max(ns.stats.works, rosterWorks);
+    ns.stats.wins = Math.max(ns.stats.wins, rosterWorks);
   }
   ns.settings = { sound: !(raw.settings && raw.settings.sound === false) };
   ns.createdAt = Number(raw.createdAt) || Date.now();
@@ -1884,9 +1990,11 @@ function computePlayer(sv, day){
   accs.forEach(acc=>{ const e=acc.eff||{}; eff.hp+=e.hp||0; eff.sp+=e.sp||0; eff.firstAtk+=e.firstAtk||0; eff.firstAp+=e.firstAp||0; eff.dmgReduce+=e.dmgReduce||0; eff.shieldStart+=e.shieldStart||0; eff.spRegen+=e.spRegen||0; eff.correctSp+=e.correctSp||0; eff.correctHeal+=e.correctHeal||0; eff.correctShield+=e.correctShield||0; });
   if(weapon.eff){ eff.firstAtk += weapon.eff.firstAtk||0; eff.correctSp += weapon.eff.sp||0; eff.correctHeal += weapon.eff.heal||0; eff.correctShield += weapon.eff.shield||0; eff.firstAp += weapon.eff.firstAp||0; eff.dmgReduce += weapon.eff.dmgReduce||0; eff.shieldStart += weapon.eff.shieldStart||0; eff.spRegen += weapon.eff.spRegen||0; }
   eff.dmgReduce = Math.min(0.6, Math.max(0, eff.dmgReduce));
-  const maxHp = Math.round(100 + 3*(day-1) + eff.hp);
-  const maxSp = Math.round(80 + 2*(day-1) + eff.sp);
-  return { weapon, armor, accs, eff, maxHp, maxSp, res: armor.res, armorRank: armor.rank, weaponRank: weapon.rank, weaponType: weapon.type || 'RED', weaponAtk: weapon.atk };
+  // HP/SP 随「成功收容工作次数」成长，而不是随天数白送：新员工 100 HP / 80 SP，每成功工作 1 次 +3 HP / +2 SP
+  const wg = workGrowth(sv);
+  const maxHp = Math.round(BASE_HP + wg.hp + eff.hp);
+  const maxSp = Math.round(BASE_SP + wg.sp + eff.sp);
+  return { weapon, armor, accs, eff, maxHp, maxSp, workHp:wg.hp, workSp:wg.sp, workCount:wg.works, res: armor.res, armorRank: armor.rank, weaponRank: weapon.rank, weaponType: weapon.type || 'RED', weaponAtk: weapon.atk };
 }
 
 /* ---------- 单词判定生成 ---------- */
@@ -2018,17 +2126,15 @@ function makeQuestion(day){
     if(r < 0.22) forceMode='extra'; else if(r < 0.36) forceMode='phrase'; else if(r < 0.58) forceMode='zh2en'; else forceMode='en2zh';
   } else if(day >= 11){
     if(r < 0.24) forceMode='phrase'; else if(r < 0.56) forceMode='zh2en'; else forceMode='en2zh';
-  } else if(day >= 6){
-    forceMode = r < 0.75 ? 'en2zh' : 'zh2en';
-  } else forceMode='en2zh';
+  } else forceMode='en2zh'; // Day 1–10 只考英译中（与原设计/帮助一致；Day 11 起加入中译英与短语）
 
   let q = null;
   if(forceMode === 'extra'){
     const ex = pickExtra(day);
     if(ex){
-      const options = shuffle([...new Set(ex.o)].filter(x=>x!=null));
-      if(!options.includes(ex.a)) options.unshift(ex.a);
-      const opts4 = options.slice(0,4);
+      // 保证正确答案一定在 4 个选项内（即使题库给了超过 4 个干扰项）
+      const rest = shuffle([...new Set((ex.o || []).filter(x=>x!=null && x!==ex.a))]).slice(0,3);
+      const opts4 = shuffle([ex.a, ...rest]);
       if(ex.kind === 'cloze'){
         q = { key:'cloze:'+ex.id, itemKind:'cloze', mode:'cloze', badge:'语境填空 · CLOZE', qc:'#9fe8ff', sentence:ex.s, options:opts4, correctIndex:opts4.indexOf(ex.a), answerText:ex.a, zh:ex.zh, day:ex.d };
       } else {
@@ -2298,27 +2404,31 @@ function renderTitle(){
   </div>`;
   el.innerHTML = `
   <div class="title-frame">
-    <div class="title-kicker">LOBOTOMY CORP. // LANGUAGE CONTAINMENT DIVISION</div>
-    <div class="title-emblem"><div class="ring"></div><div class="core">词</div></div>
-    <h1>脑叶词典<small>收容战线 · 250 DAYS</small></h1>
-    <div class="title-en">LOBOTOMY LEXICON</div>
-    <div class="title-tag">FACE THE FEAR · BUILD THE VOCABULARY</div>
-    <p class="title-desc">你是脑叶公司语言收容部的员工。每天从候选池里<b>盲选未登记异想体</b>——收容前你并不知道它的名字、危险等级与长相，只有进入<b>收容室</b>用英语单词驱动 <b>E.G.O 卡牌</b>完成首次收容后，才会建立 Lv.1–Lv.5 档案、揭开它的真面目与四色伤害，并研发专属卡牌与 E.G.O 套装。撑过整整 <b>250 天</b>、跨越五个收容章节，完成最终结业评价。</p>
-    <div class="title-actions">
-      ${has
-        ? `<button class="btn btn-primary" onclick="Game.continueGame()">继续收容 · DAY ${pad(sv.day)}/${MAX_DAY}</button>`
-        : `<button class="btn btn-primary" onclick="Game.newGame()">开始收容 · DAY 1</button>`}
-      ${has
-        ? `<button class="btn btn-ghost" onclick="Game.newGame()">新建收容档案</button>`
-        : `<button class="btn btn-ghost" onclick="Game.openHelp()">收容手册 · 玩法说明</button>`}
+    <div class="title-left">
+      <div class="title-kicker">LOBOTOMY CORP. // LANGUAGE CONTAINMENT DIVISION</div>
+      <div class="title-emblem"><div class="ring"></div><div class="core">词</div></div>
+      <h1>脑叶词典<small>收容战线 · 250 DAYS</small></h1>
+      <div class="title-en">LOBOTOMY LEXICON</div>
+      <div class="title-tag">FACE THE FEAR · BUILD THE VOCABULARY</div>
     </div>
-    <div class="title-secondary">
-      ${has ? `<button class="btn" onclick="Game.openHelp()">玩法说明</button>` : ''}
-      <button class="btn" onclick="Game.openData()">JSON 导入 / 数据接口</button>
+    <div class="title-right">
+      <p class="title-desc">你是脑叶公司语言收容部的员工。每天从候选池里<b>盲选未登记异想体</b>——收容前你并不知道它的名字、危险等级与长相，只有进入<b>收容室</b>用英语单词驱动 <b>E.G.O 卡牌</b>完成首次收容后，才会建立 Lv.1–Lv.5 档案、揭开它的真面目与四色伤害，并研发专属卡牌与 E.G.O 套装。撑过整整 <b>250 天</b>、跨越五个收容章节，完成最终结业评价。</p>
+      <div class="title-actions">
+        ${has
+          ? `<button class="btn btn-primary" onclick="Game.continueGame()">继续收容 · DAY ${pad(sv.day)}/${MAX_DAY}</button>`
+          : `<button class="btn btn-primary" onclick="Game.newGame()">开始收容 · DAY 1</button>`}
+        ${has
+          ? `<button class="btn btn-ghost" onclick="Game.newGame()">新建收容档案</button>`
+          : `<button class="btn btn-ghost" onclick="Game.openHelp()">收容手册 · 玩法说明</button>`}
+      </div>
+      <div class="title-secondary">
+        ${has ? `<button class="btn" onclick="Game.openHelp()">玩法说明</button>` : ''}
+        <button class="btn" onclick="Game.openData()">JSON 导入 / 数据接口</button>
+      </div>
+      ${has ? `<div class="title-save-info">自动存档 · DAY ${pad(sv.day)}/${MAX_DAY} · 已收容 ${containedCount()}/26 · R&amp;D ${fmtNum(sv.rd)} · 错词 ${wrongCount()} · 保存于 ${fmtTime(sv.updatedAt)}</div>` : `<div class="title-save-info" style="color:#6f8499">尚无存档 · 每天自动保存进度、异想体档案、装备卡组与错词本</div>`}
+      ${meta}
+      <div class="title-foot">非官方同人学习游戏。脑叶公司（Lobotomy Corporation）原作权利归 Project Moon 所有；异想体立绘来自公开 Wiki 并以程序化 SVG 降级，收容室背景与四色特效由 Canvas / CSS 现场绘制。<br>本作零依赖、单文件、无需安装；手机/平板浏览器打开即玩。</div>
     </div>
-    ${has ? `<div class="title-save-info">自动存档 · DAY ${pad(sv.day)}/${MAX_DAY} · 已收容 ${containedCount()}/26 · R&amp;D ${fmtNum(sv.rd)} · 错词 ${wrongCount()} · 保存于 ${fmtTime(sv.updatedAt)}</div>` : `<div class="title-save-info" style="color:#6f8499">尚无存档 · 每天自动保存进度、异想体档案、装备卡组与错词本</div>`}
-    ${meta}
-    <div class="title-foot">非官方同人学习游戏。脑叶公司（Lobotomy Corporation）原作权利归 Project Moon 所有；异想体立绘来自公开 Wiki 并以程序化 SVG 降级，收容室背景与四色特效由 Canvas / CSS 现场绘制。<br>本作零依赖、单文件、无需安装；手机浏览器打开即玩。</div>
   </div>`;
 }
 
@@ -2364,24 +2474,35 @@ function renderHub(){
       </div>
     </div>`;
     }
+    // 已收容：也严格按观察等级遮罩——Lv.1 只给名字/编号/风险；Lv.2 才显现外形/立绘/最大HP；Lv.3 才给伤害/段数/反击
     const CE = enemyStats(ab, day);
-    const pc = COLORS[ab.primary], sc = COLORS[ab.secondary];
+    const seen = lv >= 2, analyzed = lv >= 3;
+    const picHTML = seen ? portraitImg(ab, 'loading="lazy"') : redactedPortrait(ab.idx + sv.day);
+    const enHTML = seen ? esc(ab.en) : 'IDENTITY LOGGED // 外形数据待 Lv.2 解密';
+    const intelHTML = analyzed
+      ? `<div class="cand-intel" title="主伤害 ${ab.primary} · 副伤害 ${ab.secondary} · 每回合 ${CE.hits} 段">
+          <span class="ci" style="color:${COLORS[ab.primary].color}"><i></i><b>主</b>${ab.primary}</span>
+          <span class="ci" style="color:${COLORS[ab.secondary].color}"><i></i><b>副</b>${ab.secondary}</span>
+          <span class="ci-hits">${CE.hits} 段</span>
+        </div>`
+      : `<div class="cand-intel cand-intel-unk">
+          <span class="ci-unk">伤害 ???</span><span class="ci-unk">段数 ???</span><span class="ci-unk">外形 ${seen ? '已登记' : '???'}</span>
+        </div>`;
+    const descHTML = seen
+      ? esc(ab.appearance)
+      : `外形、立绘与最大 HP 尚未解析（当前 Lv.${lv}）；达到 Lv.2 观察后显现外形与最大 HP，Lv.3 解密四色伤害与攻击段数。`;
     return `<div class="cand r-${RISKS[ab.risk].k}">
       <div class="pic" onclick="Game.openDossier('${ab.id}')">
         <span class="code">${esc(ab.code)}</span>
         <span class="newdot rep">复工</span>
-        ${portraitImg(ab, 'loading="lazy"')}
+        ${picHTML}
       </div>
       <div class="info">
         <div class="nm">${esc(ab.name)}</div>
-        <div class="en">${esc(ab.en)}</div>
+        <div class="en">${enHTML}</div>
         <div class="meta"><span class="cand-lv bg-${RISKS[ab.risk].k}">等级 ${RISKS[ab.risk].k}</span><span class="lv">观察 Lv.${lv} · ${r.works} 次</span></div>
-        <div class="cand-intel" title="主伤害 ${ab.primary} · 副伤害 ${ab.secondary} · 每回合 ${CE.hits} 段">
-          <span class="ci" style="color:${pc.color}"><i></i><b>主</b>${ab.primary}</span>
-          <span class="ci" style="color:${sc.color}"><i></i><b>副</b>${ab.secondary}</span>
-          <span class="ci-hits">${CE.hits} 段</span>
-        </div>
-        <div class="cand-desc">${esc(ab.appearance)}</div>
+        ${intelHTML}
+        <div class="cand-desc">${descHTML}</div>
         <div class="btns">
           <button class="btn btn-primary" ${slots<=0?'disabled':''} onclick="Game.startWork('${ab.id}')">复工</button>
           <button class="btn icon" onclick="Game.openDossier('${ab.id}')">档案</button>
@@ -2396,8 +2517,9 @@ function renderHub(){
     const r = sv.roster[ab.id]; const next = nextThreshold(r.lv); const prev = prevThreshold(r.lv);
     const ratio = next===null ? 1 : clamp((r.obs-prev)/(next-prev),0,1);
     const obsTxt = next===null ? 'Lv.5 MAX' : `${r.obs}/${next} 观察`;
+    const thumb = r.lv >= 2 ? portraitImg(ab,'loading="lazy"') : redactedPortrait(ab.idx + day);
     return `<div class="cont-row">
-      <div class="thumb" onclick="Game.openDossier('${ab.id}')">${portraitImg(ab,'loading="lazy"')}</div>
+      <div class="thumb" onclick="Game.openDossier('${ab.id}')">${thumb}</div>
       <div class="mid">
         <div class="nmline"><span class="nm" onclick="Game.openDossier('${ab.id}')" style="cursor:pointer">${esc(ab.name)}</span>${riskTag(ab)}<span class="code">${esc(ab.code)}</span></div>
         <div class="lvline">${lvPips(r.lv)}<span class="stat">Lv.${r.lv} · ${obsTxt} · 工作 ${r.works} 次</span></div>
@@ -2552,13 +2674,13 @@ Game.confirmChoice = function(yes){
 };
 Game.closeModal = function(){
   if(!S.modalKind) return;
-  if(['result','defeat','ending','confirm'].includes(S.modalKind)){ return; }
+  if(['result','defeat','ending','midway','confirm'].includes(S.modalKind)){ return; }
   if(S.modalKind === 'pause'){ Game.resume(); return; }
   closeModalDom();
 };
 Game.backdropClose = function(){
   if(!S.modalKind) return;
-  if(['result','defeat','ending'].includes(S.modalKind)) return;
+  if(['result','defeat','ending','midway'].includes(S.modalKind)) return;
   if(S.modalKind === 'confirm'){ Game.confirmChoice(false); return; }
   if(S.modalKind === 'pause'){ Game.resume(); return; }
   closeModalDom();
@@ -2593,8 +2715,10 @@ function dossierBody(ab){
   const secDetail = ab.secondary === ab.primary ? '与主伤害相同' : (ab.secondary === 'PALE' ? `${(E.palePct*100).toFixed(1)}% 最大HP / 段` : `${E.perHitFlat} / 段`);
   const dmgRule = t => t==='RED' ? '扣 HP，护盾可吸收' : t==='WHITE' ? '扣 SP，护盾可吸收' : t==='BLACK' ? '同时扣 HP 与 SP，护盾可吸收' : '按最大 HP 百分比扣血，无视护盾';
   let intelPanel = '', heroHTML = '';
+  const seen = contained && r.lv >= 2, analyzed = contained && r.lv >= 3;
   if(contained){
-    intelPanel = `<div class="intel-panel">
+    if(analyzed){
+      intelPanel = `<div class="intel-panel">
     <div class="intel-head"><span class="intel-kicker">观测情报 // FIELD INTEL</span><span class="muted">Day ${day} · ${stage.name}</span></div>
     <div class="intel-desc">${esc(ab.appearance)}</div>
     <div class="intel-grid">
@@ -2603,16 +2727,30 @@ function dossierBody(ab){
       <div class="intel-cell"><span class="ik">每回合段数</span><b>${E.hits} 段</b></div>
       <div class="intel-cell"><span class="ik">答错反击</span><b style="color:${COLORS[ab.primary].color}">${ab.primary} 反击</b></div>
     </div>
-    <div class="intel-note"><b>主 ${ab.primary}</b>：${dmgRule(ab.primary)}${ab.secondary !== ab.primary ? `；<b>副 ${ab.secondary}</b>：${dmgRule(ab.secondary)}` : ''}。最大 HP 与具体伤害数值仍需分别靠 Lv.2 / Lv.3 档案解密。</div>
+    <div class="intel-note"><b>主 ${ab.primary}</b>：${dmgRule(ab.primary)}${ab.secondary !== ab.primary ? `；<b>副 ${ab.secondary}</b>：${dmgRule(ab.secondary)}` : ''}。最大 HP 已随 Lv.2 档案登记，具体伤害数值为当前 Day ${day} · ${stage.name} 面板。</div>
   </div>`;
+    } else {
+      // Lv.1 只登记名字/编号/风险；Lv.2 才显现外形/立绘/最大HP；伤害/段数/反击需 Lv.3
+      intelPanel = `<div class="intel-panel ${seen ? '' : 'intel-locked'}">
+    <div class="intel-head"><span class="intel-kicker">观测情报 // ${seen ? 'FIELD INTEL · Lv.2' : 'NO FIELD INTEL · Lv.1'}</span><span class="muted">Day ${day} · ${stage.name}</span></div>
+    <div class="intel-desc">${seen ? esc(ab.appearance) : '当前档案仅登记名称、收容编号与风险等级。外形立绘、外观描述与最大 HP 需达到 Lv.2 观察后显现；主 / 副伤害、攻击段数与反击规则需达到 Lv.3 后解析。'}</div>
+    <div class="intel-grid">
+      <div class="intel-cell"><span class="ik">外形 / 立绘</span><b style="color:${seen?'var(--cyan)':'#6f8499'}">${seen?'已登记':'NO SIGNAL'}</b></div>
+      <div class="intel-cell"><span class="ik">最大 HP</span><b style="color:${seen?'#ff8a9b':'#6f8499'}">${seen ? fmtNum(E.hp) : '???'}</b></div>
+      <div class="intel-cell"><span class="ik">主 / 副伤害</span><b style="color:#6f8499">??? / ???</b></div>
+      <div class="intel-cell"><span class="ik">段数 / 反击</span><b style="color:#6f8499">??? / ???</b></div>
+    </div>
+    <div class="intel-note">${seen ? 'Lv.2 已解密外形与最大 HP；伤害类型、具体数值、攻击段数与反击规则需达到 <b>Lv.3</b> 观察。' : 'Lv.1 仅登记名称、编号与风险等级；达到 <b>Lv.2</b> 显现外形与最大 HP，达到 <b>Lv.3</b> 解密四色伤害、数值、段数与反击规则。'}</div>
+  </div>`;
+    }
     heroHTML = `<div class="dos-hero">
-    <div class="dos-pic">${portraitImg(ab)}</div>
+    <div class="dos-pic">${seen ? portraitImg(ab) : redactedPortrait(ab.idx + sv.day)}</div>
     <div class="dos-info">
-      <div class="dos-code">${esc(ab.code)} // RISK ${ab.riskKey} // CONTAINED</div>
+      <div class="dos-code">${esc(ab.code)} // RISK ${ab.riskKey} // CONTAINED · Lv.${r.lv}</div>
       <h3 class="dos-name">${esc(ab.name)}</h3>
-      <div class="dos-en">${esc(ab.en)}</div>
+      <div class="dos-en">${seen ? esc(ab.en) : 'IDENTITY LOGGED // Lv.1 仅登记名称 / 编号 / 风险等级'}</div>
       <div class="dos-badges">${riskTag(ab,true)}<span class="tag ${stageClass}">${stage.name}</span><span class="tag" style="color:var(--cyan)">观察 Lv.${r.lv}</span>${r.lv>0?`<span class="tag" style="color:#ffcf5a">压制 +${((r.lv-1)*2)}% 伤害</span>`:''}</div>
-      <div class="dos-quote">${esc(ab.tagline)}</div>
+      <div class="dos-quote">${seen ? esc(ab.tagline) : '外形与行为记录尚未显现：Lv.1 档案仅登记名称、收容编号与风险等级，达到 Lv.2 后解密外形与立绘。'}</div>
     </div>
   </div>`;
   } else {
@@ -2655,7 +2793,7 @@ function dossierBody(ab){
   const un = (n, title, body, sub='')=>`<div class="arch unlocked"><div class="arch-head"><span class="arch-lv">LV.${n}</span><span class="arch-title">${title}</span><span class="arch-lock" style="color:var(--cyan)">UNLOCKED</span></div><div class="arch-body">${body}</div>${sub?`<div class="arch-sub">${sub}</div>`:''}</div>`;
 
   let arch = '';
-  arch += contained ? un(1, '名称 · 难易程度 / 风险等级', `<div><b>${esc(ab.name)}</b> <span class="muted">/ ${esc(ab.en)}</span></div><div style="margin-top:3px">收容编号 <b>${esc(ab.code)}</b> · 风险等级 ${riskTag(ab)} · ${esc(RISKS[ab.risk].k)}：${esc(RISK_DESC[ab.risk])}</div>`) : lock(1,'名称 · 难易程度 / 风险等级','完成首次收容');
+  arch += contained ? un(1, '名称 · 难易程度 / 风险等级', `<div><b>${esc(ab.name)}</b>${r.lv>=2 ? ` <span class="muted">/ ${esc(ab.en)}</span>` : ''}</div><div style="margin-top:3px">收容编号 <b>${esc(ab.code)}</b> · 风险等级 ${riskTag(ab)} · ${esc(RISKS[ab.risk].k)}：${esc(RISK_DESC[ab.risk])}</div>`) : lock(1,'名称 · 难易程度 / 风险等级','完成首次收容');
   arch += (contained && r.lv>=2) ? un(2, '外形 · 最大 HP', `<div>${esc(ab.appearance)}</div><div class="arch-sub">当前最大 HP：<b style="color:#ff8a9b">${fmtNum(E.hp)}</b>（Day ${day} · ${stage.name} ×${stage.hp}；基础 HP ${RISKS[ab.risk].hp}）</div>`) : lock(2,'外形 · 最大 HP','需 Lv.2 观察');
   arch += (contained && r.lv>=3) ? un(3, '伤害类型 · 具体伤害值', `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px"><span class="tag" style="color:${COLORS[ab.primary].color}">主 ${ab.primary} · ${COLORS[ab.primary].zh}</span><span class="tag" style="color:${COLORS[ab.secondary].color}">副 ${ab.secondary} · ${COLORS[ab.secondary].zh}</span></div><div>主伤害单次约 <b>${primDetail}</b>；副伤害 <b>${secDetail}</b>；当前每回合 <b>${E.hits} 段</b>（${stage.name}）。</div><div class="arch-sub">答错反击约 ${E.counterFlat} 点（${ab.primary==='PALE'?`PALE ${(E.counterPale*100).toFixed(1)}% 最大HP`:ab.primary}）。RED 扣 HP；WHITE 扣 SP；BLACK 同时扣 HP 与 SP；PALE 按最大 HP 百分比结算且无视护盾。</div>`) : lock(3,'伤害类型 · 具体伤害值','需 Lv.3 观察');
   arch += accOwned ? un(4, '饰品 · 特殊效果', `<div class="gear-box" style="margin-top:0"><div class="gname">${esc(ab.acc.name)} ${accOwned?'<span class="pill-ok" style="font-size:8px;padding:1px 5px">已获得</span>':''}</div><div class="gtxt">${esc(ab.acc.desc)}</div></div>`, '饰品自动进入饰品库，可在“卡组 / 装备”中最多装备 3 件。') : lock(4,'饰品 · 特殊效果','需 Lv.4 观察');
@@ -2756,8 +2894,9 @@ function codexBody(){
   const unknown = ABNORMALS.filter(a=>!sv.roster[a.id]).sort((a,b)=> a.idx-b.idx);
   const ownedRows = owned.map(ab=>{
     const r = sv.roster[ab.id];
+    const thumb = r.lv >= 2 ? portraitImg(ab,'loading="lazy"') : redactedPortrait(ab.idx + sv.day);
     return `<div class="cont-row">
-      <div class="thumb" onclick="Game.openDossier('${ab.id}')">${portraitImg(ab,'loading="lazy"')}</div>
+      <div class="thumb" onclick="Game.openDossier('${ab.id}')">${thumb}</div>
       <div class="mid">
         <div class="nmline"><span class="nm">${esc(ab.name)}</span>${riskTag(ab)}<span class="code">${esc(ab.code)}</span></div>
         <div class="lvline">${lvPips(r.lv)}<span class="stat">观察 Lv.${r.lv} · 工作 ${r.works} 次</span>${r.card?'<span class="tag" style="color:var(--amber)">卡牌✓</span>':''}${r.weapon?'<span class="tag" style="color:var(--amber)">武器✓</span>':''}${r.armor?'<span class="tag" style="color:var(--amber)">护甲✓</span>':''}</div>
@@ -2794,7 +2933,8 @@ function loadoutBody(){
       <div class="es"><b>${P.maxSp}</b><span>最大 SP</span></div>
       <div class="es"><b>+${P.weaponAtk}</b><span>武器攻击加成</span></div>
       <div class="es"><b>${RISKS[P.armorRank].k}</b><span>护甲等级</span></div>
-    </div>`;
+    </div>
+    <div class="dos-tip" style="margin-top:0;margin-bottom:8px">员工基础 <b>100 HP / 80 SP</b>；每完成 1 次成功收容工作，最大 HP <b>+${WORK_HP_GAIN}</b>、最大 SP <b>+${WORK_SP_GAIN}</b>（${P.workCount} 次成功工作 → 工作成长 +${P.workHp} HP / +${P.workSp} SP）。护甲与饰品再叠加固定加成——不是靠天数白送，而是靠实际收容经验把血条练厚。</div>`;
     const slotRow = (isW, item)=>{
       const rank = RISKS[item.rank].k;
       const fanon = item.canon === false ? ' <span class="tag fanon">同人补全</span>' : '';
@@ -3090,7 +3230,7 @@ function helpBody(){
     </div>
     <p style="margin-top:6px">承伤公式：<code>原始伤害 × 护甲四色倍率 × 等级压制倍率 × (1 + 易伤 − 削弱) × (1 − 减伤)</code>。等级压制：攻击者等级高于防御者时伤害放大，低于防御者时衰减（ZAYIN 武器打 ALEPH 仅 ×0.4，ALEPH 武器打 ZAYIN ×2.0）；异想体攻击同样按你的护甲等级压制。穿错护甲打高危异想体会被倍率惩罚。</p>
     <h4>◆ HP / SP 与恐慌</h4>
-    <p>每场工作开始时 HP / SP 回满。护盾可吸收 RED / WHITE / BLACK 伤害，PALE 伤害穿透护盾。<b>SP 归零立即进入恐慌</b>：本回合剩余 AP 清零、手牌锁定；下回合 AP 上限 -1（变为 2），SP 仅恢复至最大值的 25%。HP 归零则收容失败。SP 最大/HP 最大随天数自然成长，饰品与护甲可额外加成。</p>
+    <p>每场工作开始时 HP / SP 回满。护盾可吸收 RED / WHITE / BLACK 伤害，PALE 伤害穿透护盾。<b>SP 归零立即进入恐慌</b>：本回合剩余 AP 清零、手牌锁定；下回合 AP 上限 -1（变为 2），SP 仅恢复至最大值的 25%。HP 归零则收容失败。员工开局只有 100 最大 HP / 80 最大 SP；每完成 1 次<b>成功收容工作</b>，最大 HP +3、最大 SP +2（失败 / 放弃不计），饰品与护甲可额外加成。</p>
     <h4>◆ 观察等级 Lv.1 → Lv.5</h4>
     <ul>
       <li><b>Lv.1</b>：名字、编号、难易程度 / 风险等级（ZAYIN / TETH / HE / WAW / ALEPH）。</li>
@@ -3099,7 +3239,7 @@ function helpBody(){
       <li><b>Lv.4</b>：专属饰品（自动获得，最多装备 3 件）。</li>
       <li><b>Lv.5</b>：E.G.O 武器与 E.G.O 护甲信息；解锁研发，研发后自动装备。</li>
     </ul>
-    <p>观察 Lv.2 / 52 / 90 / 140 为各等级门槛（Lv.1 为 0）。观察等级还会提供“观察压制”：每高于 Lv.1 一级，对该异想体造成的伤害 +2%。</p>
+    <p>观察等级门槛为 <b>0 / 22 / 52 / 90 / 140</b> 观察值（对应 Lv.1–Lv.5；首次收容默认建立 Lv.1）。观察等级还会提供“观察压制”：每高于 Lv.1 一级，对该异想体造成的伤害 +2%。</p>
     <h4>◆ 250 天异化阶段与难度曲线</h4>
     <ul>
       <li><b>Day 1–15 常态</b>：常规收容；前期以 ZAYIN / TETH 为主，Day 8 起出现 HE，Day 16 起出现 WAW。</li>
@@ -3216,7 +3356,7 @@ Game.endDay = function(){
   ensureDaily(false);
   if(S.save.daily.cleared < 1){ toast('完成至少 1 次收容工作后才能进入下一天','bad'); return; }
   if(S.save.day >= MAX_DAY){
-    S.save.finished = true; S.save.stats.daysEnded = Math.max(1, S.save.stats.daysEnded);
+    if(!S.save.finished){ S.save.finished = true; S.save.stats.daysEnded++; }
     saveGame(); sfx('unlock'); openModal('ending'); return;
   }
   // Day 50：先做中期评估，不直接进入下一天；点击“进入第 II 章”后才推进到 Day 51
@@ -3323,7 +3463,14 @@ function makeCard(id){
   };
   return c;
 }
-function buildSceneHTML(ab){
+function buildSceneHTML(ab, obsLv=0){
+  // 首次收容（obsLv=0）与仅 Lv.1：不渲染真实编号/名字/风险/立绘；Lv.2 才显示真实立绘
+  const known = obsLv >= 1, seen = obsLv >= 2;
+  const plaque = known
+    ? `${esc(ab.code)} // <b>${esc(ab.name)}</b> // ${RISKS[ab.risk].k}`
+    : `????-?? // <b>未登记收容物</b> // RISK ???`;
+  const under = known ? `${esc(ab.name)} · ${esc(ab.code)}` : '未登记收容物 · 首次收容';
+  const pic = seen ? portraitImg(ab) : redactedPortrait(ab.idx + (B ? B.day : 0));
   return `<div class="room">
       <div class="alarm-strip top"></div>
       <div class="alarm-strip bottom"></div>
@@ -3333,12 +3480,12 @@ function buildSceneHTML(ab){
       <div class="cable c2"></div>
       <div class="door"><div class="window"></div></div>
       <div class="vents"></div>
-      <div class="plaque" id="roomPlaque">${esc(ab.code)} // <b>${esc(ab.name)}</b> // ${RISKS[ab.risk].k}</div>
+      <div class="plaque" id="roomPlaque">${plaque}</div>
       <div class="floor"></div>
     </div>
     <div class="stage-haze"></div>
-    <div class="enemy-wrap" id="enemyWrap">${portraitImg(ab)}</div>
-    <div class="enemy-name-under" id="enemyUnder" style="left:8px;transform:none;max-width:42%;overflow:hidden;text-overflow:ellipsis">${esc(ab.name)} · ${esc(ab.code)}</div>
+    <div class="enemy-wrap" id="enemyWrap">${pic}</div>
+    <div class="enemy-name-under" id="enemyUnder" style="left:8px;transform:none;max-width:42%;overflow:hidden;text-overflow:ellipsis">${under}</div>
     ${employeeSVG()}
     <canvas class="fx-canvas" id="fxCanvas"></canvas>
     <div class="scene-tint" id="sceneTint"></div>
@@ -3382,7 +3529,7 @@ function startWorkInternal(ab){
   // 切换屏幕后再构建场景，保证 Canvas 拥有真实尺寸
   switchScreen('battle');
   const inner = $('#sceneInner');
-  if(inner) inner.innerHTML = buildSceneHTML(ab);
+  if(inner) inner.innerHTML = buildSceneHTML(ab, B.obsLv);
   const handEl = $('#hand'); if(handEl) handEl.scrollLeft = 0;
   FX.bind($('#fxCanvas'));
   requestAnimationFrame(()=>{ FX.resize(); });
@@ -3390,7 +3537,15 @@ function startWorkInternal(ab){
   B.discard = []; B.hand = [];
   startTurn(true);
   sfx('alarm');
-  setTimeout(()=>toast(`${ab.name} · ${STAGES[B.stage].name} · 每回合 ${B.E.hits} 段攻击，答错会立即反击`), 180);
+  setTimeout(()=>{
+    if(!B) return;
+    let tip;
+    if(B.obsLv <= 0) tip = `进入收容室 · 未登记收容物 · ${STAGES[B.stage].name} · 首次收容完成前不显示身份、外形与攻击情报`;
+    else if(B.obsLv < 2) tip = `${ab.name} · ${STAGES[B.stage].name} · 已登记 Lv.1；外形与攻击数据尚未解密`;
+    else if(B.obsLv < 3) tip = `${ab.name} · ${STAGES[B.stage].name} · 外形与最大 HP 已登记；伤害数据待 Lv.3 解密`;
+    else tip = `${ab.name} · ${STAGES[B.stage].name} · 每回合 ${B.E.hits} 段攻击，答错会立即反击`;
+    toast(tip);
+  }, 180);
   setTimeout(()=>{ if(B && S.screen==='battle') FX.resize(); }, 120);
 }
 function setModalRootHidden(){
@@ -3436,18 +3591,18 @@ function startTurn(isFirst=false){
   } else {
     B.apMax = 3; B.panicNote = '';
   }
-  let apNow = B.apMax;
-  if(isFirst && B.P.eff.firstAp > 0) apNow += B.P.eff.firstAp;
-  B.ap = apNow;
+  // 首回合 AP 加成计入 apMax（显示 4/4 而不是 4/3；仅首回合有效）
+  if(isFirst && B.P.eff.firstAp > 0) B.apMax += B.P.eff.firstAp;
+  B.ap = B.apMax;
   // 抽牌：5 - drawPenalty（侵蚀突破态 WAW / ALEPH）
   const drawN = Math.max(2, 5 - B.drawPenalty);
   for(let i=0;i<drawN;i++) drawOne();
-  // 侵蚀税：随机一张手牌费用 +1
+  // 每回合清掉上一回合残留的侵蚀税，再随机给 1 张手牌 +1 费（避免税费随弃牌洗回无限累积）
+  B.hand.forEach(c=>{ c._tax = 0; });
   if(B.taxRate > 0 && B.hand.length){
     const c = B.hand[rnd(B.hand.length)];
-    if(c){ c._tax += 1; B.taxed = true; }
+    if(c){ c._tax = 1; B.taxed = true; }
   }
-  if(isFirst && B.P.eff.firstAp > 0) B.firstApBonus = B.P.eff.firstAp;
   renderBattle(); renderHand(true);
   if(B.panicNote){ sfx('bad'); toast(B.panicNote + ' · SP 恢复至最大值 25%','bad'); }
   else if(B.drawPenalty){ toast(`侵蚀干扰：本回合抽牌 -${B.drawPenalty}（仅抽 ${drawN} 张）`,'bad'); }
@@ -3591,32 +3746,38 @@ function renderBattle(){
     if(B.taxed && B.hand.some(c=>c._tax > 0)) items.push(`<span class="bhud-tag warn">手牌费用 +1</span>`);
     deb.innerHTML = items.join('');
   }
-  // 场景顶部：回合 / 敌方信息
+  // 场景顶部：回合 / 敌方信息（严格按当前观察等级遮罩：Lv.0 全盲，Lv.1 只给名字/编号/风险，Lv.2 才显示最大 HP 数值）
+  const obsLv = B.obsLv || 0;
+  const known = obsLv >= 1, seen = obsLv >= 2, analyzed = obsLv >= 3;
   const turnNo = $('#turnNo'); if(turnNo) turnNo.textContent = `TURN ${pad(B.turn)}`;
-  const turnObs = $('#turnObs'); if(turnObs) turnObs.textContent = B.obsLv > 0 ? `观察 Lv.${B.obsLv}` : '首次收容';
-  const en = $('#enemyName'); if(en) en.textContent = ab.name;
-  const ec = $('#enemyCode'); if(ec) ec.textContent = ab.code;
+  const turnObs = $('#turnObs'); if(turnObs) turnObs.textContent = known ? `观察 Lv.${obsLv}` : '首次收容';
+  const en = $('#enemyName'); if(en) en.textContent = known ? ab.name : '？？？';
+  const ec = $('#enemyCode'); if(ec) ec.textContent = known ? ab.code : '????-??';
   const es = $('#enemyStage'); if(es){ es.textContent = STAGES[B.stage].name; es.className = 'estage' + (B.stage === 1 ? ' st1' : B.stage === 2 ? ' st2' : ''); }
   const est = $('#enemyStageText'); if(est) est.textContent = STAGES[B.stage].name;
   const ehpPct = clamp(B.enemyHp / B.enemyMaxHp, 0, 1) * 100;
   const ebar = $('#enemyHpBar'); if(ebar) ebar.style.width = ehpPct.toFixed(1) + '%';
-  const etext = $('#enemyHpText'); if(etext) etext.textContent = `${fmtNum(Math.max(0, B.enemyHp))} / ${fmtNum(B.enemyMaxHp)}`;
-  const under = $('#enemyUnder'); if(under) under.textContent = `${ab.name} · ${ab.code} · ${STAGES[B.stage].name}`;
-  // 敌方意图
+  const etext = $('#enemyHpText'); if(etext) etext.textContent = seen ? `${fmtNum(Math.max(0, B.enemyHp))} / ${fmtNum(B.enemyMaxHp)}` : '??? / ???';
+  const under = $('#enemyUnder'); if(under) under.textContent = known ? `${ab.name} · ${ab.code} · ${STAGES[B.stage].name}` : `未登记收容物 · ${STAGES[B.stage].name}`;
+  // 敌方意图：Lv.0–2 一律“意图未知”，不在 DOM 中写入真实伤害类型/段数/反击数字
   const il = $('#intentList');
   if(il){
-    const seq = [];
-    for(let i=0;i<E.hits;i++) seq.push(i % 2 === 0 ? ab.primary : (ab.secondary || ab.primary));
-    let h = seq.map(t=>`<span class="intent-pill" style="color:${COLORS[t].color}">${t}<small>×1</small></span>`).join('');
-    if(B.vuln > 0 || (B.stage >= 2 && B.turn >= 1)) {
+    if(!analyzed){
+      il.innerHTML = `<span class="intent-pill" style="color:#8fa8bf">意图未知</span>`;
+    } else {
+      const seq = [];
+      for(let i=0;i<E.hits;i++) seq.push(i % 2 === 0 ? ab.primary : (ab.secondary || ab.primary));
+      let h = seq.map(t=>`<span class="intent-pill" style="color:${COLORS[t].color}">${t}<small>×1</small></span>`).join('');
       if(B.stage >= 2) h += `<span class="intent-pill" style="color:#ffb0ba">易伤 +15%</span>`;
+      il.innerHTML = h;
     }
-    il.innerHTML = h;
   }
   const isub = $('#intentSub');
   if(isub){
     let txt = '';
-    if(B.stage >= 2) txt = `侵蚀突破：命中后易伤 +15%${ab.risk >= 3 ? ' · 抽牌 -1' : ''}${ab.risk >= 4 ? ' · 手牌费用 +1' : ''}`;
+    if(!analyzed){
+      txt = `${STAGES[B.stage].name} · 伤害类型 / 攻击段数 / 反击规则尚未解析（Lv.3 解密）`;
+    } else if(B.stage >= 2) txt = `侵蚀突破：命中后易伤 +15%${ab.risk >= 3 ? ' · 抽牌 -1' : ''}${ab.risk >= 4 ? ' · 手牌费用 +1' : ''}`;
     else if(B.stage === 1) txt = `狂躁：${E.hits} 段攻击 · 答错反击约 ${E.counterFlat}`;
     else txt = `${STAGES[B.stage].name}：${E.hits} 段攻击 · 答错反击约 ${E.counterFlat}`;
     isub.textContent = txt;
@@ -3634,7 +3795,7 @@ Game.playCard = function(uid){
   if(effCost > B.ap){ toast('AP 不足，无法打出这张牌','bad'); return; }
   B.ap -= effCost;
   B.hand.splice(B.hand.indexOf(card), 1);
-  B.discard.push(card);
+  // 注意：打出的牌先留在 pendingCard，结算完才进弃牌堆；否则“抽牌”效果可能把它自己洗回牌堆再抽到
   B.pendingCard = card;
   B.phase = 'question';
   sfx('click');
@@ -3852,10 +4013,11 @@ function resolveCard(card, correct, q){
   const factor = correct ? 1 : 0.4;
   const P = B.P, eff = P.eff;
   // 1) 攻击（先结算，若击杀则不再反击）
+  // 连击已在答对时 +1：答对按当前连击层数加成；答错连击清零，不再错误获得 1 层连击加成
   if(card.dmg > 0){
     const isFirst = !B.firstAtkUsed;
     if(isFirst) B.firstAtkUsed = true;
-    const dmg = calcAttackDamage(card, factor, B.combo, isFirst);
+    const dmg = calcAttackDamage(card, factor, correct ? B.combo : 0, isFirst);
     const dtype = card.dtype || B.ab.primary;
     damageEnemy(dmg, dtype);
   }
@@ -3891,6 +4053,9 @@ function resolveCard(card, correct, q){
     let n = 0; for(let i=0;i<card.draw;i++){ if(drawOne()) n++; }
     if(n > 0) spawnPop(`抽 ${n} 张牌`, 'BUFF', 0.5, 0.7, 210);
   }
+  // 结算完毕，清掉本回合临时税费后才进入弃牌堆
+  card._tax = 0;
+  if(!B.discard.includes(card)) B.discard.push(card);
   // 8) 武器 / 饰品答对回馈
   if(correct){
     const parts = [];
@@ -3975,8 +4140,8 @@ function performCounter(){
 }
 function enemyTurn(){
   if(!B || B.phase !== 'enemy') return;
-  // 弃掉全部手牌
-  B.hand.forEach(c=>B.discard.push(c));
+  // 弃掉全部手牌（并清掉本回合侵蚀税，防止洗回后跨回合残留）
+  B.hand.forEach(c=>{ c._tax = 0; B.discard.push(c); });
   B.hand = [];
   // 按当前异化阶段生成攻击序列：主 / 副伤害交替
   B.enemySeq = [];
@@ -4116,6 +4281,7 @@ function computeResult(){
     abId:ab.id, day, acc, qCorrect:B.qCorrect, qTotal:B.qTotal, avgSpeed, perf,
     maxCombo:B.maxCombo, turn:B.turn, dmgDealt:B.dmgDealt, obsGain, rdGain, first,
     oldLv, newLv, oldObs, newObs, newWorks, works:newWorks, stage:B.stage,
+    workerWorks:sv.stats.works, workHp:WORK_HP_GAIN, workSp:WORK_SP_GAIN,
     unlocks:unlockList, rdNote, accAuto, cardCost:cardCostNow, gearCostW:RD_COSTS.weapon[ab.risk], gearCostA:RD_COSTS.armor[ab.risk]
   };
   B.result = res;
@@ -4127,13 +4293,17 @@ function resultModalHTML(){
   const res = S.ui.result, ab = res ? AB_BY_ID[res.abId] : null;
   if(!res || !ab) return '';
   const stage = STAGES[res.stage];
+  // 首次收容若只到 Lv.1，结算也不提前展示立绘（Lv.2 才解密外形/立绘）
+  const resPic = res.newLv >= 2
+    ? `<img src="${escAttr(portraitSrc(ab))}" alt="${escAttr(ab.name)}" style="width:42px;height:42px;object-fit:contain;border:1px solid #33495d;border-radius:3px;background:#070b10" onerror="Game.imgFail(this,'${ab.id}')">`
+    : `<span style="display:inline-block;width:42px;height:42px;flex:none;overflow:hidden;border:1px solid #33495d;border-radius:3px;background:#070b10">${redactedPortrait(ab.idx + res.day)}</span>`;
   const body = `<div class="result-hero">
       <div class="result-kicker">CONTAINMENT SUCCESS // DAY ${pad(res.day)}</div>
       <div class="result-title">收容成功</div>
       <div class="result-sub">${esc(stage.name)} · 坚持 ${res.turn} 回合 · ${res.first ? '首次收容' : `第 ${res.works} 次工作`}</div>
     </div>
     <div class="result-ab">
-      <img src="${escAttr(portraitSrc(ab))}" alt="${escAttr(ab.name)}" style="width:42px;height:42px;object-fit:contain;border:1px solid #33495d;border-radius:3px;background:#070b10" onerror="Game.imgFail(this,'${ab.id}')">
+      ${resPic}
       <span>${esc(ab.name)}</span>${riskTag(ab)}<span class="code" style="font-size:9px;color:var(--muted);font-weight:400">${esc(ab.code)}</span>
     </div>
     <div class="result-grid">
@@ -4147,7 +4317,8 @@ function resultModalHTML(){
     <div class="reward-panel">
       <div class="reward-line"><span>观察值${res.first ? '（含首次收容 +12）' : ''}</span><b>+${res.obsGain}</b></div>
       <div class="reward-line rd"><span>研发值 R&amp;D${res.first ? '（含首次收容 +10）' : ''}</span><b>+${res.rdGain}</b></div>
-      <div class="reward-note">表现度 = 0.60 + 0.55×正确率 + 0.15×连击(最高6) + 0.20×平均响应；正确率与响应速度越高，观察值与研发值越多。风险等级 &amp; 天数越高，基础收益越高。</div>
+      <div class="reward-line"><span>员工成长（累计成功收容 ${res.workerWorks} 次）</span><b>最大 HP +${res.workHp} · 最大 SP +${res.workSp}</b></div>
+      <div class="reward-note">表现度 = 0.60 + 0.55×正确率 + 0.15×连击(最高6) + 0.20×平均响应；正确率与响应速度越高，观察值与研发值越多。风险等级 &amp; 天数越高，基础收益越高。HP/SP 只随成功收容次数成长（每次 +${res.workHp} HP / +${res.workSp} SP），失败或放弃不计。</div>
     </div>
     <div class="unlock-toast">观察档案：${res.oldLv ? `Lv.${res.oldLv} → ` : '新收容 → '}<b>Lv.${res.newLv}</b> · 累计观察 ${res.newObs} · 已完成 ${res.newWorks} 次工作${nextThreshold(res.newLv) !== null ? ` · 距 Lv.${res.newLv+1} 还需 ${Math.max(0, nextThreshold(res.newLv) - res.newObs)} 观察` : ' · 已达 Lv.5 满级'}</div>
     ${res.unlocks.length
@@ -4178,6 +4349,7 @@ Game.resultAction = function(kind){
 function defeat(){
   if(!B || B.phase !== 'defeat' || B.result === 'defeat') return;
   B.result = 'defeat';
+  if(S.save && S.save.stats){ S.save.stats.fails = (S.save.stats.fails || 0) + 1; saveGame(); }
   stopQTimer(); clearTimeout(qFeedbackTimer); clearTimeout(enemyTimer);
   const ql = $('#qLayer'); if(ql){ ql.classList.add('hidden'); ql.innerHTML = ''; }
   Q = null;
@@ -4189,11 +4361,13 @@ function defeat(){
 function defeatModalHTML(){
   if(!B || !B.ab) return '';
   const ab = B.ab, stage = STAGES[B.stage];
+  const known = (B.obsLv || 0) >= 1;
+  const dispName = known ? ab.name : '未登记收容物';
   const acc = B.qTotal ? Math.round(B.qCorrect / B.qTotal * 100) : 0;
   const body = `<div class="result-hero">
       <div class="result-kicker">CONTAINMENT FAILURE // DAY ${pad(B.day)}</div>
       <div class="result-title">收容失败</div>
-      <div class="result-sub">${esc(ab.name)} · ${esc(stage.name)} · 第 ${B.turn} 回合</div>
+      <div class="result-sub">${esc(dispName)} · ${esc(stage.name)} · 第 ${B.turn} 回合</div>
     </div>
     <div class="confirm-msg">员工 HP 归零，本次收容工作失败。<br><b>不消耗工作许可</b>，可以立即重开本次工作；本次未结算的观察值与研发值作废，<b>已解锁的观察档案、已研发的 E.G.O 装备与错词本保留</b>。</div>
     <div class="result-grid">
@@ -4203,10 +4377,10 @@ function defeatModalHTML(){
     </div>
     <div class="unlock-toast" style="border-left-color:var(--red);background:rgba(255,53,80,.08);color:#ffd0d6"><b style="color:#ff8a9a">失败复盘</b><br>· 检查异想体主 / 副伤害类型与你的护甲四色倍率是否对色（PALE 无视护盾且按最大 HP 扣血）。<br>· 答错会让卡牌只生效 40%、清空连击并招致反击，错词会自动进入错词本，下次出题权重更高。<br>· 善用护盾抵消 RED / WHITE / BLACK 伤害；SP 过低时优先用深呼吸或回 SP 卡稳住，避免恐慌锁手。<br>· 可在档案研发终端研发专属卡牌，或回旧异想体刷 Lv.5 E.G.O 套装后再来。</div>
     <div class="result-actions" style="margin-top:10px">
-      <button class="btn btn-primary" onclick="Game.retryWork()">重开本次工作 · ${esc(ab.name)}</button>
+      <button class="btn btn-primary" onclick="Game.retryWork()">${known ? `重开本次工作 · ${esc(ab.name)}` : '重开本次工作'}</button>
       <div class="row"><button class="btn" onclick="Game.defeatAction('wordbook')">查看错词本</button><button class="btn" onclick="Game.defeatAction('hub')">返回收容所</button></div>
     </div>`;
-  return modalShell({ title:'收容失败', sub:`WORK FAILED // ${ab.code}`, body, foot:'', cls:'modal-defeat', dismissible:false });
+  return modalShell({ title:'收容失败', sub: known ? `WORK FAILED // ${ab.code}` : 'WORK FAILED // UNIDENTIFIED', body, foot:'', cls:'modal-defeat', dismissible:false });
 }
 Game.retryWork = function(){
   if(!B || !B.ab) return;
@@ -4291,6 +4465,7 @@ window.LexiconAPI = {
 
 /* ---------- 启动 ---------- */
 function boot(){
+  syncViewportHeight();
   S.save = loadSave();
   switchScreen('title');
   renderTitle();
