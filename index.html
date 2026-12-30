@@ -473,7 +473,22 @@ input,textarea{font-family:inherit}
 .intent-pill{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:800;padding:1px 5px;border:1px solid currentColor;border-radius:2px;background:rgba(0,0,0,.3);line-height:1.5}
 .intent-pill small{font-size:8px;font-weight:500;opacity:.8}
 .intent-sub{font-size:8px;color:#c9b2b8;text-align:right;margin-top:2px;line-height:1.35}
-.employee{position:absolute;left:6%;bottom:7%;height:37%;max-height:120px;aspect-ratio:.62;z-index:8;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.65));transform-origin:50% 100%;transition:filter .2s}
+.employee{position:absolute;left:6%;bottom:7%;height:40%;max-height:138px;aspect-ratio:.62;z-index:8;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.65));transform-origin:50% 100%;transition:filter .2s}
+.employee .acc-anim{animation:accFloat 2.8s ease-in-out infinite}
+.employee .acc-wings,.employee .acc-pollen,.employee .acc-butterfly,.employee .acc-lantern,.employee .acc-star,.employee .acc-note,.employee .acc-heart,.employee .acc-heartbroken{animation:accFloat 2.8s ease-in-out infinite}
+.employee .acc-lantern{animation-duration:2.2s}
+.employee .acc-wings{animation-duration:3.4s}
+@keyframes accFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.2px)}}
+.emp-preview{display:flex;gap:12px;align-items:stretch;padding:9px;margin-bottom:10px;border:1px solid #2a3e51;border-radius:5px;background:radial-gradient(ellipse at 22% 42%,rgba(24,47,66,.85),rgba(7,12,18,.92) 70%)}
+.emp-preview-stage{position:relative;flex:none;width:114px;min-height:172px;border-right:1px solid rgba(60,94,119,.45);background:radial-gradient(ellipse at 50% 84%,rgba(63,198,255,.11),transparent 62%)}
+.employee.employee-preview{position:absolute;left:50%;bottom:24px;height:132px;max-height:none;width:auto;margin:0;transform:translateX(-50%);filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));animation:none}
+.employee.employee-preview .emp-label{font-size:8px;bottom:-13px}
+.emp-preview-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ep-title{font-family:var(--sans);font-size:12px;font-weight:800;color:#e9f2fa;letter-spacing:.03em}
+.ep-row{display:flex;gap:6px;font-size:10px;line-height:1.5;color:#b9cad9}
+.ep-k{flex:none;color:var(--muted);min-width:26px}
+.ep-row b{color:#e6eff7;font-weight:700;word-break:break-word}
+.ep-note{font-size:9.5px;line-height:1.55;color:#8298ab;margin-top:2px}
 .employee svg{width:100%;height:100%;display:block;overflow:visible}
 .employee .emp-label{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);font-size:7.5px;letter-spacing:.08em;color:#9eb4c7;background:rgba(5,9,13,.7);padding:0 4px;border:1px solid #253848;border-radius:2px;white-space:nowrap}
 .employee.hit{animation:empHit .42s ease}
@@ -1021,8 +1036,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .intent-pill{font-size:12px;padding:2px 8px}
   .intent-pill small{font-size:10px}
   .intent-sub{font-size:10.5px}
-  .employee{left:8%;height:40%;max-height:170px;bottom:8%}
+  .employee{left:8%;height:43%;max-height:195px;bottom:8%}
   .employee .emp-label{font-size:9.5px;bottom:-14px}
+  .emp-preview-stage{width:150px;min-height:214px}
+  .employee.employee-preview{height:168px;bottom:28px}
+  .ep-title{font-size:15px}
+  .ep-row{font-size:12.5px}
+  .ep-note{font-size:11.5px}
   .dmg-pop{font-size:26px}
   .dmg-pop.crit{font-size:34px}
   .hand-panel{max-height:min(44dvh,calc(var(--app-h,100dvh) * .46))}
@@ -1097,7 +1117,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .bhud-r3{margin-top:5px}
   .scene{min-height:180px}
   .enemy-wrap{top:15%;height:47%;min-height:120px;max-height:250px;max-width:38%}
-  .employee{height:38%;max-height:132px}
+  .employee{height:42%;max-height:155px}
+  .employee.employee-preview{height:150px}
   .hand-panel{max-height:min(42dvh,calc(var(--app-h,100dvh) * .43))}
   .hand{min-height:152px;padding-top:6px;padding-bottom:10px}
   .card{min-height:136px;max-height:164px;padding:9px 10px 8px}
@@ -1115,7 +1136,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .hand-head{padding-left:30px;padding-right:30px}
   .hand{padding-left:30px;padding-right:30px}
   .enemy-wrap{max-height:360px;max-width:34%}
-  .employee{max-height:200px}
+  .employee{max-height:235px}
+  .employee.employee-preview{height:190px}
+  .emp-preview-stage{width:168px;min-height:236px}
   .scene-top{padding:14px 20px 0}
   .intent-chip{right:20px;bottom:16px}
   .enemy-name-under{bottom:16px}
@@ -1130,7 +1153,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .bhud-r3{margin-top:3px}
   .scene{min-height:120px}
   .enemy-wrap{top:16%;height:52%;min-height:86px;max-height:160px}
-  .employee{height:46%;max-height:112px;bottom:4%}
+  .employee{height:52%;max-height:130px;bottom:4%}
+  .employee.employee-preview{height:118px}
   .intent-chip{padding:3px 6px;bottom:5px;right:6px}
   .enemy-name-under{bottom:6px;font-size:8px;padding:1px 6px}
   .hand-panel{max-height:50%}
@@ -1615,7 +1639,7 @@ function enemyStats(ab, day){
 /* ===== 脑叶词典：收容战线 · 核心层 ===== */
 const VOCAB = window.VOCAB;
 const SAVE_KEY = 'lobotomy_lexicon_save_v3';
-const APP_VERSION = '2.3.0';
+const APP_VERSION = '2.4.0';
 
 /* ---------- 词库运行时 ---------- */
 const WORDS = VOCAB.WORDS.map((a,i)=>({ i, w:a[0], p:a[1], z:a[2], d:a[3], b:!!a[4] }));
@@ -2113,7 +2137,7 @@ function sfx(name, delay=0){
 /* ---------- 存档与进度 ---------- */
 function newSave(){
   return {
-    type:'lexicon-save', v:3, day:1, stage:0, rd:0, finished:false,
+    type:'lexicon-save', v:4, day:1, stage:0, rd:0, finished:false,
     roster:{}, inventory:{ weapons:['base_w'], armors:['base_a'] },
     equip:{ weapon:'base_w', armor:'base_a', acc:[] },
     collection:{ ...BASE_COLLECTION }, deck:[ ...BASE_DECK ],
@@ -2137,11 +2161,14 @@ function normalizeSave(raw){
   const rosterWorks = raw.roster && typeof raw.roster === 'object'
     ? Object.keys(raw.roster).reduce((s,id)=>{ const a=AB_BY_ID[id], r=raw.roster[id]; return (a && r && typeof r==='object') ? s + Math.max(1, intv(r.works,1)) : s; }, 0)
     : 0;
+  const legacyAccRule = intv(raw.v, 0) < 4; // v3 及更早版本：Lv.4 曾自动获得饰品，升级存档时保留已解锁的饰品
   if(raw.roster && typeof raw.roster === 'object'){
     for(const [id, r] of Object.entries(raw.roster)){
       const ab = AB_BY_ID[id]; if(!ab || !r || typeof r !== 'object') continue;
       const obs = Math.max(0, intv(r.obs, 0)), lv = calcLv(obs);
-      ns.roster[id] = { obs, lv, works:Math.max(1, intv(r.works, 1)), card:!!r.card, weapon:!!r.weapon, armor:!!r.armor, acc: lv>=4 || !!r.acc };
+      const acc = !!r.acc || (legacyAccRule && lv >= 4);
+      const accPity = acc ? 0 : clampInt(r.accPity, 0, ACC_DROP_HARD_PITY - 1, 0);
+      ns.roster[id] = { obs, lv, works:Math.max(1, intv(r.works, 1)), card:!!r.card, weapon:!!r.weapon, armor:!!r.armor, acc, accPity };
     }
   }
   // inventory / equip：只保留与已研发档案一致的 E.G.O，避免脏存档绕过研发或出现“库里有但档案未研发”
@@ -2164,7 +2191,7 @@ function normalizeSave(raw){
     for(const id of eq.acc){
       if(eacc.length >= 3) break;
       const ab = AB_BY_ID[String(id).replace(/^acc_/,'')];
-      if(ab && ns.roster[ab.id] && ns.roster[ab.id].lv >= 4 && !eacc.includes('acc_'+ab.id)) eacc.push('acc_'+ab.id);
+      if(ab && ns.roster[ab.id] && ns.roster[ab.id].acc && !eacc.includes('acc_'+ab.id)) eacc.push('acc_'+ab.id);
     }
   }
   ns.equip = { weapon:ew, armor:ea, acc:eacc };
@@ -2323,13 +2350,21 @@ function wrongCount(){ return S.save ? Object.keys(S.save.wrong).length : 0; }
 function overallAccuracy(){ if(!S.save || !S.save.stats.questions) return null; return S.save.stats.correct / S.save.stats.questions; }
 
 /* ---------- 装备计算 ---------- */
+const ACC_DROP_HARD_PITY = 7; // 参考《脑叶公司》的工作随机掉落；这里加入透明保底，最多第 7 次成功工作必得
+function accessoryDropChance(rec, lv, accuracy = 0.8, speed = 0.5){
+  const pity = Math.max(0, intv(rec && rec.accPity, 0));
+  if(pity >= ACC_DROP_HARD_PITY - 1) return 1;
+  // 基础 12% + 正确率最高 6% + 答题速度最高 4% + Lv.5 额外 8% + 连续未掉落每次 +6%
+  const p = 0.12 + 0.06 * clamp(accuracy, 0, 1) + 0.04 * clamp(speed, 0, 1) + (lv >= 5 ? 0.08 : 0) + pity * 0.06;
+  return clamp(p, 0.05, 1);
+}
 function ownedAccessories(sv){
-  return ABNORMALS.filter(a=>sv.roster[a.id] && sv.roster[a.id].lv >= 4).map(a=>a.acc);
+  return ABNORMALS.filter(a=>sv.roster[a.id] && sv.roster[a.id].acc).map(a=>a.acc);
 }
 function computePlayer(sv, day){
   const weapon = WEAPONS[sv.equip.weapon] || WEAPONS.base_w;
   const armor = ARMORS[sv.equip.armor] || ARMORS.base_a;
-  const accs = (sv.equip.acc||[]).map(id=>{ const ab=AB_BY_ID[String(id).replace(/^acc_/,'')]; return (ab && sv.roster[ab.id] && sv.roster[ab.id].lv>=4) ? ab.acc : null; }).filter(Boolean);
+  const accs = (sv.equip.acc||[]).map(id=>{ const ab=AB_BY_ID[String(id).replace(/^acc_/,'')]; return (ab && sv.roster[ab.id] && sv.roster[ab.id].acc) ? ab.acc : null; }).filter(Boolean);
   const eff = { hp:0, sp:0, firstAtk:0, correctSp:0, correctHeal:0, correctShield:0, firstAp:0, dmgReduce:0, shieldStart:0, spRegen:0 };
   // 护甲基础效果
   if(armor.eff){ const e=armor.eff; eff.hp+=e.hp||0; eff.sp+=e.sp||0; eff.firstAtk+=e.firstAtk||0; eff.firstAp+=e.firstAp||0; eff.dmgReduce+=e.dmgReduce||0; eff.shieldStart+=e.shieldStart||0; eff.spRegen+=e.spRegen||0; eff.correctSp+=e.correctSp||0; eff.correctHeal+=e.correctHeal||0; eff.correctShield+=e.correctShield||0; }
@@ -2925,7 +2960,7 @@ function renderHub(){
       </div>
 
       <div class="sec-head"><span class="bar"></span><div><h2>今日候选</h2><div class="en">UNIDENTIFIED SUBJECTS · 未登记</div></div><span class="line"></span><span class="count">3 选 1 或全部挑战</span></div>
-      <div class="cand-tip"><b>盲测收容</b>：今日 3 份候选均为未登记收容物——名字、危险等级、立绘、主 / 副伤害与段数<b>全部未知</b>。选一名进入收容室实战观察，首次收容成功后才建立 <b>Lv.1 名字 / 风险等级</b> 档案，再靠反复工作逐级解密 Lv.2 外形、Lv.3 四色伤害、Lv.4 饰品、Lv.5 E.G.O。</div>
+      <div class="cand-tip"><b>盲测收容</b>：今日 3 份候选均为未登记收容物——名字、危险等级、立绘、主 / 副伤害与段数<b>全部未知</b>。选一名进入收容室实战观察，首次收容成功后才建立 <b>Lv.1 名字 / 风险等级</b> 档案，再靠反复工作逐级解密 Lv.2 外形、Lv.3 四色伤害、Lv.4 饰品情报（成功工作概率掉落）、Lv.5 E.G.O。</div>
       <div class="cand-grid">${candHTML || '<div class="empty-box" style="grid-column:1/-1">候选池生成中…</div>'}</div>
 
       <div class="sec-head"><span class="bar"></span><div><h2>已收容异想体</h2><div class="en">CONTAINMENT ROSTER · 可反复复工</div></div><span class="line"></span><span class="count">${contained.length} 名</span></div>
@@ -3058,7 +3093,7 @@ function dossierBody(ab){
   const E = enemyStats(ab, sv.day), day = sv.day, st = E.st, stage = STAGES[st];
   const card = CARDS[ab.cardId];
   const contained = !!r;
-  const accOwned = contained && r.lv >= 4;
+  const accOwned = contained && !!r.acc;
   const stageClass = st===2 ? 'risk-ALEPH' : st===1 ? 'risk-WAW' : 'risk-ZAYIN';
   const primDetail = ab.primary === 'PALE' ? `${(E.palePct*100).toFixed(1)}% 最大HP / 段` : `${E.perHitFlat} / 段`;
   const secDetail = ab.secondary === ab.primary ? '与主伤害相同' : (ab.secondary === 'PALE' ? `${(E.palePct*100).toFixed(1)}% 最大HP / 段` : `${E.perHitFlat} / 段`);
@@ -3113,7 +3148,7 @@ function dossierBody(ab){
       <div class="intel-cell"><span class="ik">外形立绘</span><b style="color:#6f8499">NO SIGNAL</b></div>
       <div class="intel-cell"><span class="ik">主 / 副伤害</span><b style="color:#6f8499">??? / ???</b></div>
     </div>
-    <div class="intel-note">首次收容成功解锁 <b>Lv.1 名字与风险等级</b>；之后反复工作：<b>Lv.2</b> 外形与最大 HP；<b>Lv.3</b> 四色伤害类型与具体数值；<b>Lv.4</b> 饰品；<b>Lv.5</b> E.G.O 武器与护甲。</div>
+    <div class="intel-note">首次收容成功解锁 <b>Lv.1 名字与风险等级</b>；之后反复工作：<b>Lv.2</b> 外形与最大 HP；<b>Lv.3</b> 四色伤害类型与具体数值；<b>Lv.4</b> 饰品情报（成功工作后概率掉落）；<b>Lv.5</b> E.G.O 武器与护甲。</div>
   </div>`;
     heroHTML = `<div class="dos-hero dos-hero-unk">
     <div class="dos-pic">${redactedPortrait(ab.idx + sv.day)}</div>
@@ -3145,7 +3180,19 @@ function dossierBody(ab){
   arch += contained ? un(1, '名称 · 难易程度 / 风险等级', `<div><b>${esc(ab.name)}</b>${r.lv>=2 ? ` <span class="muted">/ ${esc(ab.en)}</span>` : ''}</div><div style="margin-top:3px">收容编号 <b>${esc(ab.code)}</b> · 风险等级 ${riskTag(ab)} · ${esc(RISKS[ab.risk].k)}：${esc(RISK_DESC[ab.risk])}</div>`) : lock(1,'名称 · 难易程度 / 风险等级','完成首次收容');
   arch += (contained && r.lv>=2) ? un(2, '外形 · 最大 HP', `<div>${esc(ab.appearance)}</div><div class="arch-sub">当前最大 HP：<b style="color:#ff8a9b">${fmtNum(E.hp)}</b>（Day ${day} · ${stage.name} ×${stage.hp}；基础 HP ${RISKS[ab.risk].hp}）</div>`) : lock(2,'外形 · 最大 HP','需 Lv.2 观察');
   arch += (contained && r.lv>=3) ? un(3, '伤害类型 · 具体伤害值', `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px"><span class="tag" style="color:${COLORS[ab.primary].color}">主 ${ab.primary} · ${COLORS[ab.primary].zh}</span><span class="tag" style="color:${COLORS[ab.secondary].color}">副 ${ab.secondary} · ${COLORS[ab.secondary].zh}</span></div><div>主伤害单次约 <b>${primDetail}</b>；副伤害 <b>${secDetail}</b>；当前每回合 <b>${E.hits} 段</b>（${stage.name}）。</div><div class="arch-sub">答错反击约 ${E.counterFlat} 点（${ab.primary==='PALE'?`PALE ${(E.counterPale*100).toFixed(1)}% 最大HP`:ab.primary}）。RED 扣 HP；WHITE 扣 SP；BLACK 同时扣 HP 与 SP；PALE 按最大 HP 百分比结算且无视护盾。成功收容后员工成长：<b>${growthLabelForType(ab.primary)}</b>。</div>`) : lock(3,'伤害类型 · 具体伤害值','需 Lv.3 观察');
-  arch += accOwned ? un(4, '饰品 · 特殊效果', `<div class="gear-box" style="margin-top:0"><div class="gname">${esc(ab.acc.name)} ${accOwned?'<span class="pill-ok" style="font-size:8px;padding:1px 5px">已获得</span>':''}</div><div class="gtxt">${esc(ab.acc.desc)}</div></div>`, '饰品自动进入饰品库，可在“卡组 / 装备”中最多装备 3 件。') : lock(4,'饰品 · 特殊效果','需 Lv.4 观察');
+  if(contained && r.lv >= 4){
+    const accPity = Math.max(0, intv(r.accPity, 0));
+    const accChance = accessoryDropChance({ accPity }, r.lv, 0.8, 0.5);
+    const accStatus = accOwned
+      ? '<span class="pill-ok" style="font-size:8px;padding:1px 5px">已获得</span>'
+      : `<span class="tag" style="color:var(--amber);font-size:8px">未掉落 · 第 ${Math.min(accPity + 1, ACC_DROP_HARD_PITY)}/${ACC_DROP_HARD_PITY} 次判定</span>`;
+    const accSub = accOwned
+      ? '已收入饰品库，可在“卡组 / 装备”中最多装备 3 件；装备后会真实显示在员工身上。'
+      : `参考《脑叶公司》：每次成功收容工作按表现与观察等级概率掉落（下次约 ${Math.round(accChance*100)}%；Lv.5 再 +8%，连续未掉落每次 +6%，最多第 ${ACC_DROP_HARD_PITY} 次必得）。装备后会真实显示在员工身上。`;
+    arch += un(4, '饰品 · 特殊效果', `<div class="gear-box" style="margin-top:0"><div class="gname">${esc(ab.acc.name)} ${accStatus}</div><div class="gtxt">${esc(ab.acc.desc)}</div></div>`, accSub);
+  } else {
+    arch += lock(4,'饰品 · 特殊效果','需 Lv.4 观察');
+  }
   if(contained && r.lv>=5){
     const wTag = ab.weapon.canon === false ? ' <span class="tag fanon">同人补全</span>' : '';
     const aTag = ab.armor.canon === false ? ' <span class="tag fanon">同人补全</span>' : '';
@@ -3184,7 +3231,7 @@ function dossierBody(ab){
       <div class="dos-tip">研发值通过每次成功收容工作结算获得；回炉旧异想体、挑战高观察奖励，是凑齐 E.G.O 套装与专属卡组的唯一途径。E.G.O 名称按《脑叶公司》Wiki 武器 / 护甲速查表核对；原版未提供对应护甲的异想体以“同人补全”标注。</div>
     </div>`;
   } else {
-    rd = `<div class="dos-tip" style="margin-top:10px">收容后解锁研发终端：Lv.2 可研发专属卡牌，Lv.4 获得饰品，Lv.5 解锁并研发 E.G.O 武器与护甲。</div>`;
+    rd = `<div class="dos-tip" style="margin-top:10px">收容后解锁研发终端：Lv.2 可研发专属卡牌，Lv.4 解锁饰品情报（之后成功工作概率掉落），Lv.5 解锁并研发 E.G.O 武器与护甲。</div>`;
   }
 
   return `${heroHTML}
@@ -3248,7 +3295,7 @@ function codexBody(){
       <div class="thumb" onclick="Game.openDossier('${ab.id}')">${thumb}</div>
       <div class="mid">
         <div class="nmline"><span class="nm">${esc(ab.name)}</span>${riskTag(ab)}<span class="code">${esc(ab.code)}</span></div>
-        <div class="lvline">${lvPips(r.lv)}<span class="stat">观察 Lv.${r.lv} · 工作 ${r.works} 次</span>${r.card?'<span class="tag" style="color:var(--amber)">卡牌✓</span>':''}${r.weapon?'<span class="tag" style="color:var(--amber)">武器✓</span>':''}${r.armor?'<span class="tag" style="color:var(--amber)">护甲✓</span>':''}</div>
+        <div class="lvline">${lvPips(r.lv)}<span class="stat">观察 Lv.${r.lv} · 工作 ${r.works} 次</span>${r.card?'<span class="tag" style="color:var(--amber)">卡牌✓</span>':''}${r.acc?'<span class="tag" style="color:var(--amber)">饰品✓</span>':''}${r.weapon?'<span class="tag" style="color:var(--amber)">武器✓</span>':''}${r.armor?'<span class="tag" style="color:var(--amber)">护甲✓</span>':''}</div>
       </div>
       <div class="acts"><button class="btn" onclick="Game.openDossier('${ab.id}')">档案</button></div>
     </div>`;
@@ -3277,13 +3324,23 @@ function loadoutBody(){
   const P = computePlayer(sv, sv.day);
   let h = `<div class="tabs"><button class="tab ${tab==='equip'?'on':''}" onclick="Game.setLoadoutTab('equip')">装备配置</button><button class="tab ${tab==='deck'?'on':''}" onclick="Game.setLoadoutTab('deck')">卡组构筑</button></div>`;
   if(tab === 'equip'){
+    h += `<div class="emp-preview" data-emp-preview data-weapon="${escAttr(P.weapon.id)}" data-armor="${escAttr(P.armor.id)}" data-acc="${escAttr(P.accs.map(a=>a.id).join(','))}">
+      <div class="emp-preview-stage">${employeeSVG(P, { preview:true, label:'员工 #07' })}</div>
+      <div class="emp-preview-meta">
+        <div class="ep-title">装备外观已同步到员工</div>
+        <div class="ep-row"><span class="ep-k">武器</span><b>${esc(P.weapon.name)}</b></div>
+        <div class="ep-row"><span class="ep-k">护甲</span><b>${esc(P.armor.name)}</b></div>
+        <div class="ep-row"><span class="ep-k">饰品</span><b>${P.accs.length ? P.accs.map(a=>esc(a.name)).join('、') : '未装备'}</b></div>
+        <div class="ep-note">武器握在右手、护甲改变服装轮廓与配色、饰品出现在头部 / 胸口 / 肩部 / 腰间等位置；下方切换装备会实时更新预览，进入收容战斗后同样显示在员工身上。</div>
+      </div>
+    </div>`;
     h += `<div class="equip-summary">
       <div class="es"><b>${P.maxHp}</b><span>最大 HP</span></div>
       <div class="es"><b>${P.maxSp}</b><span>最大 SP</span></div>
       <div class="es"><b>+${P.weaponAtk}</b><span>武器攻击加成</span></div>
       <div class="es"><b>${RISKS[P.armorRank].k}</b><span>护甲等级</span></div>
-    </div>
-    <div class="dos-tip" style="margin-top:0;margin-bottom:8px">员工初始 <b>20 HP / 20 SP</b>；每次成功收容按该异想体<b>主伤害类型</b>定向成长：<b style="color:#ff3550">RED / PALE</b> → 最大 HP +${WORK_HP_GAIN}；<b style="color:#9fe8ff">WHITE</b> → 最大 SP +${WORK_SP_GAIN}；<b style="color:#b26bff">BLACK</b> → 最大 HP +${WORK_BLACK_HP_GAIN} 且最大 SP +${WORK_BLACK_SP_GAIN}。当前 ${P.workCount} 次成功工作 → 累计成长 +${P.workHp} HP / +${P.workSp} SP；失败或放弃不计。护甲与饰品再叠加固定加成，主伤害类型达到观察 Lv.3 后可在档案中确认。</div>`;
+    </div>`;
+    h += `<div class="dos-tip" style="margin-top:0;margin-bottom:8px">员工初始 <b>20 HP / 20 SP</b>；每次成功收容按该异想体<b>主伤害类型</b>定向成长：<b style="color:#ff3550">RED / PALE</b> → 最大 HP +${WORK_HP_GAIN}；<b style="color:#9fe8ff">WHITE</b> → 最大 SP +${WORK_SP_GAIN}；<b style="color:#b26bff">BLACK</b> → 最大 HP +${WORK_BLACK_HP_GAIN} 且最大 SP +${WORK_BLACK_SP_GAIN}。当前 ${P.workCount} 次成功工作 → 累计成长 +${P.workHp} HP / +${P.workSp} SP；失败或放弃不计。护甲与饰品再叠加固定加成，主伤害类型达到观察 Lv.3 后可在档案中确认。</div>`;
     const slotRow = (isW, item)=>{
       const rank = RISKS[item.rank].k;
       const fanon = item.canon === false ? ' <span class="tag fanon">同人补全</span>' : '';
@@ -3292,8 +3349,8 @@ function loadoutBody(){
     h += `<div class="gear-sec"><h4>当前装备 <small>下一场收容工作时生效</small></h4>${slotRow(true, P.weapon)}${slotRow(false, P.armor)}</div>`;
     // 饰品
     const owned = ownedAccessories(sv);
-    h += `<div class="gear-sec"><h4>饰品 <small>已装备 ${sv.equip.acc.length}/3 · 观察 Lv.4 自动获得</small></h4>`;
-    if(!owned.length) h += `<div class="empty-box" style="padding:10px">暂无饰品。把任意异想体的观察等级提升到 Lv.4，即可获得其专属饰品。</div>`;
+    h += `<div class="gear-sec"><h4>饰品 <small>已装备 ${sv.equip.acc.length}/3 · Lv.4 解锁后成功工作概率掉落</small></h4>`;
+    if(!owned.length) h += `<div class="empty-box" style="padding:10px">暂无饰品。先把任意异想体的观察等级提升到 Lv.4 解锁饰品情报；之后继续完成该异想体的成功收容工作，按概率掉落（参考《脑叶公司》：基础约 19%–27%，随表现与观察等级提高，连续未掉落每次 +6%，最多第 7 次必得）。</div>`;
     else {
       h += `<div class="owned-list" style="max-height:210px">`;
       owned.forEach(acc=>{
@@ -3597,9 +3654,10 @@ function helpBody(){
       <li><b>Lv.1</b>：名字、编号、难易程度 / 风险等级（ZAYIN / TETH / HE / WAW / ALEPH）。</li>
       <li><b>Lv.2</b>：外形描述、最大 HP；解锁专属卡牌研发（消耗 R&amp;D，收入卡组）。</li>
       <li><b>Lv.3</b>：四色伤害类型、单次伤害值、攻击段数与反击伤害。</li>
-      <li><b>Lv.4</b>：专属饰品（自动获得，最多装备 3 件）。</li>
+      <li><b>Lv.4</b>：解锁专属饰品情报；之后每次成功收容工作按概率掉落（参考《脑叶公司》：基础约 19%–27%，随表现与观察等级提高；连续未掉落每次 +6%，最多第 7 次必得），最多装备 3 件，装备后真实显示在员工身上。</li>
       <li><b>Lv.5</b>：E.G.O 武器与 E.G.O 护甲信息；解锁研发，研发后自动装备。</li>
     </ul>
+    <p><b>装备外观</b>：E.G.O 武器、护甲与饰品不再是纯数值——它们会真实穿戴在员工身上：武器握在右手，护甲改变整套服装的轮廓与配色，饰品出现在头部 / 胸口 / 肩部 / 腰间等位置。可在“卡组 / 装备”顶部实时预览，战斗中同一套外观会直接显示在员工身上。</p>
     <p>观察等级门槛为 <b>0 / 22 / 52 / 90 / 140</b> 观察值（对应 Lv.1–Lv.5；首次收容默认建立 Lv.1）。观察等级还会提供“观察压制”：每高于 Lv.1 一级，对该异想体造成的伤害 +2%。</p>
     <h4>◆ 250 天异化阶段与难度曲线</h4>
     <ul>
@@ -3845,33 +3903,381 @@ Game.startOfferedWorkFromModal = function(ci){
   closeModalDom(); Game.startWork(o.id);
 };
 
-/* ---------- 员工 SVG（CSS 受击硬直 / 恐慌压迫由 class 驱动） ---------- */
-function employeeSVG(){
-  return `<div class="employee" id="employee" aria-hidden="true">
+/* ---------- 员工 SVG：武器 / 护甲 / 饰品会真实穿戴在员工身上 ---------- */
+const ARMOR_STYLE = {
+  base_a:        { s1:'#31485e', s2:'#1b2b3a', line:'#45647e', trim:'#ffb000', leg:'#0c141d', boot:'#2a3d4f' },
+  a_one_sin:     { s1:'#e7e0cd', s2:'#8d846e', line:'#fff0bd', trim:'#ffcf5a', leg:'#b6ad95', boot:'#6e6756', back:'robe', torso:'cross' },
+  a_you_happy:   { s1:'#ffd45a', s2:'#9c7416', line:'#fff0b0', trim:'#4be08a', leg:'#6e5b2b', boot:'#d9a92e', back:'shell', torso:'yesno' },
+  a_fairy:       { s1:'#78c88a', s2:'#1f4a34', line:'#ffd2e8', trim:'#ff9fc8', leg:'#2e5c40', boot:'#a6e0b2', back:'wings_leaf', torso:'leaf' },
+  a_scorched:    { s1:'#5b2a26', s2:'#170c0c', line:'#ff8a4a', trim:'#ff5a35', leg:'#2a1512', boot:'#8a3b26', back:'coat_ember', torso:'ember' },
+  a_old_lady:    { s1:'#8f86a6', s2:'#3a334f', line:'#d6cce8', trim:'#d9b8ff', leg:'#4a4262', boot:'#a99ebd', back:'shawl', torso:'yarn' },
+  a_mhz:         { s1:'#2f7a82', s2:'#0e2a30', line:'#9ff3ff', trim:'#5fe7ff', leg:'#17444a', boot:'#7fdce8', torso:'static', head:'ear' },
+  a_punishing:   { s1:'#e9eef0', s2:'#6d7c84', line:'#ffffff', trim:'#ff4d5c', leg:'#8f9ba2', boot:'#ffb000', back:'wing_white', torso:'bird' },
+  a_beauty:      { s1:'#3f6d52', s2:'#17261d', line:'#e9a9c2', trim:'#ff86b5', leg:'#233d2c', boot:'#b04d6e', back:'cape_rose', torso:'rose' },
+  a_bloodbath:   { s1:'#6e1f26', s2:'#220a0c', line:'#d98a8f', trim:'#ff4f5e', leg:'#381014', boot:'#8a2a31', torso:'apron' },
+  a_snow_queen:  { s1:'#d9efff', s2:'#6f9fc4', line:'#ffffff', trim:'#9fe8ff', leg:'#8ab8d9', boot:'#e6f7ff', back:'cape_ice', torso:'frost' },
+  a_singing:     { s1:'#7b7f86', s2:'#252930', line:'#c2c9d2', trim:'#ff9f43', leg:'#333840', boot:'#8c929a', back:'speaker', torso:'speaker' },
+  a_woodsman:    { s1:'#4e5c3c', s2:'#1c2415', line:'#8da36b', trim:'#ffcf5a', leg:'#2b3522', boot:'#6f5b3b', back:'pad', torso:'moss' },
+  a_funeral:     { s1:'#26262d', s2:'#0b0b0f', line:'#e6e6f2', trim:'#ffffff', leg:'#131318', boot:'#c9c9da', back:'cloak', torso:'butterfly' },
+  a_laetitia:    { s1:'#ffb7cf', s2:'#a54a70', line:'#fff2f7', trim:'#ff5f9e', leg:'#c7668a', boot:'#ffe2ed', back:'dress', torso:'ribbon' },
+  a_helper:      { s1:'#eef2f5', s2:'#7e8c98', line:'#ffffff', trim:'#ff3550', leg:'#8c98a3', boot:'#d3dbe2', torso:'robot', head:'helmet' },
+  a_big_bird:    { s1:'#4a3524', s2:'#171009', line:'#ffb000', trim:'#ffcf5a', leg:'#2a1d12', boot:'#6b4a2b', back:'feather', torso:'eyes' },
+  a_queen_hatred:{ s1:'#5a234d', s2:'#1b0a19', line:'#ff73bd', trim:'#ff4fa3', leg:'#34122c', boot:'#ff8cc8', back:'dress_magic', torso:'heart' },
+  a_queen_bee:   { s1:'#e3b21c', s2:'#3d2a08', line:'#fff0a8', trim:'#1b1404', leg:'#4a3510', boot:'#ffd54f', back:'wings_bee', torso:'stripes' },
+  a_little_red:  { s1:'#9c2028', s2:'#30080c', line:'#ff8d95', trim:'#ffcf5a', leg:'#3d0f14', boot:'#5c141a', back:'cape', torso:'hood', head:'hood' },
+  a_burrowing:   { s1:'#3b2a4f', s2:'#100a18', line:'#c08aff', trim:'#b26bff', leg:'#1e1430', boot:'#563d73', back:'thorns', torso:'thorn' },
+  a_nothing:     { s1:'#d6b8ad', s2:'#6f3a36', line:'#ff9aa2', trim:'#ff3550', leg:'#7a4a44', boot:'#c79a8f', back:'flesh', torso:'flesh' },
+  a_whitenight:  { s1:'#fff8df', s2:'#bda86c', line:'#ffffff', trim:'#ffd76a', leg:'#d9c995', boot:'#fff2c0', back:'robe', torso:'halo', head:'halo' },
+  a_orchestra:   { s1:'#191920', s2:'#060609', line:'#f2f2ff', trim:'#ffffff', leg:'#111117', boot:'#2d2d3a', torso:'tux', head:'mask' },
+  a_censored:    { s1:'#1c1c22', s2:'#060609', line:'#ff3550', trim:'#ff3550', leg:'#0f0f13', boot:'#34343e', torso:'redact', head:'redact' },
+  a_blue_star:   { s1:'#263c8f', s2:'#0c1238', line:'#9fe8ff', trim:'#bfe9ff', leg:'#141d55', boot:'#5874d9', back:'robe_stars', torso:'stars' },
+  a_melting:     { s1:'#ff8fbe', s2:'#8f2c55', line:'#ffe0ef', trim:'#ff5fa2', leg:'#b23d6c', boot:'#ffc2dd', back:'slime', torso:'slime' },
+};
+
+const WEAPON_STYLE = {
+  base_w:          { shape:'baton',          col:'#9aafc4', col2:'#3d5064', glow:'#3fc6ff', rot:-22 },
+  w_one_sin:       { shape:'cross',          col:'#ffe6a8', col2:'#c9a85c', glow:'#ffd76a', rot:-18 },
+  w_you_happy:     { shape:'printer',        col:'#ffe08a', col2:'#3a4654', glow:'#ffcf5a', rot:-18 },
+  w_fairy:         { shape:'wing',           col:'#b9f0c5', col2:'#ffb7d4', glow:'#8ff0b0', rot:-20 },
+  w_scorched:      { shape:'match',          col:'#ff7a33', col2:'#4a1b12', glow:'#ff5a2a', rot:-24 },
+  w_old_lady:      { shape:'needle',         col:'#d8cfe8', col2:'#8f86a6', glow:'#d9b8ff', rot:-20 },
+  w_mhz:           { shape:'antenna',        col:'#5fe7ff', col2:'#2f7a82', glow:'#5fe7ff', rot:-18 },
+  w_punishing:     { shape:'beak',           col:'#f4f7fa', col2:'#ff4d5c', glow:'#ff8a9a', rot:-20 },
+  w_beauty:        { shape:'horn',           col:'#e9a9c2', col2:'#3f6d52', glow:'#ff86b5', rot:-18 },
+  w_bloodbath:     { shape:'syringe',        col:'#ff4f5e', col2:'#c7d2dd', glow:'#ff3550', rot:-20 },
+  w_snow_queen:    { shape:'ice',            col:'#bfefff', col2:'#6fb8df', glow:'#9fe8ff', rot:-18 },
+  w_singing:       { shape:'speaker',        col:'#c2c9d2', col2:'#ff9f43', glow:'#ff9f43', rot:-18 },
+  w_woodsman:      { shape:'axe',            col:'#c9d3dc', col2:'#6f5b3b', glow:'#ffcf5a', rot:-24 },
+  w_funeral:       { shape:'butterfly_staff',col:'#f2f2ff', col2:'#2a2a33', glow:'#cfd6ff', rot:-20 },
+  w_laetitia:      { shape:'gift',           col:'#ff8fbe', col2:'#fff2f7', glow:'#ff6fa8', rot:-18 },
+  w_helper:        { shape:'saw',            col:'#e8edf2', col2:'#ff3550', glow:'#ff4f5e', rot:-22 },
+  w_big_bird:      { shape:'lantern',        col:'#ffb000', col2:'#4a3524', glow:'#ffb000', rot:-16 },
+  w_queen_hatred:  { shape:'heartwand',      col:'#ff5fa8', col2:'#3a1a31', glow:'#ff5fa8', rot:-18 },
+  w_queen_bee:     { shape:'stinger',        col:'#ffcf4a', col2:'#2a1e05', glow:'#ffcf4a', rot:-22 },
+  w_little_red:    { shape:'dualguns',       col:'#d62b36', col2:'#26262d', glow:'#ff4f5e', rot:-28 },
+  w_burrowing:     { shape:'thornspear',     col:'#c08aff', col2:'#3b2a4f', glow:'#b26bff', rot:-20 },
+  w_nothing:       { shape:'scythe',         col:'#ff9aa2', col2:'#d6b8ad', glow:'#ff3550', rot:-18 },
+  w_whitenight:    { shape:'holysword',      col:'#fff5cf', col2:'#ffd76a', glow:'#ffe8a0', rot:-18 },
+  w_orchestra:     { shape:'baton',          col:'#f7f3df', col2:'#8b7a4a', glow:'#fff3c4', rot:-20 },
+  w_censored:      { shape:'glitchstaff',    col:'#ff3550', col2:'#1c1c22', glow:'#ff3550', rot:-18 },
+  w_blue_star:     { shape:'starstaff',      col:'#9fe8ff', col2:'#263c8f', glow:'#9fe8ff', rot:-18 },
+  w_melting:       { shape:'tendril',        col:'#ff8fbe', col2:'#ffe0ef', glow:'#ff5fa2', rot:-16 },
+};
+
+const ACC_ART = {
+  one_sin:      { x:32, y:9,  shape:'crown',      color:'#d8c38a', fixed:true },
+  you_happy:    { x:32, y:55, shape:'heart',      color:'#ffcf5a' },
+  fairy:        { x:40, y:42, shape:'pollen',     color:'#ffd2e8', s:1.1 },
+  scorched:     { x:42, y:59, shape:'match',      color:'#ff7a33', s:0.85 },
+  old_lady:     { x:17, y:69, shape:'yarn',       color:'#c8a6e8', s:0.95 },
+  mhz:          { x:32, y:18, shape:'headphones', color:'#5fe7ff', s:1.05, fixed:true },
+  punishing:    { x:43, y:48, shape:'feather',    color:'#f2f7fa', s:0.95 },
+  beauty:       { x:23, y:51, shape:'rose',       color:'#ff6fa8', s:0.9 },
+  bloodbath:    { x:46, y:67, shape:'faucet',     color:'#b55a4a', s:0.9 },
+  snow_queen:   { x:21, y:46, shape:'ice',        color:'#bfefff', s:0.9 },
+  singing:      { x:45, y:44, shape:'note',       color:'#ffd76a', s:0.95 },
+  woodsman:     { x:22, y:58, shape:'moss',       color:'#8da36b', s:0.9 },
+  funeral:      { x:33, y:57, shape:'butterfly',  color:'#e9e9f5', s:0.95 },
+  laetitia:     { x:32, y:46, shape:'ribbon',     color:'#ff6fa8', s:0.95 },
+  helper:       { x:44, y:62, shape:'brush',      color:'#ff3550', s:0.85 },
+  big_bird:     { x:11, y:65, shape:'lantern',    color:'#ffb000', s:0.9, fixed:true },
+  queen_hatred: { x:33, y:56, shape:'heartbroken',color:'#ff5fa8', s:0.95 },
+  queen_bee:    { x:47, y:73, shape:'honey',      color:'#ffcf4a', s:0.85 },
+  little_red:   { x:32, y:23, shape:'hood',       color:'#c4202a', s:1, fixed:true },
+  burrowing:    { x:21, y:48, shape:'thornyeye',  color:'#c08aff', s:0.9 },
+  nothing:      { x:43, y:52, shape:'pelt',       color:'#e0b3a6', s:0.95 },
+  whitenight:   { x:32, y:44, shape:'wings',      color:'#ffe8a0', s:1, back:true, fixed:true },
+  orchestra:    { x:47, y:72, shape:'baton',      color:'#f5f1dd', s:0.85 },
+  censored:     { x:24, y:30, shape:'tape',       color:'#f2f2f7', s:0.95, fixed:true },
+  blue_star:    { x:32, y:53, shape:'star',       color:'#9fe8ff', s:0.95 },
+  melting:      { x:21, y:74, shape:'slime',      color:'#ff8fbe', s:0.9 },
+};
+
+function armorBackSVG(a){
+  const k = a.back || '';
+  if(k === 'robe' || k === 'robe_stars'){
+    return `<path d="M18 44 Q9 78 8 114 L56 114 Q55 78 46 44 Z" fill="${a.s2}" stroke="${a.line}" stroke-width="1.2"/>
+      <path d="M21 46 Q13 80 12 112 M43 46 Q51 80 52 112" fill="none" stroke="${a.trim}" stroke-width="1" opacity=".62"/>`;
+  }
+  if(k === 'cloak' || k === 'cape' || k === 'cape_ice' || k === 'coat_ember'){
+    const ragged = k === 'coat_ember' ? ' L50 112 L45 106 L40 113 L35 105 L29 113 L24 106 L19 112 L14 104 L11 112' : '';
+    const cape = k === 'cape_ice' ? `<path d="M18 44 Q6 80 7 112 L19 106 L22 112 L26 104 L30 108 L32 78 Z" fill="${a.s2}" stroke="${a.line}" stroke-width="1.1"/><path d="M11 104 L10 116 M15 98 L14 112 M20 96 L19 108" stroke="${a.trim}" stroke-width="1.2" opacity=".8"/>`
+      : `<path d="M18 44 Q6 78 7 108${ragged || ' L14 104 L18 110 L24 102 L30 108 L32 74 Z'}" fill="${a.s2}" stroke="${a.line}" stroke-width="1.1"/>`;
+    return cape + (k === 'coat_ember' ? `<circle cx="10" cy="82" r="1.3" fill="${a.trim}"/><circle cx="16" cy="96" r="1" fill="${a.trim}"/><circle cx="8" cy="100" r="1.2" fill="${a.trim}"/>` : '');
+  }
+  if(k === 'shawl'){
+    return `<path d="M18 44 Q7 52 9 72 Q15 66 19 58 Z" fill="${a.s2}" stroke="${a.line}" stroke-width="1"/><path d="M46 44 Q57 52 55 72 Q49 66 45 58 Z" fill="${a.s2}" stroke="${a.line}" stroke-width="1"/>`;
+  }
+  if(k === 'dress' || k === 'dress_magic'){
+    const frill = k === 'dress'
+      ? `<path d="M17 70 Q8 92 5 104 Q13 112 20 106 Q26 114 32 108 Q38 114 44 106 Q51 112 59 104 Q56 92 47 70 Z" fill="${a.s2}" stroke="${a.line}" stroke-width="1.1"/><path d="M9 102 Q16 108 21 103 Q27 110 32 104 Q38 110 43 103 Q49 108 56 102" fill="none" stroke="${a.trim}" stroke-width="1.4"/>`
+      : `<path d="M17 70 L6 106 L16 100 L20 112 L27 102 L32 114 L37 102 L44 112 L48 100 L58 106 L47 70 Z" fill="${a.s2}" stroke="${a.line}" stroke-width="1.1"/><path d="M12 102 L18 96 M52 102 L46 96" stroke="${a.trim}" stroke-width="1.2"/>`;
+    return frill;
+  }
+  if(k === 'wings_leaf' || k === 'wing_white' || k === 'wings_bee'){
+    const isBee = k === 'wings_bee';
+    const isLeaf = k === 'wings_leaf';
+    const fill = isBee ? 'rgba(255,255,255,.55)' : isLeaf ? '#78c88a' : '#f1f6f8';
+    return `<g opacity="${isBee ? .75 : .92}">
+      <path d="M20 46 Q4 30 5 44 Q6 56 19 56 Z" fill="${fill}" stroke="${isLeaf ? '#ffd2e8' : a.line}" stroke-width="1"/>
+      <path d="M44 46 Q60 30 59 44 Q58 56 45 56 Z" fill="${fill}" stroke="${isLeaf ? '#ffd2e8' : a.line}" stroke-width="1"/>
+      ${isLeaf ? `<path d="M9 44 L17 52 M55 44 L47 52" stroke="${a.trim}" stroke-width="1"/>` : ''}
+      ${isBee ? `<ellipse cx="12" cy="48" rx="6" ry="4" fill="none" stroke="#fff" stroke-width=".7"/><ellipse cx="52" cy="48" rx="6" ry="4" fill="none" stroke="#fff" stroke-width=".7"/>` : ''}
+    </g>`;
+  }
+  if(k === 'wings_holy'){
+    return `<g opacity=".95">
+      <path d="M20 44 Q2 22 3 38 Q4 50 18 56 Z" fill="#fff8df" stroke="#ffd76a" stroke-width="1"/>
+      <path d="M44 44 Q62 22 61 38 Q60 50 46 56 Z" fill="#fff8df" stroke="#ffd76a" stroke-width="1"/>
+      <path d="M18 48 Q1 36 2 52 Q4 62 17 64 Z" fill="#f6e7b8" stroke="#ffd76a" stroke-width=".9"/>
+      <path d="M46 48 Q63 36 62 52 Q60 62 47 64 Z" fill="#f6e7b8" stroke="#ffd76a" stroke-width=".9"/>
+      <path d="M7 38 L14 48 M57 38 L50 48" stroke="#ffd76a" stroke-width="1"/>
+    </g>`;
+  }
+  if(k === 'cape_rose'){
+    return `<path d="M18 46 Q8 72 10 98 Q16 88 20 72 Z" fill="${a.s2}" stroke="${a.line}" stroke-width="1"/><circle cx="12" cy="82" r="3" fill="#ff86b5"/><circle cx="12" cy="82" r="1.2" fill="#3f6d52"/><circle cx="17" cy="68" r="2.4" fill="#e9a9c2"/>`;
+  }
+  if(k === 'feather'){
+    return `<path d="M18 44 Q5 62 8 86 L14 78 L16 88 L21 70 L25 78 L27 58 Z" fill="${a.s2}" stroke="${a.trim}" stroke-width=".9"/>
+      <circle cx="12" cy="60" r="2" fill="#ffb000"/><circle cx="16" cy="70" r="1.4" fill="#ffb000"/><circle cx="10" cy="74" r="1.2" fill="#ffcf5a"/>`;
+  }
+  if(k === 'thorns'){
+    return `<path d="M17 46 Q4 64 8 92 L12 80 L18 96 L22 78 L28 90 L29 64 Z" fill="${a.s2}" stroke="${a.trim}" stroke-width="1"/>
+      <path d="M10 66 L4 60 M9 76 L3 75 M14 84 L9 92 M48 51 L55 44 M50 62 L57 62" stroke="${a.trim}" stroke-width="1.2"/>`;
+  }
+  if(k === 'flesh'){
+    return `<path d="M17 44 Q5 58 8 84 Q14 96 20 82 L24 96 Q30 84 30 68 Z" fill="${a.s2}" stroke="${a.line}" stroke-width="1"/>
+      <path d="M47 46 Q58 62 55 86 Q50 94 45 80 L42 92 Q38 78 38 66 Z" fill="${a.s2}" stroke="${a.line}" stroke-width="1"/>`;
+  }
+  if(k === 'slime'){
+    return `<path d="M17 48 Q6 72 8 98 Q10 110 15 102 L18 114 L23 102 L28 112 L30 76 Z" fill="${a.s2}" stroke="${a.line}" stroke-width="1" opacity=".82"/>
+      <path d="M47 48 Q58 70 56 94 Q54 106 50 98 L46 108 Q42 94 40 74 Z" fill="${a.s2}" stroke="${a.line}" stroke-width="1" opacity=".82"/>
+      <circle cx="12" cy="92" r="2" fill="${a.line}" opacity=".7"/><circle cx="49" cy="88" r="1.6" fill="${a.line}" opacity=".7"/>`;
+  }
+  if(k === 'shell'){
+    return `<rect x="12" y="40" width="14" height="23" rx="4" fill="${a.s2}" stroke="${a.line}" stroke-width="1"/><rect x="16" y="44" width="6" height="6" rx="1" fill="${a.trim}"/><rect x="40" y="40" width="12" height="23" rx="4" fill="${a.s2}" stroke="${a.line}" stroke-width="1"/><circle cx="46" cy="49" r="2" fill="${a.trim}"/>`;
+  }
+  if(k === 'speaker'){
+    return `<rect x="10" y="40" width="15" height="28" rx="2" fill="${a.s2}" stroke="${a.line}" stroke-width="1"/><circle cx="17.5" cy="49" r="4" fill="none" stroke="${a.trim}" stroke-width="1.2"/><circle cx="17.5" cy="60" r="3" fill="none" stroke="${a.trim}" stroke-width="1"/><rect x="42" y="40" width="13" height="28" rx="2" fill="${a.s2}" stroke="${a.line}" stroke-width="1"/><circle cx="48.5" cy="49" r="3.5" fill="none" stroke="${a.trim}" stroke-width="1.2"/>`;
+  }
+  if(k === 'pad'){
+    return `<path d="M10 40 Q22 34 26 46 L14 52 Z" fill="${a.s2}" stroke="${a.line}" stroke-width="1"/><path d="M54 40 Q42 34 38 46 L50 52 Z" fill="${a.s2}" stroke="${a.line}" stroke-width="1"/><circle cx="17" cy="45" r="1.8" fill="${a.trim}"/><circle cx="47" cy="45" r="1.8" fill="${a.trim}"/>`;
+  }
+  if(k === 'halo'){
+    return `<g opacity=".85"><path d="M32 14 L28 1 M32 14 L36 1 M32 14 L18 6 M32 14 L46 6" stroke="#ffd76a" stroke-width="1.2"/><ellipse cx="32" cy="5" rx="11" ry="2.8" fill="none" stroke="#ffd76a" stroke-width="2"/></g>`;
+  }
+  return '';
+}
+
+function armorSkirtSVG(a){
+  const k = a.back || '';
+  if(k === 'robe'){
+    return `<path d="M17 68 L12 108 Q32 115 52 108 L47 68 Z" fill="${a.s1}" stroke="${a.line}" stroke-width="1.1"/><path d="M32 68 L32 112" stroke="${a.trim}" stroke-width="1.2" opacity=".8"/><path d="M21 102 Q32 108 43 102" fill="none" stroke="${a.trim}" stroke-width="1.2"/>`;
+  }
+  if(k === 'robe_stars'){
+    return `<path d="M17 68 L11 108 Q32 116 53 108 L47 68 Z" fill="${a.s2}" stroke="${a.line}" stroke-width="1.1"/><circle cx="22" cy="84" r="1.2" fill="#fff"/><circle cx="40" cy="78" r="1" fill="#bfe9ff"/><circle cx="28" cy="98" r="1.4" fill="#9fe8ff"/><circle cx="43" cy="98" r="1" fill="#fff"/><path d="M32 68 L32 112" stroke="${a.trim}" stroke-width=".8" opacity=".5"/>`;
+  }
+  if(k === 'dress' || k === 'dress_magic'){
+    return `<path d="M17 68 Q10 88 7 104 Q16 112 22 104 Q27 112 32 106 Q37 112 42 104 Q48 112 57 104 Q54 88 47 68 Z" fill="${a.s1}" stroke="${a.line}" stroke-width="1.1"/><path d="M9 102 Q17 108 22 101 Q28 108 32 102 Q36 108 42 101 Q47 108 55 102" fill="none" stroke="${a.trim}" stroke-width="1.3"/>`;
+  }
+  if(k === 'cape' && a.head === 'hood'){
+    return `<path d="M17 68 L11 106 L25 102 L32 112 L39 102 L53 106 L47 68 Z" fill="${a.s1}" stroke="${a.line}" stroke-width="1"/><path d="M32 70 L32 108" stroke="${a.trim}" stroke-width="1"/>`;
+  }
+  if(k === 'cloak' && a.torso === 'butterfly'){
+    return `<path d="M17 68 L10 112 L25 104 L28 112 L26 72 Z" fill="${a.s2}" stroke="${a.line}" stroke-width="1"/><path d="M47 68 L54 112 L39 104 L36 112 L38 72 Z" fill="${a.s2}" stroke="${a.line}" stroke-width="1"/>`;
+  }
+  if(k === 'slime'){
+    return `<path d="M17 70 Q11 86 13 102 Q18 110 22 102 L26 112 L32 104 L38 112 L42 102 Q46 110 51 102 Q53 86 47 70 Z" fill="${a.s1}" stroke="${a.line}" stroke-width="1"/><path d="M20 82 Q17 92 19 98" fill="none" stroke="#fff" stroke-width="1.2" opacity=".55"/>`;
+  }
+  if(k === 'coat_ember'){
+    return `<path d="M17 70 L12 106 L22 100 L25 74 Z" fill="${a.s2}" stroke="${a.line}" stroke-width="1"/><path d="M47 70 L52 106 L42 100 L39 74 Z" fill="${a.s2}" stroke="${a.line}" stroke-width="1"/><path d="M15 102 L20 97 M49 102 L44 97" stroke="${a.trim}" stroke-width="1.2"/>`;
+  }
+  return '';
+}
+
+function armorTorsoSVG(a){
+  const k = a.torso || '';
+  if(k === 'cross') return `<path d="M32 49 L32 77 M24 59 L40 59" stroke="${a.trim}" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="59" r="3" fill="#fff8df" stroke="${a.trim}" stroke-width="1"/>`;
+  if(k === 'yesno') return `<circle cx="25" cy="58" r="3.6" fill="#4be08a" stroke="#0d2b19" stroke-width="1"/><circle cx="39" cy="58" r="3.6" fill="#ff4d5c" stroke="#2b0d10" stroke-width="1"/><rect x="21" y="66" width="22" height="7" rx="1.5" fill="${a.s2}" stroke="${a.trim}" stroke-width="1"/><rect x="24" y="68.5" width="7" height="2" fill="${a.trim}"/><rect x="33" y="68.5" width="7" height="2" fill="#ff4d5c"/>`;
+  if(k === 'leaf') return `<path d="M32 72 Q21 64 24 55 Q34 57 32 72 Z" fill="${a.trim}" stroke="#fff" stroke-width=".8"/><path d="M32 72 Q43 64 40 55 Q30 57 32 72 Z" fill="${a.trim}" opacity=".8"/><path d="M32 72 L32 60" stroke="#fff" stroke-width=".7"/>`;
+  if(k === 'ember') return `<path d="M22 55 L27 63 L24 71 L30 79 M40 52 L35 62 L40 70 L36 79 M31 60 L32 76" fill="none" stroke="${a.trim}" stroke-width="1.6" opacity=".9"/><circle cx="25" cy="58" r="1" fill="#ffd0a0"/><circle cx="38" cy="66" r="1" fill="#ffd0a0"/>`;
+  if(k === 'yarn') return `<path d="M21 54 Q32 48 43 54 M20 62 Q32 55 44 62 M21 70 Q32 63 43 70 M23 78 Q32 72 41 78" fill="none" stroke="${a.trim}" stroke-width="1.2" opacity=".9"/>`;
+  if(k === 'static') return `<path d="M20 54 H44 M20 59 H34 M28 64 H45 M20 69 H36 M26 74 H44 M21 79 H31" stroke="${a.trim}" stroke-width="1.4" opacity=".85"/>`;
+  if(k === 'bird') return `<path d="M32 66 L22 57 Q29 56 32 61 Q35 56 42 57 Z" fill="${a.trim}"/><circle cx="32" cy="68" r="2.2" fill="#fff"/><path d="M38 54 L46 48 M40 57 L48 55" stroke="#fff" stroke-width="1.2"/>`;
+  if(k === 'rose') return `<circle cx="32" cy="59" r="5" fill="${a.trim}"/><path d="M29 59 Q32 54 35 59 Q32 63 29 59" fill="#fff" opacity=".65"/><path d="M32 64 L32 78 M32 70 L26 65 M32 72 L38 67" stroke="#4e7a5b" stroke-width="1.4"/>`;
+  if(k === 'apron') return `<path d="M24 50 L40 50 L43 82 L21 82 Z" fill="#e8d6d2" opacity=".28"/><path d="M23 80 L23 88 M28 80 L28 91 M34 80 L34 89 M39 80 L39 87" stroke="#ff4f5e" stroke-width="1.6" stroke-linecap="round"/><circle cx="32" cy="58" r="2.4" fill="#ff4f5e"/>`;
+  if(k === 'frost') return `<path d="M32 52 L32 76 M22 58 L42 70 M42 58 L22 70" stroke="${a.trim}" stroke-width="1.4"/><path d="M28 54 L32 50 L36 54 M28 74 L32 78 L36 74" fill="none" stroke="#fff" stroke-width="1.1"/><circle cx="32" cy="64" r="2.2" fill="#fff"/>`;
+  if(k === 'speaker') return `<circle cx="32" cy="62" r="10" fill="${a.s2}" stroke="${a.trim}" stroke-width="1.6"/><circle cx="32" cy="62" r="6" fill="none" stroke="${a.trim}" stroke-width="1.2"/><circle cx="32" cy="62" r="2.4" fill="${a.trim}"/><path d="M22 52 L20 46 M42 52 L44 46" stroke="${a.trim}" stroke-width="1"/>`;
+  if(k === 'moss') return `<path d="M21 56 Q26 51 31 56 Q38 52 43 58 L42 64 Q35 60 30 65 Q25 61 21 64 Z" fill="${a.trim}" opacity=".85"/><path d="M26 72 Q32 67 39 72 L38 78 Q32 74 26 78 Z" fill="${a.trim}" opacity=".6"/>`;
+  if(k === 'butterfly') return `<path d="M32 62 Q22 52 22 59 Q23 65 32 64 Q41 65 42 59 Q42 52 32 62 Z" fill="#f4f4ff" stroke="${a.trim}" stroke-width=".8"/><path d="M32 62 Q25 68 27 73 Q31 72 32 66 Q33 72 37 73 Q39 68 32 62 Z" fill="#cfd6e8"/>`;
+  if(k === 'ribbon') return `<path d="M32 54 L22 49 Q20 56 26 60 Z" fill="${a.trim}"/><path d="M32 54 L42 49 Q44 56 38 60 Z" fill="${a.trim}"/><circle cx="32" cy="55" r="3" fill="#fff2f7" stroke="${a.trim}" stroke-width="1"/><path d="M30 58 L27 73 M34 58 L37 73" stroke="${a.trim}" stroke-width="1.8"/>`;
+  if(k === 'robot') return `<circle cx="32" cy="59" r="7" fill="${a.s2}" stroke="${a.line}" stroke-width="1.4"/><circle cx="32" cy="59" r="3.4" fill="${a.trim}"/><path d="M21 70 H43 M21 75 H43" stroke="${a.line}" stroke-width="1" opacity=".8"/><circle cx="22" cy="49" r="1.2" fill="${a.trim}"/><circle cx="42" cy="49" r="1.2" fill="${a.trim}"/>`;
+  if(k === 'eyes') return `<circle cx="25" cy="55" r="3" fill="#ffb000" stroke="#1a1208" stroke-width="1"/><circle cx="25" cy="55" r="1.1" fill="#1a1208"/><circle cx="38" cy="60" r="3.4" fill="#ffb000" stroke="#1a1208" stroke-width="1"/><circle cx="38" cy="60" r="1.2" fill="#1a1208"/><circle cx="29" cy="70" r="2.5" fill="#ffcf5a" stroke="#1a1208" stroke-width=".8"/><circle cx="29" cy="70" r=".9" fill="#1a1208"/>`;
+  if(k === 'heart') return `<path d="M32 68 C22 62 23 54 28 54 C30 54 32 56 32 57 C32 56 34 54 36 54 C41 54 42 62 32 68 Z" fill="${a.trim}" stroke="#fff" stroke-width=".8"/><path d="M32 68 L32 80 M26 47 L21 42 M38 47 L43 42" stroke="${a.trim}" stroke-width="1.2"/>`;
+  if(k === 'stripes') return `<path d="M20 50 L44 50 L44 55 L20 55 Z M20 61 L44 61 L44 66 L20 66 Z M20 72 L44 72 L44 77 L20 77 Z" fill="${a.trim}" opacity=".72"/><path d="M22 48 L24 82 M40 48 L40 82" stroke="#fff3bf" stroke-width="1" opacity=".6"/>`;
+  if(k === 'hood') return `<path d="M32 47 L21 44 L23 52 L19 56 L26 58 Q32 63 38 58 L45 56 L41 52 L43 44 Z" fill="${a.s1}" stroke="${a.line}" stroke-width="1.1"/><circle cx="32" cy="54" r="2.4" fill="${a.trim}"/><path d="M30 56 L28 80 M34 56 L36 80" stroke="${a.trim}" stroke-width="1.5"/>`;
+  if(k === 'thorn') return `<path d="M22 52 Q32 60 24 76 M42 52 Q32 60 40 76 M32 52 L32 78" fill="none" stroke="${a.trim}" stroke-width="1.3"/><path d="M24 58 L18 55 M24 66 L18 68 M40 58 L46 55 M40 66 L46 68" stroke="${a.trim}" stroke-width="1.1"/><circle cx="32" cy="62" r="2.4" fill="${a.trim}"/>`;
+  if(k === 'flesh') return `<path d="M23 54 Q32 48 41 54 M22 63 Q32 56 42 63 M24 72 Q32 66 40 72" fill="none" stroke="${a.trim}" stroke-width="1.2" opacity=".8"/><path d="M26 52 L24 62 M28 52 L26 62 M36 52 L38 62 M34 52 L36 62" stroke="#fff" stroke-width=".7" opacity=".7"/><circle cx="32" cy="68" r="2.2" fill="#ff3550"/>`;
+  if(k === 'halo') return `<path d="M32 54 L32 72 M25 60 L39 60" stroke="${a.trim}" stroke-width="2.2"/><circle cx="32" cy="60" r="4" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M22 50 Q32 44 42 50" fill="none" stroke="${a.trim}" stroke-width="1.2"/>`;
+  if(k === 'tux') return `<path d="M26 45 L32 58 L38 45 Z" fill="#f2f2ff"/><path d="M32 58 L28 45 M32 58 L36 45" stroke="#0a0a10" stroke-width="1"/><path d="M27 50 L32 54 L37 50 L35 57 L29 57 Z" fill="${a.trim}"/><circle cx="24" cy="66" r="1.2" fill="#fff"/><circle cx="40" cy="66" r="1.2" fill="#fff"/>`;
+  if(k === 'redact') return `<rect x="21" y="52" width="16" height="4" fill="#050507"/><rect x="27" y="60" width="18" height="4" fill="#050507"/><rect x="20" y="68" width="13" height="4" fill="#050507"/><rect x="30" y="76" width="14" height="3" fill="#050507"/><path d="M21 56 H44 M24 65 H45" stroke="${a.trim}" stroke-width="1" opacity=".85"/>`;
+  if(k === 'stars') return `<circle cx="25" cy="55" r="1.6" fill="#fff"/><path d="M36 56 L37 60 L41 61 L37 62 L36 66 L35 62 L31 61 L35 60 Z" fill="${a.trim}"/><circle cx="28" cy="70" r="1.2" fill="#bfe9ff"/><circle cx="39" cy="73" r="1.1" fill="#fff"/><path d="M32 46 L32 80" stroke="${a.trim}" stroke-width=".7" opacity=".45"/>`;
+  if(k === 'slime') return `<path d="M21 54 Q32 47 43 54 L45 70 Q38 64 33 70 Q27 64 20 70 Z" fill="#fff" opacity=".25"/><path d="M25 72 Q28 80 26 86 M34 72 Q34 82 36 89 M40 68 Q43 76 41 83" stroke="${a.trim}" stroke-width="2" stroke-linecap="round"/><circle cx="27" cy="60" r="2" fill="#fff" opacity=".7"/>`;
+  return `<rect x="27" y="50" width="11" height="7" rx="1" fill="${a.trim}"/><rect x="29" y="52" width="7" height="3" fill="#1b1202"/>`;
+}
+
+function armorHeadSVG(a){
+  const k = a.head || '';
+  if(k === 'hood') return `<path d="M18 27 Q16 6 32 5 Q48 6 46 27 Q43 18 36 15 Q27 14 22 22 Z" fill="${a.s1}" stroke="${a.line}" stroke-width="1.2"/><path d="M20 24 Q19 11 32 9 Q45 11 44 24" fill="none" stroke="${a.trim}" stroke-width="1" opacity=".8"/>`;
+  if(k === 'helmet') return `<path d="M20 24 Q20 8 32 8 Q44 8 44 24 L42 27 L22 27 Z" fill="${a.s1}" stroke="${a.line}" stroke-width="1.2"/><rect x="23" y="21" width="18" height="4" rx="1.6" fill="#15191d"/><circle cx="28" cy="23" r="1.5" fill="#ff3550"/><circle cx="36" cy="23" r="1.5" fill="#ff3550"/>`;
+  if(k === 'halo') return `<ellipse cx="32" cy="5" rx="12" ry="3" fill="none" stroke="#ffd76a" stroke-width="2"/><path d="M32 10 Q23 9 18 16" fill="none" stroke="${a.trim}" stroke-width="1.2"/><path d="M32 10 Q41 9 46 16" fill="none" stroke="${a.trim}" stroke-width="1.2"/>`;
+  if(k === 'mask') return `<path d="M31 18 Q42 19 42 27 L39 34 L32 32 Z" fill="#f3f3ff" opacity=".92"/><path d="M35 24 Q38 24 39 26" fill="none" stroke="#2a2a35" stroke-width="1"/><path d="M20 18 Q23 12 32 12" fill="none" stroke="#f2f2ff" stroke-width="1" opacity=".7"/>`;
+  if(k === 'redact') return `<rect x="20" y="20" width="24" height="9" rx="1" fill="#050507"/><rect x="23" y="21.5" width="18" height="1.4" fill="${a.trim}"/><rect x="27" y="25" width="12" height="1.2" fill="${a.trim}" opacity=".8"/>`;
+  if(k === 'ear') return `<rect x="17" y="19" width="4" height="10" rx="1.5" fill="${a.s2}" stroke="${a.trim}" stroke-width=".8"/><rect x="43" y="19" width="4" height="10" rx="1.5" fill="${a.s2}" stroke="${a.trim}" stroke-width=".8"/><path d="M21 17 Q32 8 43 17" fill="none" stroke="${a.trim}" stroke-width="1.4"/>`;
+  return '';
+}
+
+function accShapeSVG(shape, color){
+  switch(shape){
+    case 'crown': return `<path d="M-7 3 L-8 -5 L-4 -1 L0 -7 L4 -1 L8 -5 L7 3 Z" fill="${color}" stroke="#fff0bd" stroke-width=".8"/><circle cx="0" cy="-1" r="1.2" fill="#ff5f9e"/>`;
+    case 'heart': return `<path d="M0 6 C-9 0 -8 -6 -3.5 -6 C-1.2 -6 0 -4.4 0 -3.2 C0 -4.4 1.2 -6 3.5 -6 C8 -6 9 0 0 6 Z" fill="${color}" stroke="#fff3c4" stroke-width=".8"/><circle cx="-2" cy="-2" r="1" fill="#fff" opacity=".6"/>`;
+    case 'heartbroken': return `<path d="M0 6 C-9 0 -8 -6 -3.5 -6 C-1.2 -6 0 -4.4 0 -3.2 C0 -4.4 1.2 -6 3.5 -6 C8 -6 9 0 0 6 Z" fill="${color}" stroke="#fff" stroke-width=".7"/><path d="M0 -4 L-2 0 L2 2 L0 6" fill="none" stroke="#3a1a31" stroke-width="1"/>`;
+    case 'pollen': return `<circle cx="-6" cy="-4" r="2" fill="${color}"/><circle cx="3" cy="-7" r="1.5" fill="${color}"/><circle cx="7" cy="1" r="2.2" fill="${color}" opacity=".8"/><circle cx="-2" cy="4" r="1.3" fill="#fff"/><circle cx="4" cy="6" r="1" fill="${color}"/>`;
+    case 'match': return `<path d="M0 7 L2 -8" stroke="#e8d7b5" stroke-width="2.2"/><ellipse cx="2.4" cy="-10" rx="3" ry="4" fill="${color}"/><circle cx="2.4" cy="-10" r="1.4" fill="#ffe6a8"/>`;
+    case 'yarn': return `<circle cx="0" cy="0" r="7" fill="${color}" stroke="#fff" stroke-width=".8"/><path d="M-6 -1 Q0 3 6 -2 M-4 -5 Q1 -1 4 5 M-5 4 Q0 1 5 4" fill="none" stroke="#7a5a9e" stroke-width="1"/><path d="M5 5 Q10 9 8 13" fill="none" stroke="${color}" stroke-width="1"/>`;
+    case 'headphones': return `<path d="M-11 2 Q-11 -10 0 -10 Q11 -10 11 2" fill="none" stroke="${color}" stroke-width="2.4"/><rect x="-13" y="-1" width="5" height="9" rx="2" fill="${color}"/><rect x="8" y="-1" width="5" height="9" rx="2" fill="${color}"/>`;
+    case 'feather': return `<path d="M-2 8 Q-8 -2 -2 -11 Q4 -5 2 4 Z" fill="${color}" stroke="#9fb3c4" stroke-width=".7"/><path d="M-1 7 L0 -8 M-1 2 L3 -2 M-1 -2 L2 -5" stroke="#c6d5e2" stroke-width=".8"/>`;
+    case 'rose': return `<circle cx="0" cy="-2" r="5" fill="${color}" stroke="#fff" stroke-width=".6"/><path d="M-3 -2 Q0 -5 3 -2 Q0 1 -3 -2" fill="none" stroke="#b23d6c" stroke-width="1"/><path d="M0 3 Q0 8 -3 10" fill="none" stroke="#4e7a5b" stroke-width="1.4"/>`;
+    case 'faucet': return `<path d="M-6 6 L-6 -2 Q-6 -6 0 -6 L6 -6 L6 0" fill="none" stroke="${color}" stroke-width="2.6"/><rect x="-8" y="-8" width="4" height="3" rx="1" fill="${color}"/><circle cx="6" cy="3" r="1.6" fill="#ff4f5e"/><path d="M6 5 L6 8" stroke="#ff4f5e" stroke-width="1.4"/>`;
+    case 'ice': return `<path d="M0 -11 L3 -3 L0 0 L-3 -3 Z" fill="${color}" stroke="#fff" stroke-width=".6"/><path d="M-5 -2 L-2 4 L-5 7 L-7 3 Z" fill="${color}" opacity=".8"/><path d="M4 1 L7 7 L4 10 L2 5 Z" fill="${color}" opacity=".8"/>`;
+    case 'note': return `<path d="M2 5 L2 -8 L8 -10 L8 -3" fill="none" stroke="${color}" stroke-width="2"/><ellipse cx="0" cy="6" rx="3.4" ry="2.5" fill="${color}"/><ellipse cx="6" cy="2" rx="3" ry="2.2" fill="${color}"/>`;
+    case 'moss': return `<path d="M-8 2 Q-5 -5 -1 -1 Q3 -6 8 0 L7 6 Q2 2 -2 7 Q-5 2 -8 5 Z" fill="${color}" stroke="#d7e5c0" stroke-width=".7"/><circle cx="-3" cy="2" r=".9" fill="#41552c"/><circle cx="3" cy="1" r=".9" fill="#41552c"/>`;
+    case 'butterfly': return `<path d="M0 0 Q-10 -8 -10 0 Q-9 6 0 2 Q9 6 10 0 Q10 -8 0 0 Z" fill="${color}" stroke="#8f95b0" stroke-width=".6"/><path d="M0 2 Q-6 7 -4 10 Q0 9 0 4 Q0 9 4 10 Q6 7 0 2 Z" fill="${color}" opacity=".8"/><path d="M0 -2 L0 5" stroke="#22242e" stroke-width=".8"/>`;
+    case 'ribbon': return `<path d="M0 0 L-9 -5 Q-11 2 -5 6 Z" fill="${color}" stroke="#fff" stroke-width=".6"/><path d="M0 0 L9 -5 Q11 2 5 6 Z" fill="${color}" stroke="#fff" stroke-width=".6"/><circle cx="0" cy="1" r="2.6" fill="#fff2f7" stroke="${color}" stroke-width=".8"/><path d="M-1 3 L-4 9 M1 3 L4 9" stroke="${color}" stroke-width="1.5"/>`;
+    case 'brush': return `<circle cx="0" cy="-2" r="7" fill="${color}" stroke="#fff" stroke-width=".8"/><path d="M-5 -2 H5 M0 -7 V3 M-4 -6 L4 2 M4 -6 L-4 2" stroke="#fff" stroke-width=".9"/><rect x="-2" y="5" width="4" height="6" rx="1.2" fill="#e8edf2"/>`;
+    case 'lantern': return `<path d="M0 -11 L0 -8" stroke="#8e7a5a" stroke-width="1.4"/><path d="M-6 -8 Q0 -12 6 -8" fill="none" stroke="#8e7a5a" stroke-width="1.2"/><rect x="-5" y="-7" width="10" height="12" rx="2" fill="${color}" stroke="#fff3c4" stroke-width=".9"/><rect x="-2.5" y="-4" width="5" height="6" rx="1" fill="#fff3c4"/><path d="M-6 5 H6" stroke="#8e7a5a" stroke-width="1.2"/>`;
+    case 'hood': return `<path d="M-13 1 Q-14 -10 0 -11 Q14 -10 13 1 Q9 -5 4 -6 Q-4 -7 -8 -3 Z" fill="${color}" stroke="#ff9aa2" stroke-width="1"/><path d="M-11 1 Q-8 -5 -2 -6" fill="none" stroke="#ffcf5a" stroke-width=".8" opacity=".8"/>`;
+    case 'thornyeye': return `<ellipse cx="0" cy="0" rx="7" ry="5" fill="#e9dcff" stroke="${color}" stroke-width="1.2"/><circle cx="0" cy="0" r="2.8" fill="${color}"/><circle cx="0" cy="0" r="1" fill="#1b102b"/><path d="M-9 -6 L-6 -2 M9 -6 L6 -2 M-9 6 L-6 2 M9 6 L6 2 M0 -9 L0 -6 M0 9 L0 6" stroke="${color}" stroke-width="1.2"/>`;
+    case 'pelt': return `<path d="M-7 -3 Q-3 -7 1 -4 Q5 -8 8 -3 L7 4 Q4 1 1 5 Q-2 1 -6 5 Z" fill="${color}" stroke="#ff9aa2" stroke-width=".9"/><circle cx="-2" cy="0" r="1" fill="#6f3a36"/><circle cx="3" cy="-1" r="1" fill="#6f3a36"/><path d="M-5 3 L-3 1 M4 3 L2 1" stroke="#8f4540" stroke-width=".8"/>`;
+    case 'wings': return `<path d="M0 6 Q-24 -20 -31 0 Q-24 14 -4 12 Z" fill="${color}" opacity=".92" stroke="#fff" stroke-width=".9"/><path d="M0 6 Q24 -20 31 0 Q24 14 4 12 Z" fill="${color}" opacity=".92" stroke="#fff" stroke-width=".9"/><path d="M-26 0 Q-16 2 -6 8 M26 0 Q16 2 6 8 M-22 7 Q-13 6 -7 9 M22 7 Q13 6 7 9" fill="none" stroke="#2a2110" stroke-width=".9" opacity=".65"/><path d="M-24 -2 Q-15 -8 -9 -3 M24 -2 Q15 -8 9 -3" fill="none" stroke="#fff" stroke-width="1" opacity=".8"/>`;
+    case 'baton': return `<path d="M-3 9 L3 -10" stroke="${color}" stroke-width="2.4" stroke-linecap="round"/><circle cx="3.2" cy="-10" r="2.4" fill="${color}"/><path d="M-4 7 L-1 9" stroke="#8b7a4a" stroke-width="2"/>`;
+    case 'tape': return `<rect x="-9" y="-3.5" width="18" height="7" rx="1" fill="${color}" opacity=".92"/><path d="M-7 -1 H7 M-6 1.5 H5" stroke="#22242e" stroke-width="1"/><path d="M-9 0 L-12 -1 M9 0 L12 1" stroke="${color}" stroke-width="1.6"/>`;
+    case 'star': return `<path d="M0 -9 L2.2 -2.2 L9 0 L2.2 2.2 L0 9 L-2.2 2.2 L-9 0 L-2.2 -2.2 Z" fill="${color}" stroke="#fff" stroke-width=".7"/><circle cx="0" cy="0" r="1.6" fill="#fff"/>`;
+    case 'slime': return `<path d="M-7 5 Q-9 -3 -3 -5 Q0 -9 4 -5 Q9 -3 7 5 Q3 9 0 6 Q-3 9 -7 5 Z" fill="${color}" stroke="#fff" stroke-width=".8"/><circle cx="-2" cy="-1" r="1.5" fill="#fff" opacity=".7"/><path d="M2 8 Q3 11 2 13" stroke="${color}" stroke-width="1.6" stroke-linecap="round"/>`;
+    default: return `<circle r="5" fill="${color}"/>`;
+  }
+}
+
+function accPositions(accs){
+  const list = (accs || []).map(acc=>{
+    const key = String(acc && acc.id || '').replace(/^acc_/, '');
+    return { key, cfg: ACC_ART[key] || null };
+  });
+  const used = [];
+  // 固定头部 / 手持 / 背部饰品先占位；其余饰品若与已选位置冲突，自动换到最近的空位，最多 3 件也不互相遮挡
+  list.forEach(it=>{ if(it.cfg && it.cfg.fixed && !it.cfg.back) used.push({ x:it.cfg.x, y:it.cfg.y }); });
+  const slots = [[32,54],[16,52],[48,52],[16,68],[48,68],[32,74],[24,42],[40,42],[32,83]];
+  return list.map(it=>{
+    const cfg = it.cfg; if(!cfg) return null;
+    if(cfg.back || cfg.fixed) return { x:cfg.x, y:cfg.y, cfg };
+    const pref = { x:cfg.x, y:cfg.y }, MIN = 14.5;
+    if(!used.some(p=>Math.hypot(p.x - pref.x, p.y - pref.y) < MIN)){ used.push(pref); return { x:pref.x, y:pref.y, cfg }; }
+    const cand = slots.slice().sort((a,b)=>Math.hypot(a[0]-pref.x, a[1]-pref.y) - Math.hypot(b[0]-pref.x, b[1]-pref.y));
+    for(const s of cand){
+      const p = { x:s[0], y:s[1] };
+      if(!used.some(q=>Math.hypot(q.x - p.x, q.y - p.y) < MIN)){ used.push(p); return { x:p.x, y:p.y, cfg }; }
+    }
+    used.push(pref); return { x:pref.x, y:pref.y, cfg };
+  });
+}
+function accLayerSVG(accs, layer){
+  return accPositions(accs).map(it=>{
+    if(!it || (!!it.cfg.back) !== (layer === 'back')) return '';
+    const cfg = it.cfg;
+    return `<g transform="translate(${it.x} ${it.y}) scale(${cfg.s || 1})"><g class="acc-anim acc-${cfg.shape}">${accShapeSVG(cfg.shape, cfg.color)}</g></g>`;
+  }).join('');
+}
+
+function weaponArtSVG(ws){
+  const c = ws.col, c2 = ws.col2;
+  const handle = `<rect x="-2" y="-11" width="4" height="12" rx="1.6" fill="${c2}" stroke="#dbe8f5" stroke-width=".6"/>`;
+  switch(ws.shape){
+    case 'cross': return `${handle}<rect x="-2.4" y="-48" width="4.8" height="40" rx="1.2" fill="${c}" stroke="#fff3c4" stroke-width=".8"/><rect x="-10" y="-37" width="20" height="4.8" rx="1.4" fill="${c}" stroke="#fff3c4" stroke-width=".8"/><path d="M0 -51 L3 -45 L0 -41 L-3 -45 Z" fill="#fff8df"/>`;
+    case 'printer': return `${handle}<rect x="-8" y="-35" width="16" height="15" rx="2" fill="${c}" stroke="${c2}" stroke-width="1"/><rect x="-5" y="-41" width="10" height="8" rx="1" fill="#f5f7fa"/><path d="M-3 -38 H3 M-3 -36 H1" stroke="#9aa6b2" stroke-width=".9"/><rect x="-6" y="-30" width="12" height="2.6" fill="${c2}"/><circle cx="5" cy="-25" r="1.6" fill="#ff5f5f"/><rect x="-2" y="-20" width="4" height="10" fill="${c2}"/>`;
+    case 'wing': return `${handle}<path d="M0 -10 Q-15 -22 -13 -40 Q-5 -36 0 -24 Z" fill="${c}" opacity=".88" stroke="#fff" stroke-width=".7"/><path d="M0 -10 Q15 -22 13 -40 Q5 -36 0 -24 Z" fill="${c}" opacity=".88" stroke="#fff" stroke-width=".7"/><path d="M-1.4 -10 L-1.4 -48 L0 -54 L1.4 -48 L1.4 -10 Z" fill="${c2}" stroke="#fff" stroke-width=".7"/><path d="M-10 -34 L-3 -28 M10 -34 L3 -28" stroke="#fff" stroke-width=".8"/>`;
+    case 'match': return `${handle}<rect x="-1.4" y="-42" width="2.8" height="34" rx="1" fill="#e8d7b5"/><ellipse cx="0" cy="-45" rx="3.6" ry="5" fill="${c}"/><ellipse cx="0" cy="-46" rx="1.6" ry="2.4" fill="#ffe6a8"/><circle cx="5" cy="-49" r="1" fill="${c}"/><circle cx="-4" cy="-51" r=".8" fill="${c}"/>`;
+    case 'needle': return `${handle}<path d="M0 -10 L0 -52" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/><circle cx="0" cy="-50" r="3" fill="none" stroke="${c}" stroke-width="1.2"/><circle cx="-4" cy="-28" r="5" fill="${c2}" opacity=".9"/><path d="M-7 -28 Q-4 -24 0 -28" fill="none" stroke="#fff" stroke-width=".8"/>`;
+    case 'antenna': return `${handle}<path d="M0 -10 L0 -46" stroke="${c2}" stroke-width="2.4"/><path d="M-9 -38 Q0 -48 9 -38 M-6 -32 Q0 -39 6 -32" fill="none" stroke="${c}" stroke-width="1.6"/><circle cx="0" cy="-49" r="2.6" fill="${c}"/><path d="M-3 -44 L3 -44" stroke="${c}" stroke-width="1.2"/>`;
+    case 'beak': return `${handle}<path d="M-3 -9 L-5 -27 Q-4 -42 4 -49 Q2 -36 3 -25 L3 -9 Z" fill="${c}" stroke="${c2}" stroke-width="1"/><circle cx="0" cy="-34" r="1.8" fill="${c2}"/><path d="M2 -39 L3 -45" stroke="#ff4d5c" stroke-width="1.2"/>`;
+    case 'horn': return `${handle}<path d="M-1 -9 Q-13 -22 -10 -46 Q-3 -34 -1 -21 Z" fill="${c}" stroke="#fff" stroke-width=".7"/><path d="M1 -9 Q13 -22 10 -46 Q3 -34 1 -21 Z" fill="${c}" stroke="#fff" stroke-width=".7"/><path d="M-8 -32 L-3 -29 M8 -32 L3 -29" stroke="${c2}" stroke-width="1.2"/>`;
+    case 'syringe': return `${handle}<rect x="-4" y="-37" width="8" height="23" rx="1.5" fill="#e8edf2" stroke="${c2}" stroke-width=".8"/><rect x="-4" y="-26" width="8" height="12" fill="${c}"/><rect x="-2" y="-44" width="4" height="8" rx="1" fill="${c}"/><path d="M0 -44 L0 -52" stroke="${c}" stroke-width="1.6"/><path d="M-2 -14 H2 M0 -14 V-10" stroke="${c2}" stroke-width="1.2"/>`;
+    case 'ice': return `${handle}<path d="M0 -10 L0 -44" stroke="${c2}" stroke-width="2"/><path d="M0 -54 L5 -43 L0 -36 L-5 -43 Z" fill="${c}" stroke="#fff" stroke-width=".7"/><path d="M-7 -39 L-3 -31 L-7 -26 L-10 -32 Z" fill="${c}" opacity=".85"/><path d="M7 -37 L10 -31 L7 -25 L4 -31 Z" fill="${c}" opacity=".85"/><circle cx="0" cy="-45" r="1.6" fill="#fff"/>`;
+    case 'speaker': return `${handle}<rect x="-9" y="-41" width="18" height="15" rx="2" fill="${c}" stroke="${c2}" stroke-width="1"/><circle cx="0" cy="-33.5" r="5" fill="none" stroke="${c2}" stroke-width="1.5"/><circle cx="0" cy="-33.5" r="2" fill="${c2}"/><path d="M-9 -41 L-12 -45 M9 -41 L12 -45" stroke="${c2}" stroke-width="1.4"/><rect x="-1.5" y="-26" width="3" height="8" fill="${c2}"/>`;
+    case 'axe': return `${handle}<path d="M-1.5 -52 L-1.5 -10" stroke="${c2}" stroke-width="3"/><path d="M0 -50 L12 -46 L10 -30 L0 -34 Z" fill="${c}" stroke="#fff" stroke-width=".8"/><path d="M12 -46 L16 -42 L14 -32 L10 -30 Z" fill="#e8eef5" stroke="#fff" stroke-width=".7"/><path d="M-1 -48 L-7 -43 L-5 -34 L-1 -36 Z" fill="${c}" opacity=".85"/>`;
+    case 'butterfly_staff': return `${handle}<path d="M0 -10 L0 -46" stroke="${c2}" stroke-width="2"/><rect x="-8" y="-43" width="16" height="3.4" rx="1" fill="${c}"/><rect x="-1.8" y="-54" width="3.6" height="17" rx="1" fill="${c}"/><path d="M5 -37 Q15 -46 15 -37 Q14 -29 5 -31 Q-1 -32 5 -37 Z" fill="${c}" opacity=".85"/><path d="M5 -31 Q12 -24 8 -21 Q4 -23 5 -27 Z" fill="${c}" opacity=".65"/>`;
+    case 'gift': return `${handle}<rect x="-8" y="-37" width="16" height="14" rx="2" fill="${c}" stroke="#fff2f7" stroke-width="1"/><path d="M0 -37 L0 -23 M-8 -31 H8" stroke="#fff2f7" stroke-width="1.8"/><path d="M0 -37 Q-7 -44 -9 -38 Q-4 -35 0 -37 Q7 -44 9 -38 Q4 -35 0 -37 Z" fill="${c}" stroke="#fff2f7" stroke-width=".8"/><circle cx="0" cy="-30" r="2.4" fill="#fff2f7"/>`;
+    case 'saw': return `${handle}<circle cx="0" cy="-37" r="11" fill="${c}" stroke="${c2}" stroke-width="2.2" stroke-dasharray="3.2 2"/><circle cx="0" cy="-37" r="6" fill="${c2}"/><circle cx="0" cy="-37" r="2" fill="${c}"/><path d="M-2 -26 L-2 -10" stroke="${c2}" stroke-width="2.4"/>`;
+    case 'lantern': return `${handle}<path d="M0 -10 L0 -46" stroke="${c2}" stroke-width="2.4"/><path d="M0 -46 Q0 -52 7 -52" fill="none" stroke="${c2}" stroke-width="2"/><rect x="3" y="-52" width="10" height="14" rx="2.5" fill="${c}" stroke="#fff3c4" stroke-width="1"/><rect x="5.5" y="-49" width="5" height="8" rx="1.2" fill="#fff3c4"/><circle cx="8" cy="-45" r="8" fill="${c}" opacity=".18"/>`;
+    case 'heartwand': return `${handle}<path d="M0 -10 L0 -40" stroke="${c2}" stroke-width="2.2"/><path d="M0 -38 C-11 -45 -10 -53 -5 -53 C-2 -53 0 -50 0 -48 C0 -50 2 -53 5 -53 C10 -53 11 -45 0 -38 Z" fill="${c}" stroke="#fff" stroke-width=".8"/><circle cx="0" cy="-46" r="2.2" fill="#fff"/><path d="M-6 -46 L-11 -49 M6 -46 L11 -49" stroke="${c}" stroke-width="1.3"/>`;
+    case 'stinger': return `${handle}<path d="M0 -10 L0 -44" stroke="${c2}" stroke-width="3"/><path d="M-2.2 -14 H2.2 M-2.2 -23 H2.2 M-2.2 -32 H2.2" stroke="${c}" stroke-width="3.2"/><path d="M-3 -44 L0 -54 L3 -44 Z" fill="${c}" stroke="#fff" stroke-width=".7"/><path d="M-5 -16 Q-9 -10 -5 -8 M5 -16 Q9 -10 5 -8" fill="none" stroke="${c}" stroke-width="1.2"/>`;
+    case 'dualguns': return `<g transform="translate(-5 3) rotate(-10)"><rect x="-3" y="-12" width="5" height="12" rx="1.2" fill="${c2}"/><rect x="-3" y="-38" width="5.5" height="27" rx="1.6" fill="${c}" stroke="#fff" stroke-width=".6"/><circle cx="0" cy="-36" r="1.3" fill="#fff"/></g><g transform="translate(4 0)"><rect x="-3" y="-12" width="5" height="12" rx="1.2" fill="${c2}"/><rect x="-3" y="-40" width="5.5" height="29" rx="1.6" fill="${c}" stroke="#fff" stroke-width=".6"/><circle cx="0" cy="-38" r="1.4" fill="#fff"/><path d="M-2 -33 H2" stroke="${c2}" stroke-width="1"/></g>`;
+    case 'thornspear': return `${handle}<path d="M0 -10 L0 -50" stroke="${c2}" stroke-width="2.2"/><path d="M0 -53 L3 -46 L0 -41 L-3 -46 Z" fill="${c}" stroke="#fff" stroke-width=".6"/><path d="M0 -22 L-8 -29 M0 -30 L8 -37 M0 -38 L-6 -43 M0 -16 L6 -21" stroke="${c}" stroke-width="1.6"/><circle cx="0" cy="-46" r="1.4" fill="#fff"/>`;
+    case 'scythe': return `${handle}<path d="M0 -10 L0 -46" stroke="${c2}" stroke-width="2.6"/><path d="M0 -44 Q-14 -52 -21 -38 Q-10 -43 -2 -39 Z" fill="${c}" stroke="#fff" stroke-width=".7"/><path d="M0 -42 Q10 -48 15 -41" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/><circle cx="-3" cy="-32" r="1.6" fill="#fff"/>`;
+    case 'holysword': return `${handle}<path d="M0 -10 L0 -54" stroke="#fff8df" stroke-width="4.2"/><path d="M0 -54 L2.5 -45 L0 -40 L-2.5 -45 Z" fill="${c}"/><path d="M-10 -27 L-3 -31 L0 -26 L3 -31 L10 -27 L4 -23 L0 -25 L-4 -23 Z" fill="${c}" stroke="#fff" stroke-width=".7"/><ellipse cx="0" cy="-34" rx="6" ry="2" fill="none" stroke="${c2}" stroke-width="1.4"/><path d="M-4 -14 H4" stroke="${c2}" stroke-width="2"/>`;
+    case 'baton': return `${handle}<path d="M0 -10 L0 -50" stroke="${c}" stroke-width="2" stroke-linecap="round"/><circle cx="0" cy="-51" r="2.4" fill="${c}"/><path d="M-2.5 -21 H2.5" stroke="${c2}" stroke-width="1.4"/>`;
+    case 'glitchstaff': return `${handle}<path d="M0 -10 L0 -46" stroke="${c2}" stroke-width="2.8"/><rect x="-7" y="-50" width="14" height="11" fill="#050507" stroke="${c}" stroke-width="1"/><rect x="-4" y="-47" width="8" height="2" fill="${c}"/><rect x="-6" y="-43" width="10" height="1.4" fill="#fff" opacity=".8"/><rect x="-2" y="-37" width="6" height="4" fill="${c}" opacity=".75"/><rect x="4" y="-33" width="4" height="3" fill="#fff" opacity=".6"/>`;
+    case 'starstaff': return `${handle}<path d="M0 -10 L0 -42" stroke="${c2}" stroke-width="2.4"/><circle cx="0" cy="-46" r="9" fill="#0c1238" stroke="${c}" stroke-width="1.2"/><path d="M0 -55 L2.4 -48 L9 -46 L2.4 -44 L0 -37 L-2.4 -44 L-9 -46 L-2.4 -48 Z" fill="${c}" stroke="#fff" stroke-width=".7"/><circle cx="-4" cy="-50" r="1" fill="#fff"/><circle cx="5" cy="-40" r=".8" fill="#bfe9ff"/>`;
+    case 'tendril': return `${handle}<path d="M0 -10 Q-12 -22 -4 -34 Q6 -46 -4 -54" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M0 -10 Q-10 -22 -3 -33 Q5 -44 -3 -51" fill="none" stroke="${c2}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 3"/><circle cx="-4" cy="-55" r="2.2" fill="${c}"/><circle cx="-13" cy="-27" r="1.4" fill="${c}"/>`;
+    default: return `${handle}<rect x="-2.2" y="-34" width="4.4" height="26" rx="2.2" fill="${c}" stroke="#dbe8f5" stroke-width=".8"/><rect x="-3" y="-20" width="6" height="2" fill="#ffcf5a"/><rect x="-2.8" y="-11" width="5.6" height="5" rx="1.2" fill="${c2}"/>`;
+  }
+}
+
+function employeeSVG(P, opts={}){
+  const preview = !!opts.preview;
+  const wp = (P && P.weapon) || WEAPONS.base_w;
+  const ar = (P && P.armor) || ARMORS.base_a;
+  const accs = (P && P.accs) || [];
+  const a = ARMOR_STYLE[ar.id] || ARMOR_STYLE.base_a;
+  const ws = WEAPON_STYLE[wp.id] || WEAPON_STYLE.base_w;
+  const uid = preview ? 'p' : 'b';
+  const suitFill = `url(#suitG-${uid})`;
+  const label = opts.label || '员工 #07 · 收容部';
+  const gearTitle = `武器：${wp.name} ｜ 护甲：${ar.name} ｜ 饰品：${accs.length ? accs.map(x=>x.name).join('、') : '无'}`;
+  const backAcc = accLayerSVG(accs, 'back');
+  const frontAcc = accLayerSVG(accs, 'front');
+  return `<div class="employee${preview ? ' employee-preview' : ''}" ${preview ? '' : 'id="employee"'} data-emp data-weapon="${escAttr(wp.id)}" data-armor="${escAttr(ar.id)}" data-acc="${escAttr(accs.map(x=>x.id).join(','))}" title="${escAttr(gearTitle)}" aria-hidden="true">
   <svg viewBox="0 0 64 120">
     <defs>
-      <linearGradient id="suitG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#31485e"/><stop offset="1" stop-color="#0f1922"/></linearGradient>
-      <linearGradient id="bladeG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#e08a00"/></linearGradient>
+      <linearGradient id="suitG-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a.s1}"/><stop offset="1" stop-color="${a.s2}"/></linearGradient>
     </defs>
     <ellipse cx="32" cy="116" rx="21" ry="4" fill="rgba(0,0,0,.55)"/>
-    <path d="M19 44 Q32 36 45 44 L48 86 L16 86 Z" fill="url(#suitG)" stroke="#45647e" stroke-width="1.4"/>
-    <path d="M22 46 L10 72 L17 77 L25 58 Z" fill="#1b2b3a" stroke="#3a546b" stroke-width="1"/>
-    <path d="M42 46 L55 64 L61 56 L66 59 L58 72 L49 64 L44 58 Z" fill="#1b2b3a" stroke="#3a546b" stroke-width="1"/>
-    <path d="M56 58 L65 28 L69 29 L61 60 Z" fill="url(#bladeG)" stroke="#fff0bd" stroke-width="0.8"/>
-    <circle cx="67.5" cy="27" r="3" fill="#ffcf5a"/>
-    <rect x="27" y="50" width="11" height="7" rx="1" fill="#ffb000"/>
-    <rect x="29" y="52" width="7" height="3" fill="#1b1202"/>
-    <path d="M21 86 L17 116 L28 116 L31 90 Z" fill="#0c141d" stroke="#2a3d4f" stroke-width="1"/>
-    <path d="M43 86 L47 116 L36 116 L33 90 Z" fill="#0c141d" stroke="#2a3d4f" stroke-width="1"/>
+    ${armorBackSVG(a)}
+    ${backAcc}
+    <path d="M21 86 L17 116 L28 116 L31 90 Z" fill="${a.leg}" stroke="${a.line}" stroke-width="1"/>    <path d="M43 86 L47 116 L36 116 L33 90 Z" fill="${a.leg}" stroke="${a.line}" stroke-width="1"/>
+    <path d="M17 110 L28 110 L28 116 L17 116 Z M36 110 L47 110 L47 116 L36 116 Z" fill="${a.boot}"/>
+    ${armorSkirtSVG(a)}
+    <path d="M22 46 L10 72 L17 77 L25 58 Z" fill="${a.s2}" stroke="${a.line}" stroke-width="1"/>
+    <path d="M42 46 L55 64 L61 56 L66 59 L58 72 L49 64 L44 58 Z" fill="${a.s2}" stroke="${a.line}" stroke-width="1"/>
+    <circle cx="13" cy="75" r="4" fill="#d9b48f" stroke="#7c5a3f" stroke-width=".8"/>
+    <circle cx="61" cy="61" r="4" fill="#d9b48f" stroke="#7c5a3f" stroke-width=".8"/>
+    <path d="M19 44 Q32 36 45 44 L48 86 L16 86 Z" fill="${suitFill}" stroke="${a.line}" stroke-width="1.4"/>
+    <path d="M39 45 Q45 62 46 86 L40 86 Q41 64 36 45 Z" fill="rgba(0,0,0,.16)"/>
+    <path d="M24 42 L32 50 L40 42" fill="none" stroke="${a.trim}" stroke-width="1.4"/>
+    <rect x="16" y="82" width="32" height="5" rx="1" fill="${a.s2}" stroke="${a.line}" stroke-width=".8"/>
+    <rect x="29" y="82" width="6" height="5" fill="${a.trim}"/>
+    ${armorTorsoSVG(a)}
     <rect x="27" y="38" width="10" height="7" rx="2" fill="#b58b64"/>
     <circle cx="32" cy="25" r="12" fill="#d9b48f" stroke="#7c5a3f" stroke-width="1"/>
     <path d="M20 23 Q21 9 32 8 Q43 9 44 23 L42 19 Q38 13 32 13 Q25 13 22 20 Z" fill="#1e252d"/>
     <rect x="23" y="22" width="7" height="3.4" rx="1" fill="#3fc6ff"/>
     <rect x="34" y="22" width="7" height="3.4" rx="1" fill="#3fc6ff"/>
     <path d="M27 33 Q32 35 37 33" stroke="#7c5a3f" stroke-width="1.2" fill="none"/>
-    <path d="M16 64 L12 86 L20 88 L23 68 Z" fill="rgba(7,11,16,.55)"/>
+    ${armorHeadSVG(a)}
+    ${frontAcc}
+    <g class="emp-weapon" style="filter:drop-shadow(0 0 2.5px ${ws.glow})" transform="translate(58 62) rotate(${ws.rot || -20})">${weaponArtSVG(ws)}</g>
+    <path d="M16 64 L12 86 L20 88 L23 68 Z" fill="rgba(7,11,16,.45)"/>
   </svg>
-  <span class="emp-label">员工 #07 · 收容部</span>
+  <span class="emp-label">${esc(label)}</span>
 </div>`;
 }
 function makeCard(id){
@@ -3908,7 +4314,7 @@ function buildSceneHTML(ab, obsLv=0){
     <div class="stage-haze"></div>
     <div class="enemy-wrap" id="enemyWrap">${pic}</div>
     <div class="enemy-name-under" id="enemyUnder" style="left:8px;transform:none;max-width:42%;overflow:hidden;text-overflow:ellipsis">${under}</div>
-    ${employeeSVG()}
+    ${employeeSVG(B ? B.P : null)}
     <canvas class="fx-canvas" id="fxCanvas"></canvas>
     <div class="scene-tint" id="sceneTint"></div>
     <div class="pop-layer" id="popLayer"></div>`;
@@ -4682,10 +5088,9 @@ function computeResult(){
   const newObs = oldObs + obsGain;
   const newLv = calcLv(newObs);
   const newWorks = (r ? r.works : 0) + 1;
-  const rec = r || { obs:0, lv:1, works:0, card:false, weapon:false, armor:false, acc:false };
+  const rec = r || { obs:0, lv:1, works:0, card:false, weapon:false, armor:false, acc:false, accPity:0 };
   rec.obs = newObs; rec.lv = newLv; rec.works = newWorks;
-  const wasAcc = !!rec.acc;
-  if(newLv >= 4) rec.acc = true;
+  if(typeof rec.accPity !== 'number' || !Number.isFinite(rec.accPity)) rec.accPity = 0;
   sv.roster[ab.id] = rec;
   // 统计
   // 成功收容按异想体主伤害类型定向成长：WHITE → SP；RED / PALE → HP；BLACK → HP 与 SP 各 +2
@@ -4709,13 +5114,23 @@ function computeResult(){
   if(first) unlockList.push('Lv.1 · 名字 / 编号 / 风险等级');
   if(fromLv < 2 && newLv >= 2) unlockList.push('Lv.2 · 外形 / 最大 HP · 解锁专属卡牌研发');
   if(fromLv < 3 && newLv >= 3) unlockList.push('Lv.3 · 伤害类型 / 具体伤害数值 / 攻击段数');
-  if(fromLv < 4 && newLv >= 4) unlockList.push(`Lv.4 · 专属饰品「${ab.acc.name}」`);
+  if(fromLv < 4 && newLv >= 4) unlockList.push(`Lv.4 · 专属饰品「${ab.acc.name}」情报（成功工作后概率掉落）`);
   if(fromLv < 5 && newLv >= 5) unlockList.push('Lv.5 · E.G.O 武器与护甲解锁研发');
   sv.stats.unlocks += unlockList.length;
-  // 饰品自动装备
-  let accAuto = false;
-  if(newLv >= 4 && !wasAcc){
-    if(sv.equip.acc.length < 3 && !sv.equip.acc.includes(ab.acc.id)){ sv.equip.acc.push(ab.acc.id); accAuto = true; }
+  // 饰品掉落：参考《脑叶公司》，Lv.4 解锁情报后，每次成功工作按表现与观察等级概率掉落；连续未掉落累积保底
+  let accDrop = null, accAuto = false;
+  if(newLv >= 4 && !rec.acc){
+    const pityBefore = Math.max(0, intv(rec.accPity, 0));
+    const chance = accessoryDropChance(rec, newLv, acc, avgSpeed);
+    const dropped = chance >= 1 || Math.random() < chance;
+    if(dropped){
+      rec.acc = true; rec.accPity = 0;
+      if(!sv.equip.acc.includes(ab.acc.id) && sv.equip.acc.length < 3){ sv.equip.acc.push(ab.acc.id); accAuto = true; }
+      accDrop = { dropped:true, chance, attempts:pityBefore + 1, autoEquipped:accAuto };
+    } else {
+      rec.accPity = pityBefore + 1;
+      accDrop = { dropped:false, chance, attempts:pityBefore + 1, autoEquipped:false };
+    }
   }
   // 研发提示
   let rdNote = '';
@@ -4736,7 +5151,8 @@ function computeResult(){
     workerWorks:sv.stats.works, workHp:growth.hp, workSp:growth.sp,
     workHpTotal:sv.stats.growHp, workSpTotal:sv.stats.growSp,
     workPrimary:ab.primary, workTypeKnown:newLv >= 3,
-    unlocks:unlockList, rdNote, accAuto, cardCost:cardCostNow, gearCostW:RD_COSTS.weapon[ab.risk], gearCostA:RD_COSTS.armor[ab.risk]
+    unlocks:unlockList, rdNote, accAuto, accDrop, accName:ab.acc.name, accDesc:ab.acc.desc,
+    cardCost:cardCostNow, gearCostW:RD_COSTS.weapon[ab.risk], gearCostA:RD_COSTS.armor[ab.risk]
   };
   B.result = res;
   S.ui.result = res;
@@ -4787,7 +5203,9 @@ function resultModalHTML(){
     ${res.unlocks.length
       ? `<div class="unlock-toast" style="border-left-color:var(--amber);background:rgba(255,176,0,.06);color:#ffe6b8"><b style="color:var(--amber)">新档案解锁</b><br>${res.unlocks.map(u=>esc(u)).join('<br>')}</div>`
       : `<div class="reward-note" style="margin-top:6px">本次未解锁新观察等级：回炉旧异想体可继续刷满 Lv.1 → Lv.5。</div>`}
-    ${res.accAuto ? `<div class="unlock-toast">饰品「${esc(ab.acc.name)}」已自动装备（${esc(ab.acc.desc)}）。</div>` : ''}
+    ${res.accDrop ? (res.accDrop.dropped
+      ? `<div class="unlock-toast acc-drop-ok"><b style="color:#ffe08a">饰品掉落！</b> 获得「${esc(res.accName || ab.acc.name)}」${res.accDrop.autoEquipped ? ' · 已自动装备' : ' · 已入库（饰品栏已满 3 件，请到“卡组 / 装备”调整）'}<br><small style="opacity:.78;font-size:11px;font-weight:400">${esc(res.accDesc || ab.acc.desc)} · 装备后会真实显示在员工身上。</small></div>`
+      : `<div class="unlock-toast acc-drop-miss"><b>饰品掉落判定：</b>未掉落（本次概率 ${Math.round(res.accDrop.chance*100)}%，第 ${res.accDrop.attempts} 次判定）。继续成功收容会累积保底，最多第 ${ACC_DROP_HARD_PITY} 次必得。</div>`) : ''}
     ${res.rdNote ? `<div class="reward-note" style="margin-top:6px;color:#9fc7e0">${res.rdNote}</div>` : ''}`;
   const foot = `<div class="result-actions" style="width:100%;margin-top:0">
       <button class="btn btn-primary" onclick="Game.resultAction('continue')">继续收容</button>
