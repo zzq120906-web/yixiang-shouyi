@@ -1318,7 +1318,19 @@ const ATK_VS_DEF = [
   [1.5, 1.2, 1.0, 1.0, 0.8],
   [2.0, 1.5, 1.2, 1.0, 1.0],
 ];
-const OBS_THRESHOLDS = [0, 22, 52, 90, 140];
+// 观察等级门槛按危险等级递增：越难收容的异想体越需要反复工作，才能解锁完整档案。
+// 行索引对应 RISKS（0=ZAYIN ... 4=ALEPH），每行依次为 Lv.1~Lv.5 的累计观察值门槛。
+const OBS_THRESHOLDS_BY_RISK = [
+  [0, 22, 48, 80, 120],   // ZAYIN
+  [0, 28, 64, 108, 168],  // TETH
+  [0, 36, 86, 148, 232],  // HE
+  [0, 48, 118, 208, 326], // WAW
+  [0, 68, 168, 300, 472], // ALEPH
+];
+const OBS_THRESHOLDS = OBS_THRESHOLDS_BY_RISK[0]; // 兼容旧调用：缺省按最低风险 ZAYIN
+const OLD_OBS_THRESHOLDS = [0, 22, 52, 90, 140]; // v4 及更早存档迁移用
+function obsThresholds(risk){ return OBS_THRESHOLDS_BY_RISK[clampInt(risk, 0, 4, 0)]; }
+function obsThresholdText(risk){ return obsThresholds(risk).join(' / '); }
 // 员工成长：初始 20 HP / 20 SP；每次成功收容按该异想体的主伤害类型定向成长
 // RED / PALE → 最大 HP +3；WHITE → 最大 SP +3；BLACK（同时伤 HP 与 SP）→ 最大 HP +2 且最大 SP +2
 const BASE_HP = 20, BASE_SP = 20, WORK_HP_GAIN = 3, WORK_SP_GAIN = 3, WORK_BLACK_HP_GAIN = 2, WORK_BLACK_SP_GAIN = 2;
@@ -1348,7 +1360,7 @@ const RD_COSTS = {
   weapon: [15, 25, 40, 62, 90],
   armor:  [15, 25, 40, 62, 90],
 };
-const PORTRAITS = {"beauty":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IUf8bvNvSo6mVOx2mbacEeT1nng","big_bird":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HOtGbXc8pohd7Mxtlv0cPUgenid","bloodbath":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JIEHbhWEzohHz1xoSjlciNe0nTh","blue_star":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AYT3bt7W6o7PqGxSoaScv4wMneh","burrowing":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O7ysbA8kPopS9BxmHbjcgCNknUd","censored":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WCjibiwokoyM53xkhx5ciW1pnwf","fairy":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PMmgb8yD0oomi2xDV2icjTDXnW2","funeral":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NRDdb53w8omkZ5xNZo5cb2BWnag","helper":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Vi2ibn46YoX8UpxYAwBc39n1nWh","laetitia":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H2Yhbyu2eoJJsqxHDzOcsdcanof","little_red":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LOfrbvvlIoFacIxO8RGc5pGJn0b","melting":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Xr1sbB63IoLbwbxYnm2cvRlGnNe","mhz":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/K8xVbxHyeo2ho8x3TD9cYo8nnYf","nothing":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RPmtbpDXXo79T6xOSfWcpcC7njb","old_lady":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SGabb0vLAouuqyxGs9lcc7zgnyh","one_sin":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WmLnbNHOvobZRjxLHhOcIXggnNb","orchestra":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TM0mbkKYMoxwjfxFLjxcbxBonsb","punishing":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VOHmbsE9IoSz9XxpxSvceMfcn2g","queen_bee":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RS9PbAe1EoxIylx7cqXcUslknve","queen_hatred":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ad0ibs8GqoFly4xxuGjcNdOMnWN","scorched":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PeLcbMGOjoFL2KxzlkscOsxFnGf","singing":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Q7XIbJdvmoTwLIxXiImcQU2xnp8","snow_queen":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SSjXb9tYfo66qGxCH52cyyuyndY","whitenight":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZEGJbTZFHoGWYCx9150cztQQnic","woodsman":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WLFQb5n6sopWe7xCcxgcLHkRnRf","you_happy":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HcfIbOv7SotRdTxR4FscDUyNnSb"};
+const PORTRAITS = {"apocalypse_bird":"https://aka.doubaocdn.com/s/zpBe3QuKV9","army_black":"https://aka.doubaocdn.com/s/zvgeNW8Bfc","beauty":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IUf8bvNvSo6mVOx2mbacEeT1nng","big_bad_wolf":"https://aka.doubaocdn.com/s/0v87gKUu9R","big_bird":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HOtGbXc8pohd7Mxtlv0cPUgenid","bloodbath":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JIEHbhWEzohHz1xoSjlciNe0nTh","blue_star":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AYT3bt7W6o7PqGxSoaScv4wMneh","broken_armor":"https://aka.doubaocdn.com/s/5NQU6ZKMvk","burrowing":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O7ysbA8kPopS9BxmHbjcgCNknUd","censored":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WCjibiwokoyM53xkhx5ciW1pnwf","despair_knight":"https://aka.doubaocdn.com/s/3jQHFiz0aZ","fairy":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PMmgb8yD0oomi2xDV2icjTDXnW2","funeral":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NRDdb53w8omkZ5xNZo5cb2BWnag","galaxy_child":"https://aka.doubaocdn.com/s/iNYj2r3EvY","greedy_queen":"https://aka.doubaocdn.com/s/qFbGDmq8oD","helper":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Vi2ibn46YoX8UpxYAwBc39n1nWh","judgment_bird":"https://aka.doubaocdn.com/s/FsTg2IcBg5","laetitia":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H2Yhbyu2eoJJsqxHDzOcsdcanof","little_red":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LOfrbvvlIoFacIxO8RGc5pGJn0b","magic_bullet":"https://aka.doubaocdn.com/s/ZYY1atFpCw","melting":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Xr1sbB63IoLbwbxYnm2cvRlGnNe","mhz":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/K8xVbxHyeo2ho8x3TD9cYo8nnYf","nothing":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RPmtbpDXXo79T6xOSfWcpcC7njb","old_lady":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SGabb0vLAouuqyxGs9lcc7zgnyh","one_sin":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WmLnbNHOvobZRjxLHhOcIXggnNb","orchestra":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TM0mbkKYMoxwjfxFLjxcbxBonsb","punishing":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VOHmbsE9IoSz9XxpxSvceMfcn2g","queen_bee":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RS9PbAe1EoxIylx7cqXcUslknve","queen_hatred":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ad0ibs8GqoFly4xxuGjcNdOMnWN","red_shoes":"https://aka.doubaocdn.com/s/fUSSGYTU3e","rudolph":"https://aka.doubaocdn.com/s/8q5gDzx8h9","scorched":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PeLcbMGOjoFL2KxzlkscOsxFnGf","shy_today":"https://aka.doubaocdn.com/s/23JedoC2OR","singing":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Q7XIbJdvmoTwLIxXiImcQU2xnp8","smiling_mountain":"https://aka.doubaocdn.com/s/iWcyi0ylt6","snow_apple":"https://aka.doubaocdn.com/s/bJ8Cuyr7Vv","snow_queen":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SSjXb9tYfo66qGxCH52cyyuyndY","soda":"https://aka.doubaocdn.com/s/FtpH95UAfn","spider_bud":"https://aka.doubaocdn.com/s/Hm3DuRT2BO","universe_fragment":"https://aka.doubaocdn.com/s/Cs9P2pMQYh","wall_lady":"https://aka.doubaocdn.com/s/xRQU7ZXGHU","whitenight":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZEGJbTZFHoGWYCx9150cztQQnic","wise_scarecrow":"https://aka.doubaocdn.com/s/3O75gR7SrV","woodsman":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WLFQb5n6sopWe7xCcxgcLHkRnRf","you_happy":"https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HcfIbOv7SotRdTxR4FscDUyNnSb"};
 
 function effText(eff, kind){
   if(!eff) return '';
@@ -1393,6 +1405,20 @@ const AB_SEED = [
     weapon:{name:'翅振', atk:4, eff:{shield:2}},
     armorName:'翅振',
     sig:{name:'妖精祝祷', cost:1, shield:12, sp:6, desc:'护盾 12，回复 6 SP'} },
+  { id:'soda', code:'F-05-52', name:'韦尔奇乐牌汽水', en:'Wellcheers', risk:0, primary:'RED', secondary:'WHITE', portrait:'soda',
+    tagline:'「在不知何处的远方，你听到了海鸥的鸣叫声。」',
+    appearance:'自动贩卖机立在收容室角落，两只橙色海鸟守在“FREE!”按钮旁。完成工作后，机器中央会掉下一罐饮料，口味全看工作结果。',
+    acc:{name:'美味苏打', eff:{hp:4}},
+    weapon:{name:'美味苏打', atk:4, eff:{heal:1}},
+    armorName:'美味苏打',
+    sig:{name:'免费试饮', cost:1, sp:8, heal:6, desc:'回复 8 SP 与 6 HP'} },
+  { id:'army_black', code:'D-01-106', name:'深黯「军团」', en:'Army in Black', risk:0, primary:'WHITE', secondary:'BLACK', portrait:'army_black', weaponCanon:false, armorCanon:false,
+    tagline:'「向您致敬，女士。」',
+    appearance:'粉红色的心形物质悬浮在半空，里面裹着一名敬礼的白色士兵，周围漂着无数灰黑色的人心。它用“黑色的爱”守护善良之人。',
+    acc:{name:'粉红军备', eff:{sp:8, firstAtk:2}},
+    weapon:{name:'深黯军团', atk:4, eff:{shield:2}},
+    armorName:'粉红守护',
+    sig:{name:'粉红小分队', cost:1, dtype:'WHITE', dmg:14, shield:10, desc:'攻击 14（WHITE），护盾 10'} },
 
   { id:'scorched', code:'F-01-02', name:'焦化少女', en:'Scorched Girl', risk:1, primary:'RED', secondary:'RED', portrait:'scorched',
     tagline:'「火柴燃尽时，我会找到回家的路。」',
@@ -1436,6 +1462,41 @@ const AB_SEED = [
     weapon:{name:'割腕者', atk:7, eff:{heal:2}},
     armorName:'割腕者',
     sig:{name:'血浴', cost:2, dtype:'RED', dmg:22, heal:8, desc:'攻击 22（RED），回复 8 HP'} },
+  { id:'spider_bud', code:'T-02-43', name:'蜘蛛苞', en:'Spider Bud', risk:1, primary:'RED', secondary:'BLACK', portrait:'spider_bud',
+    tagline:'「……（黑暗中，无数只赤红的眼睛同时睁开）」',
+    appearance:'悬挂在收容室顶部的巨大紫色蛛茧，表面裂开多处浅绿色缝隙，每一道缝隙里都挤着一团赤红的复眼。它在等猎物自己走进网里。',
+    acc:{name:'赤瞳', eff:{sp:6, firstAtk:2}},
+    weapon:{name:'赤瞳', atk:6, eff:{firstAtk:3}},
+    armorName:'赤瞳',
+    sig:{name:'蛛网凝视', cost:2, dtype:'RED', dmg:24, weaken:0.2, desc:'攻击 24（RED），本回合敌方伤害 -20%'} },
+  { id:'wall_lady', code:'F-01-18', name:'面壁女', en:'Wall Gazer', risk:1, primary:'WHITE', secondary:'BLACK', portrait:'wall_lady',
+    tagline:'「别回头……别看我……」',
+    appearance:'赤裸的人形背对门口跪在墙前，过长的黑发垂落遮住全身，双手死死压着墙壁，断断续续的抽泣声从发丝间漏出。',
+    acc:{name:'回音耳塞', eff:{sp:8}},
+    weapon:{name:'刺耳嚎叫', atk:6, eff:{sp:2}},
+    armorName:'刺耳嚎叫',
+    sig:{name:'无声抽泣', cost:1, dtype:'WHITE', dmg:20, weaken:0.15, desc:'攻击 20（WHITE），本回合敌方伤害 -15%'} },
+  { id:'universe_fragment', code:'O-03-60', name:'宇宙碎片', en:'Fragment of the Universe', risk:1, primary:'BLACK', secondary:'WHITE', portrait:'universe_fragment',
+    tagline:'「眼前响起了悦耳的歌声，它正慢慢朝你靠近……」',
+    appearance:'由黑色球体与五根触须构成的地外生命，躯干上嵌着三枚彩色心形斑点，一根触须托着红色心形脑袋，哼着无法理解的旋律。',
+    acc:{name:'彼方碎片', eff:{sp:10, firstAtk:2}},
+    weapon:{name:'彼方碎片', atk:6, eff:{sp:2}},
+    armorName:'彼方碎片',
+    sig:{name:'知识低语', cost:2, dtype:'BLACK', dmg:22, draw:1, desc:'攻击 22（BLACK），抽 1 张'} },
+  { id:'broken_armor', code:'O-05-61', name:'破裂盔甲', en:'Crumbling Armor', risk:1, primary:'RED', secondary:'RED', portrait:'broken_armor',
+    tagline:'「盔甲之下，只剩一颗仍在跳动的心。」',
+    appearance:'一副破损的日本武士甲跪坐在收容室中，头盔上留着白色“L”形标记，胸甲绘着未曾褪色的樱花，缝隙里透出幽幽蓝光。',
+    acc:{name:'内在的勇气', eff:{hp:6, firstAtk:2}},
+    weapon:{name:'决死之心', atk:7, eff:{firstAtk:3}},
+    armorName:'决死之心',
+    sig:{name:'武士之魂', cost:2, dtype:'RED', dmg:26, buff:0.15, desc:'攻击 26（RED），本回合增伤 +15%'} },
+  { id:'shy_today', code:'O-01-92', name:'今天也很害羞', en:"Today's Shy Look", risk:1, primary:'BLACK', secondary:'WHITE', portrait:'shy_today',
+    tagline:'「多美好的一天！可你仍然很害羞吗？」',
+    appearance:'一块由人皮缝成的巨大幕布遮住收容室，布面上并排浮现五张神情各异的脸——从狂笑到暴怒，没有一张属于它自己。',
+    acc:{name:'此刻的神色', eff:{sp:6, firstAtk:2}},
+    weapon:{name:'此刻的神色', atk:6, eff:{sp:3}},
+    armorName:'此刻的神色',
+    sig:{name:'表情骤变', cost:1, dtype:'BLACK', dmg:20, draw:1, desc:'攻击 20（BLACK），抽 1 张'} },
 
   { id:'snow_queen', code:'F-01-37', name:'冰雪女皇', en:'The Snow Queen', risk:2, primary:'WHITE', secondary:'WHITE', portrait:'snow_queen',
     tagline:'「雪一直下……春天，还会来吗？」',
@@ -1479,6 +1540,41 @@ const AB_SEED = [
     weapon:{name:'粉碎机Mk4', atk:10, eff:{firstAtk:5}},
     armorName:'粉碎机Mk4',
     sig:{name:'清扫模式', cost:2, dtype:'RED', dmg:26, shield:8, desc:'攻击 26（RED），护盾 8'} },
+  { id:'red_shoes', code:'O-04-08', name:'红舞鞋', en:'Red Shoes', risk:2, primary:'RED', secondary:'BLACK', portrait:'red_shoes',
+    tagline:'「穿上它，一直跳到最后一口气。」',
+    appearance:'一双鲜红的高跟鞋摆在白色软垫上，缎面亮得刺眼。只要有人穿上，它就会带着主人不停旋转，直到鲜血浸透鞋尖。',
+    acc:{name:'红舞鞋', eff:{firstAtk:4, sp:4}},
+    weapon:{name:'血色欲望', atk:9, eff:{firstAtk:5}},
+    armorName:'血色欲望',
+    sig:{name:'猩红华尔兹', cost:2, dtype:'RED', dmg:30, draw:1, desc:'攻击 30（RED），抽 1 张'} },
+  { id:'magic_bullet', code:'F-01-69', name:'魔弹射手', en:'Der Freischütz', risk:2, primary:'BLACK', secondary:'WHITE', portrait:'magic_bullet',
+    tagline:'「我将射穿第七颗子弹，无论它指向谁。」',
+    appearance:'头戴宽檐帽的高大射手，面部藏在漆黑的阴影里，只露出两点幽蓝眼光。他肩上扛着长管猎枪，身后浮现一轮苍白的命运之环。',
+    acc:{name:'魔弹', eff:{firstAtk:4, sp:6}},
+    weapon:{name:'魔弹', atk:10, eff:{firstAtk:6}},
+    armorName:'魔弹',
+    sig:{name:'第七发魔弹', cost:2, dtype:'BLACK', dmg:34, buff:0.10, desc:'攻击 34（BLACK），本回合增伤 +10%'} },
+  { id:'galaxy_child', code:'O-01-55', name:'银河之子', en:'Child of the Galaxy', risk:2, primary:'BLACK', secondary:'WHITE', portrait:'galaxy_child',
+    tagline:'「泪水一滴滴落下，就仿佛从云端坠落的繁星。」',
+    appearance:'不停抽泣的小男孩，皮肤与头发像星空一样闪烁。他把鹅卵石当作友谊的证明送给员工，却也知道“朋友”的全部所作所为。',
+    acc:{name:'小小银河', eff:{correctHeal:1, correctSp:1, sp:4}},
+    weapon:{name:'小小银河', atk:9, eff:{sp:3}},
+    armorName:'小小银河',
+    sig:{name:'友谊之石', cost:1, dtype:'BLACK', dmg:20, shield:12, desc:'攻击 20（BLACK），护盾 12'} },
+  { id:'wise_scarecrow', code:'F-01-87', name:'索求智慧的稻草人', en:'Scarecrow Searching for Wisdom', risk:2, primary:'BLACK', secondary:'RED', portrait:'wise_scarecrow',
+    tagline:'「它没有头，却比谁都渴望智慧。」',
+    appearance:'穿着红白格子衫与蓝色背带裤的高大稻草人，头被破布帽遮住，左手镰刀、右手铁耙都沾着血迹——它在等一个足够聪明的员工。',
+    acc:{name:'收获', eff:{firstAtk:4, hp:6}},
+    weapon:{name:'收获', atk:10, eff:{firstAtk:6}},
+    armorName:'收获',
+    sig:{name:'渴望大脑', cost:2, dtype:'BLACK', dmg:28, heal:6, desc:'攻击 28（BLACK），回复 6 HP'} },
+  { id:'rudolph', code:'F-02-49', name:'雪橇鲁道夫', en:'Rudolta of the Sleigh', risk:2, primary:'WHITE', secondary:'BLACK', portrait:'rudolph',
+    tagline:'「带着我无尽的憎恨，送你这份礼物。」',
+    appearance:'红白配色的驯鹿与雪橇挤在收容室一角，鹿头咧着诡异的笑，黑色礼物盒里伸出几只绿色的手，黄色缎带下传来低语。',
+    acc:{name:'圣诞', eff:{sp:8, hp:6}},
+    weapon:{name:'圣诞', atk:9, eff:{sp:3}},
+    armorName:'圣诞',
+    sig:{name:'圣诞礼物', cost:2, dtype:'WHITE', dmg:26, draw:1, desc:'攻击 26（WHITE），抽 1 张'} },
 
   { id:'big_bird', code:'O-02-40', name:'大鸟', en:'Big Bird', risk:3, primary:'BLACK', secondary:'RED', portrait:'big_bird',
     tagline:'「灯亮了，别害怕……让我带你回家。」',
@@ -1515,6 +1611,41 @@ const AB_SEED = [
     weapon:{name:'穿刺极乐', atk:12, eff:{firstAtk:6}},
     armorName:'穿刺极乐',
     sig:{name:'穿刺', cost:2, dtype:'BLACK', dmg:16, buff:0.25, desc:'攻击 16（BLACK），本回合增伤 +25%'} },
+  { id:'greedy_queen', code:'O-01-64', name:'贪婪女王', en:'The King of Greed', risk:3, primary:'RED', secondary:'BLACK', portrait:'greedy_queen',
+    tagline:'「更多……还要更多……填满我，直到我什么都不缺。」',
+    appearance:'巨大的金色壳状躯体裂开一道竖缝，里面蜷缩着白发魔法少女。无数金饰与宝石嵌满外壳，缝隙中伸出的黑爪永远在抓向下一个猎物。',
+    acc:{name:'闪金冲锋', eff:{hp:8, firstAtk:4}},
+    weapon:{name:'闪金冲锋', atk:13, eff:{firstAtk:7}},
+    armorName:'闪金冲锋',
+    sig:{name:'吞噬一切', cost:2, dtype:'RED', dmg:34, heal:6, desc:'攻击 34（RED），回复 6 HP'} },
+  { id:'despair_knight', code:'O-01-73', name:'绝望骑士', en:'The Knight of Despair', risk:3, primary:'WHITE', secondary:'PALE', portrait:'despair_knight',
+    tagline:'「所有剩下的，只有一位饱经风霜的骑士空洞的骄傲。」',
+    appearance:'深蓝长发如夜空般垂落，半边脸被黑色阴影吞没，眼角垂着一滴永不坠落的泪。三把被遗忘的长剑悬浮在她身侧。',
+    acc:{name:'盈泪之剑', eff:{sp:8, firstAtk:3}},
+    weapon:{name:'盈泪之剑', atk:12, eff:{sp:4}},
+    armorName:'盈泪之剑',
+    sig:{name:'遗忘之剑', cost:2, dtype:'WHITE', dmg:32, weaken:0.15, desc:'攻击 32（WHITE），本回合敌方伤害 -15%'} },
+  { id:'judgment_bird', code:'O-02-62', name:'审判鸟', en:'Judgement Bird', risk:3, primary:'PALE', secondary:'WHITE', portrait:'judgment_bird',
+    tagline:'「它的天平能绝对公正地衡量任何罪恶。」',
+    appearance:'细长双腿撑起一团漆黑羽毛，长颈顶端缠满白色绷带，只露出一只红色小翅；脖子上挂着一架永远倾斜的天平。',
+    acc:{name:'裁决之羽', eff:{firstAtk:5, sp:6}},
+    weapon:{name:'正义裁决者', atk:13, eff:{firstAtk:7}},
+    armorName:'正义裁决者',
+    sig:{name:'天平审判', cost:3, dtype:'PALE', dmg:38, buff:0.12, desc:'攻击 38（PALE），本回合增伤 +12%'} },
+  { id:'big_bad_wolf', code:'F-02-58', name:'又大又可能很坏的狼', en:'Big and Might be Bad Wolf', risk:3, primary:'RED', secondary:'BLACK', portrait:'big_bad_wolf',
+    tagline:'「说实话我根本就不在乎，因为我必须是一只又大又坏的狼……」',
+    appearance:'灰蓝色的巨狼人立而行，白色巨爪不安地交握在胸前，肚皮上有一枚小小的纽扣。它努力装得凶恶，眼神却透着委屈。',
+    acc:{name:'郁蓝创痕', eff:{firstAtk:5, hp:8}},
+    weapon:{name:'郁蓝创痕', atk:12, eff:{firstAtk:6}},
+    armorName:'郁蓝创痕',
+    sig:{name:'狼之爪牙', cost:2, dtype:'RED', dmg:34, draw:1, desc:'攻击 34（RED），抽 1 张'} },
+  { id:'snow_apple', code:'F-04-42', name:'白雪公主的苹果', en:"Snow White's Apple", risk:3, primary:'BLACK', secondary:'RED', portrait:'snow_apple',
+    tagline:'「那一天，被诅咒的苹果落在花园里，女巫的心也随之碎裂。」',
+    appearance:'高得几乎顶到天花板的红裙身影，脖颈与手臂是带刺的藤蔓，头部是一颗被啃出空洞的红苹果，眼窝深黑。',
+    acc:{name:'绿色枝干', eff:{hp:8, correctHeal:1}},
+    weapon:{name:'绿色枝干', atk:12, eff:{firstAtk:6}},
+    armorName:'绿色枝干',
+    sig:{name:'荆棘缠绕', cost:2, dtype:'BLACK', dmg:30, weaken:0.15, desc:'攻击 30（BLACK），本回合敌方伤害 -15%'} },
 
   { id:'nothing', code:'O-06-20', name:'「一无所有」', en:'Nothing There', risk:4, primary:'RED', secondary:'BLACK', portrait:'nothing',
     tagline:'「我——要——回——家——」',
@@ -1558,6 +1689,20 @@ const AB_SEED = [
     weapon:{name:'爱慕', atk:14, eff:{heal:4}},
     armorName:'爱慕',
     sig:{name:'溶解之拥', cost:2, dtype:'BLACK', dmg:26, heal:8, desc:'攻击 26（BLACK），回复 8 HP'} },
+  { id:'apocalypse_bird', code:'O-02-63', name:'终末鸟', en:'Apocalypse Bird', risk:4, primary:'PALE', secondary:'BLACK', portrait:'apocalypse_bird',
+    tagline:'「待世界充满了罪孽，这只众生畏惧的怪鸟就会降临。」',
+    appearance:'三只鸟融合成的巨大怪鸟：红色长颈顶着黄色独眼，胸前裂开满是利齿的巨口，身后展开两只布满黄色眼睛的黑色巨翼，全身缠满绷带。',
+    acc:{name:'破晓', eff:{hp:20, sp:20, firstAtk:5}},
+    weapon:{name:'薄暝', atk:15, eff:{firstAtk:9}},
+    armorName:'薄暝',
+    sig:{name:'黑森林降临', cost:3, dtype:'PALE', dmg:42, buff:0.20, desc:'攻击 42（PALE），本回合增伤 +20%'} },
+  { id:'smiling_mountain', code:'T-01-75', name:'微笑的尸山', en:'The Mountain of Smiling Bodies', risk:4, primary:'BLACK', secondary:'RED', portrait:'smiling_mountain',
+    tagline:'「那些微笑的面孔既陌生，又悲伤。」',
+    appearance:'由无数黑色尸骸堆成的巨大肉山，表面浮着一张张苍白笑脸，中央裂开淌血的巨口与层层利齿，两条黑腿从底部伸出。',
+    acc:{name:'笑靥', eff:{firstAtk:6, hp:10}},
+    weapon:{name:'笑靥', atk:15, eff:{firstAtk:8}},
+    armorName:'笑靥',
+    sig:{name:'尸山吞噬', cost:3, dtype:'BLACK', dmg:40, heal:10, desc:'攻击 40（BLACK），回复 10 HP'} },
 ];
 
 const ABNORMALS = AB_SEED.map((a, idx) => {
@@ -1639,7 +1784,7 @@ function enemyStats(ab, day){
 /* ===== 脑叶词典：收容战线 · 核心层 ===== */
 const VOCAB = window.VOCAB;
 const SAVE_KEY = 'lobotomy_lexicon_save_v3';
-const APP_VERSION = '2.4.0';
+const APP_VERSION = '2.5.0';
 
 /* ---------- 词库运行时 ---------- */
 const WORDS = VOCAB.WORDS.map((a,i)=>({ i, w:a[0], p:a[1], z:a[2], d:a[3], b:!!a[4] }));
@@ -2137,7 +2282,7 @@ function sfx(name, delay=0){
 /* ---------- 存档与进度 ---------- */
 function newSave(){
   return {
-    type:'lexicon-save', v:4, day:1, stage:0, rd:0, finished:false,
+    type:'lexicon-save', v:5, day:1, stage:0, rd:0, finished:false,
     roster:{}, inventory:{ weapons:['base_w'], armors:['base_a'] },
     equip:{ weapon:'base_w', armor:'base_a', acc:[] },
     collection:{ ...BASE_COLLECTION }, deck:[ ...BASE_DECK ],
@@ -2146,9 +2291,9 @@ function newSave(){
     settings:{ sound:true, music:true }, createdAt:Date.now(), updatedAt:Date.now()
   };
 }
-function calcLv(obs){ let lv=1; for(let i=0;i<OBS_THRESHOLDS.length;i++){ if(obs >= OBS_THRESHOLDS[i]) lv=i+1; } return lv; }
-function nextThreshold(lv){ return lv>=5 ? null : OBS_THRESHOLDS[lv]; }
-function prevThreshold(lv){ return OBS_THRESHOLDS[Math.max(0, lv-1)]; }
+function calcLv(obs, risk=0){ const th = obsThresholds(risk); let lv=1; for(let i=0;i<th.length;i++){ if(obs >= th[i]) lv=i+1; } return lv; }
+function nextThreshold(lv, risk=0){ const th = obsThresholds(risk); return lv>=5 ? null : th[lv]; }
+function prevThreshold(lv, risk=0){ const th = obsThresholds(risk); return th[Math.max(0, lv-1)]; }
 function normalizeSave(raw){
   const ns = newSave();
   if(!raw || typeof raw !== 'object') return ns;
@@ -2162,10 +2307,17 @@ function normalizeSave(raw){
     ? Object.keys(raw.roster).reduce((s,id)=>{ const a=AB_BY_ID[id], r=raw.roster[id]; return (a && r && typeof r==='object') ? s + Math.max(1, intv(r.works,1)) : s; }, 0)
     : 0;
   const legacyAccRule = intv(raw.v, 0) < 4; // v3 及更早版本：Lv.4 曾自动获得饰品，升级存档时保留已解锁的饰品
+  const legacyObsRule = intv(raw.v, 0) < 5; // v4 及更早版本使用统一观察门槛：旧档按已解锁等级回填至新门槛，避免降级
   if(raw.roster && typeof raw.roster === 'object'){
     for(const [id, r] of Object.entries(raw.roster)){
       const ab = AB_BY_ID[id]; if(!ab || !r || typeof r !== 'object') continue;
-      const obs = Math.max(0, intv(r.obs, 0)), lv = calcLv(obs);
+      let obs = Math.max(0, intv(r.obs, 0));
+      if(legacyObsRule){
+        let keepLv = clampInt(r.lv, 1, 5, 0);
+        if(!keepLv){ let lv0 = 1; for(let i=0;i<OLD_OBS_THRESHOLDS.length;i++){ if(obs >= OLD_OBS_THRESHOLDS[i]) lv0 = i+1; } keepLv = lv0; }
+        obs = Math.max(obs, obsThresholds(ab.risk)[keepLv - 1]);
+      }
+      const lv = calcLv(obs, ab.risk);
       const acc = !!r.acc || (legacyAccRule && lv >= 4);
       const accPity = acc ? 0 : clampInt(r.accPity, 0, ACC_DROP_HARD_PITY - 1, 0);
       ns.roster[id] = { obs, lv, works:Math.max(1, intv(r.works, 1)), card:!!r.card, weapon:!!r.weapon, armor:!!r.armor, acc, accPity };
@@ -2781,7 +2933,7 @@ function renderTitle(){
   const sv = S.save;
   const has = !!sv;
   const meta = `<div class="title-meta">
-    <span class="chip">1600 中考核心词</span><span class="chip">26 名异想体</span><span class="chip">250 天 · 5 章完整流程</span>
+    <span class="chip">1600 中考核心词</span><span class="chip">${ABNORMALS.length} 名异想体</span><span class="chip">250 天 · 5 章完整流程</span>
     <span class="chip">ZAYIN → ALEPH</span><span class="chip">RED / WHITE / BLACK / PALE</span><span class="chip">观察 Lv.1–5</span><span class="chip">E.G.O 研发</span>
   </div>`;
   el.innerHTML = `
@@ -2807,7 +2959,7 @@ function renderTitle(){
         ${has ? `<button class="btn" onclick="Game.openHelp()">玩法说明</button>` : ''}
         <button class="btn" onclick="Game.openData()">JSON 导入 / 数据接口</button>
       </div>
-      ${has ? `<div class="title-save-info">自动存档 · DAY ${pad(sv.day)}/${MAX_DAY} · 已收容 ${containedCount()}/26 · R&amp;D ${fmtNum(sv.rd)} · 错词 ${wrongCount()} · 保存于 ${fmtTime(sv.updatedAt)}</div>` : `<div class="title-save-info" style="color:#6f8499">尚无存档 · 每天自动保存进度、异想体档案、装备卡组与错词本</div>`}
+      ${has ? `<div class="title-save-info">自动存档 · DAY ${pad(sv.day)}/${MAX_DAY} · 已收容 ${containedCount()}/${ABNORMALS.length} · R&amp;D ${fmtNum(sv.rd)} · 错词 ${wrongCount()} · 保存于 ${fmtTime(sv.updatedAt)}</div>` : `<div class="title-save-info" style="color:#6f8499">尚无存档 · 每天自动保存进度、异想体档案、装备卡组与错词本</div>`}
       ${meta}
       <div class="title-foot">非官方同人学习游戏。脑叶公司（Lobotomy Corporation）原作权利归 Project Moon 所有；异想体立绘来自公开 Wiki 并以程序化 SVG 降级，收容室背景与四色特效由 Canvas / CSS 现场绘制。<br>本作零依赖、单文件、无需安装；手机/平板浏览器打开即玩。</div>
     </div>
@@ -2896,7 +3048,7 @@ function renderHub(){
   const contained = Object.keys(sv.roster).map(id=>AB_BY_ID[id]).filter(Boolean)
     .sort((a,b)=> (b.risk-a.risk) || (a.idx-b.idx));
   const containedHTML = contained.length ? contained.map(ab=>{
-    const r = sv.roster[ab.id]; const next = nextThreshold(r.lv); const prev = prevThreshold(r.lv);
+    const r = sv.roster[ab.id]; const next = nextThreshold(r.lv, ab.risk); const prev = prevThreshold(r.lv, ab.risk);
     const ratio = next===null ? 1 : clamp((r.obs-prev)/(next-prev),0,1);
     const obsTxt = next===null ? 'Lv.5 MAX' : `${r.obs}/${next} 观察`;
     const thumb = r.lv >= 2 ? portraitImg(ab,'loading="lazy"') : redactedPortrait(ab.idx + day);
@@ -2928,7 +3080,7 @@ function renderHub(){
     <div class="chips">
       <span class="chip">R&amp;D <b>${fmtNum(sv.rd)}</b></span>
       <span class="chip">正确率 <b>${accStr}</b></span>
-      <span class="chip">档案 <b>${cCount}/26</b></span>
+      <span class="chip">档案 <b>${cCount}/${ABNORMALS.length}</b></span>
       <span class="chip">错词 <b>${wCount}</b></span>
       <span class="chip ${stageClass}" style="border-color:currentColor">${stage.name}</span>
       <span class="save-ind" id="saveInd">AUTO SAVED</span>
@@ -2953,7 +3105,7 @@ function renderHub(){
       </div>
 
       <div class="quick-nav">
-        <button class="qnav" onclick="Game.openCodex()"><span class="ico">▤</span><span class="lb">档案图鉴</span><span class="sub">${cCount}/26</span></button>
+        <button class="qnav" onclick="Game.openCodex()"><span class="ico">▤</span><span class="lb">档案图鉴</span><span class="sub">${cCount}/${ABNORMALS.length}</span></button>
         <button class="qnav" onclick="Game.openLoadout()"><span class="ico">⚙</span><span class="lb">卡组 / 装备</span><span class="sub">${sv.deck.length} 张</span></button>
         <button class="qnav" onclick="Game.openWordbook()"><span class="ico">✎</span><span class="lb">错词本</span><span class="sub">${wCount} 词</span></button>
         <button class="qnav" onclick="Game.openData()"><span class="ico">⇄</span><span class="lb">数据 / 设置</span><span class="sub">JSON</span></button>
@@ -3009,7 +3161,7 @@ function renderModal(preserve=false){
       else html = modalShell({ title:'异想体档案 // 未登记', sub:`ABNORMALITY DOSSIER · UNIDENTIFIED · ${STAGES[st].name}`, body:dossierBody(ab), foot:dossierFoot(ab), cls:'modal-wide' });
       break;
     }
-    case 'codex': html = modalShell({ title:'档案图鉴', sub:'ABNORMALITY CODEX · 26 SUBJECTS', body:codexBody(), foot:`<button class="btn btn-block" onclick="Game.closeModal()">返回收容所</button>`, cls:'modal-wide' }); break;
+    case 'codex': html = modalShell({ title:'档案图鉴', sub:`ABNORMALITY CODEX · ${ABNORMALS.length} SUBJECTS`, body:codexBody(), foot:`<button class="btn btn-block" onclick="Game.closeModal()">返回收容所</button>`, cls:'modal-wide' }); break;
     case 'loadout': html = modalShell({ title:'卡组 / 装备', sub:'E.G.O LOADOUT & DECK CONSTRUCTION', body:loadoutBody(), foot:`<button class="btn btn-block" onclick="Game.closeModal()">完成配置</button>`, cls:'modal-wide' }); break;
     case 'wordbook': html = modalShell({ title:'错词本', sub:'ERROR REVIEW QUEUE · 高权重复习', body:wordbookBody(), foot:`<button class="btn btn-block" onclick="Game.closeModal()">返回收容所</button>`, cls:'' }); break;
     case 'data': html = modalShell({ title:'数据 / 设置', sub:'SAVE DATA · JSON IMPORT / EXPORT · SETTINGS', body:dataBody(), foot:`<button class="btn btn-block" onclick="Game.closeModal()">关闭</button>`, cls:'' }); break;
@@ -3163,12 +3315,13 @@ function dossierBody(ab){
   }
   let obsPanel = '';
   if(contained){
-    const next = nextThreshold(r.lv), prev = prevThreshold(r.lv);
+    const next = nextThreshold(r.lv, ab.risk), prev = prevThreshold(r.lv, ab.risk);
     const ratio = next === null ? 1 : clamp((r.obs - prev) / (next - prev), 0, 1);
     const nextTxt = next === null ? '已达 Lv.5 最高观察等级' : `距 Lv.${r.lv+1} 还需 ${Math.max(0, next - r.obs)} 观察值`;
     obsPanel = `<div class="obs-panel">
       <div class="obs-top"><span class="lvbig">观察 Lv.${r.lv}</span>${lvPips(r.lv)}<span class="muted" style="margin-left:auto">累计观察 ${r.obs} · 工作 ${r.works} 次 · ${nextTxt}</span></div>
       <div class="obs-track"><i style="width:${(ratio*100).toFixed(1)}%"></i></div>
+      <div class="obs-sub" style="margin-top:5px;font-size:9px;opacity:.72">${esc(RISKS[ab.risk].k)} 级观察门槛：Lv.2 / 3 / 4 / 5 = ${obsThresholds(ab.risk).slice(1).join(' / ')}（难度越高，需要工作越久）</div>
     </div>`;
   } else {
     obsPanel = `<div class="obs-panel"><div class="obs-top"><span class="lvbig" style="color:var(--amber)">尚未收容</span><span class="muted">完成第一次收容工作后建立 Lv.1 档案；观察等级只能通过反复工作逐级解锁。</span></div></div>`;
@@ -3308,7 +3461,7 @@ function codexBody(){
       </div>
       <div class="acts"><button class="btn" onclick="Game.openCodexDossier(${i})">档案</button></div>
     </div>`).join('');
-  return `<div class="wb-top"><div class="wb-stat">已收容 <b>${containedCount()}</b> / 26 · 观察总等级 <b>${totalArchiveLevels()}</b> / 130 · 当前 DAY <b>${pad(sv.day)}</b>（${STAGES[stageOf(sv.day)].name}）</div>
+  return `<div class="wb-top"><div class="wb-stat">已收容 <b>${containedCount()}</b> / ${ABNORMALS.length} · 观察总等级 <b>${totalArchiveLevels()}</b> / ${ABNORMALS.length*5} · 当前 DAY <b>${pad(sv.day)}</b>（${STAGES[stageOf(sv.day)].name}）</div>
       <div class="wb-stat" style="margin-top:4px;color:#8fa5ba;font-size:9.5px">未登记的 ${unknown.length} 份收容物不显示名字、危险等级与立绘——完成首次收容后才会登记进图鉴。</div></div>
     <div class="contained-list" style="grid-template-columns:1fr">${ownedRows}${unknownRows}</div>`;
 }
@@ -3467,7 +3620,7 @@ function dataBody(){
   if(has){
     const acc = overallAccuracy();
     h += `<div class="data-box"><h4>自动存档摘要</h4>
-      <p>DAY ${pad(S.save.day)}/${MAX_DAY} · 第 ${['I','II','III','IV','V'][chapterOf(S.save.day)]} 章 ${CHAPTERS[chapterOf(S.save.day)].name} · 已收容 ${containedCount()}/26 · 观察总等级 ${totalArchiveLevels()}/130 · R&amp;D ${fmtNum(S.save.rd)} · 错词 ${wrongCount()} · 累计正确率 ${acc===null?'—':Math.round(acc*100)+'%'} · 最后保存 ${fmtTime(S.save.updatedAt)}</p>
+      <p>DAY ${pad(S.save.day)}/${MAX_DAY} · 第 ${['I','II','III','IV','V'][chapterOf(S.save.day)]} 章 ${CHAPTERS[chapterOf(S.save.day)].name} · 已收容 ${containedCount()}/${ABNORMALS.length} · 观察总等级 ${totalArchiveLevels()}/${ABNORMALS.length*5} · R&amp;D ${fmtNum(S.save.rd)} · 错词 ${wrongCount()} · 累计正确率 ${acc===null?'—':Math.round(acc*100)+'%'} · 最后保存 ${fmtTime(S.save.updatedAt)}</p>
       <div class="data-actions">
         <button class="btn btn-primary" onclick="Game.exportSave()">导出完整存档 JSON</button>
         <button class="btn" onclick="Game.copySave()">复制存档 JSON</button>
@@ -3575,8 +3728,8 @@ async function processImportObject(obj){
   if(isSave){
     const rawState = obj.type === 'lexicon-save' ? obj.state : obj;
     const normalized = normalizeSave(rawState);
-    const cur = S.save ? `DAY ${pad(S.save.day)} · 已收容 ${containedCount()}/26` : '当前无存档';
-    const ok = await askConfirm('导入完整存档', `将用导入的存档（DAY ${pad(normalized.day)} · 已收容 ${Object.keys(normalized.roster).length}/26）覆盖当前自动存档（${cur}）。\n此操作不可撤销。`, '覆盖并导入', false);
+    const cur = S.save ? `DAY ${pad(S.save.day)} · 已收容 ${containedCount()}/${ABNORMALS.length}` : '当前无存档';
+    const ok = await askConfirm('导入完整存档', `将用导入的存档（DAY ${pad(normalized.day)} · 已收容 ${Object.keys(normalized.roster).length}/${ABNORMALS.length}）覆盖当前自动存档（${cur}）。\n此操作不可撤销。`, '覆盖并导入', false);
     if(!ok) return false;
     S.save = normalized; saveGame(); closeModalDom();
     ensureDaily(false); S.ui.hubScroll = 0; switchScreen('hub'); renderHub(); sfx('unlock');
@@ -3658,7 +3811,7 @@ function helpBody(){
       <li><b>Lv.5</b>：E.G.O 武器与 E.G.O 护甲信息；解锁研发，研发后自动装备。</li>
     </ul>
     <p><b>装备外观</b>：E.G.O 武器、护甲与饰品不再是纯数值——它们会真实穿戴在员工身上：武器握在右手，护甲改变整套服装的轮廓与配色，饰品出现在头部 / 胸口 / 肩部 / 腰间等位置。可在“卡组 / 装备”顶部实时预览，战斗中同一套外观会直接显示在员工身上。</p>
-    <p>观察等级门槛为 <b>0 / 22 / 52 / 90 / 140</b> 观察值（对应 Lv.1–Lv.5；首次收容默认建立 Lv.1）。观察等级还会提供“观察压制”：每高于 Lv.1 一级，对该异想体造成的伤害 +2%。</p>
+    <p><b>观察门槛随危险等级递增</b>（越难收容的异想体，需要工作越久才能解锁档案）：${RISKS.map((rk,i)=>`<b style="color:${rk.color}">${rk.k}</b> ${obsThresholds(i).slice(1).join(' / ')}`).join('；')}（依次对应 Lv.2 / Lv.3 / Lv.4 / Lv.5 累计观察值；首次收容默认建立 Lv.1）。观察等级还会提供“观察压制”：每高于 Lv.1 一级，对该异想体造成的伤害 +2%。</p>
     <h4>◆ 250 天异化阶段与难度曲线</h4>
     <ul>
       <li><b>Day 1–15 常态</b>：常规收容；前期以 ZAYIN / TETH 为主，Day 8 起出现 HE，Day 16 起出现 WAW。</li>
@@ -3705,10 +3858,11 @@ function milestoneBody(arg){
 function endingCalc(){
   const sv = S.save; const acc = overallAccuracy() || 0; const archives = containedCount(); const lvs = totalArchiveLevels();
   const gear = Math.max(0, sv.inventory.weapons.length - 1) + Math.max(0, sv.inventory.armors.length - 1);
+  const total = ABNORMALS.length, sMin = Math.ceil(total*0.82), aMin = Math.ceil(total*0.55), bMin = Math.ceil(total*0.3);
   let grade='C', label='合格收容员工';
-  if(archives >= 22 && acc >= 0.82){ grade='S'; label='传奇词典管理员'; }
-  else if(archives >= 15){ grade='A'; label='资深收容主管'; }
-  else if(archives >= 8){ grade='B'; label='合格收容员工'; }
+  if(archives >= sMin && acc >= 0.82){ grade='S'; label='传奇词典管理员'; }
+  else if(archives >= aMin){ grade='A'; label='资深收容主管'; }
+  else if(archives >= bMin){ grade='B'; label='合格收容员工'; }
   return { grade, label, acc, archives, lvs, gear };
 }
 function midwayBody(){
@@ -3720,8 +3874,8 @@ function midwayBody(){
     <div class="ending-small">${e.label} · 中期评级（仅作阶段评估，最终结业看 Day ${MAX_DAY}）</div>
     <div class="ending-text">“五十天只是入口。<br>更深处的收容区仍在等待：词库还有 200 天的陌生词与复习，老异想体也会随天数继续变强。<br>五十天里，你收容了 ${e.archives} 名异想体，建立了 ${e.lvs} 级观察档案。”</div>
     <div class="result-grid">
-      <div class="result-cell"><b>${e.archives}/26</b><span>收容档案</span></div>
-      <div class="result-cell"><b>${e.lvs}/130</b><span>观察总等级</span></div>
+      <div class="result-cell"><b>${e.archives}/${ABNORMALS.length}</b><span>收容档案</span></div>
+      <div class="result-cell"><b>${e.lvs}/${ABNORMALS.length*5}</b><span>观察总等级</span></div>
       <div class="result-cell"><b>${sv.stats.works}</b><span>工作次数</span></div>
       <div class="result-cell"><b>${Math.round(e.acc*100)}%</b><span>累计正确率</span></div>
       <div class="result-cell"><b>x${sv.stats.bestCombo}</b><span>历史最高连击</span></div>
@@ -3743,8 +3897,8 @@ function endingBody(){
     <div class="ending-small">${e.label} · 第 V 章终末词典 · ${esc(STAGES[stageOf(MAX_DAY)].name)}阶段结业</div>
     <div class="ending-text">“语言是最早的收容单元。<br>当你终于能准确叫出每一种恐惧的名字，它便不再能轻易吞噬你。<br>二百五十天里，你跨越五个收容章节，收容了 ${e.archives} 名异想体，建立了 ${e.lvs} 级观察档案。明天，收容仍将继续。”</div>
     <div class="result-grid">
-      <div class="result-cell"><b>${e.archives}/26</b><span>收容档案</span></div>
-      <div class="result-cell"><b>${e.lvs}/130</b><span>观察总等级</span></div>
+      <div class="result-cell"><b>${e.archives}/${ABNORMALS.length}</b><span>收容档案</span></div>
+      <div class="result-cell"><b>${e.lvs}/${ABNORMALS.length*5}</b><span>观察总等级</span></div>
       <div class="result-cell"><b>${sv.stats.works}</b><span>工作次数</span></div>
       <div class="result-cell"><b>${Math.round(e.acc*100)}%</b><span>累计正确率</span></div>
       <div class="result-cell"><b>x${sv.stats.bestCombo}</b><span>历史最高连击</span></div>
@@ -3886,7 +4040,7 @@ Game.continueGame = function(){
 };
 Game.newGame = async function(){
   if(S.save){
-    const ok = await askConfirm('新建收容档案', `当前自动存档（DAY ${pad(S.save.day)} · 已收容 ${containedCount()}/26）与错词本将被覆盖，且无法恢复。`, '覆盖并开始', true);
+    const ok = await askConfirm('新建收容档案', `当前自动存档（DAY ${pad(S.save.day)} · 已收容 ${containedCount()}/${ABNORMALS.length}）与错词本将被覆盖，且无法恢复。`, '覆盖并开始', true);
     if(!ok) return;
   }
   S.save = newSave();
@@ -3932,6 +4086,25 @@ const ARMOR_STYLE = {
   a_censored:    { s1:'#1c1c22', s2:'#060609', line:'#ff3550', trim:'#ff3550', leg:'#0f0f13', boot:'#34343e', torso:'redact', head:'redact' },
   a_blue_star:   { s1:'#263c8f', s2:'#0c1238', line:'#9fe8ff', trim:'#bfe9ff', leg:'#141d55', boot:'#5874d9', back:'robe_stars', torso:'stars' },
   a_melting:     { s1:'#ff8fbe', s2:'#8f2c55', line:'#ffe0ef', trim:'#ff5fa2', leg:'#b23d6c', boot:'#ffc2dd', back:'slime', torso:'slime' },
+  a_soda:        { s1:'#3b78b8', s2:'#183354', line:'#bfe6ff', trim:'#ffd94a', leg:'#1d3550', boot:'#ffdf6b', torso:'stripes' },
+  a_army_black:  { s1:'#f3a9cf', s2:'#6f2a55', line:'#fff0f8', trim:'#ff4fa3', leg:'#5e2348', boot:'#ff9fd0', back:'cape', torso:'heart' },
+  a_spider_bud:  { s1:'#3c1b33', s2:'#12070f', line:'#c889b6', trim:'#ff3b4f', leg:'#250d20', boot:'#59304f', back:'thorns', torso:'thorn' },
+  a_wall_lady:   { s1:'#6d777e', s2:'#252c32', line:'#d6dde2', trim:'#b9c6cf', leg:'#333a40', boot:'#9aa5ad', torso:'static', head:'ear' },
+  a_universe_fragment:{ s1:'#221f52', s2:'#08061a', line:'#a98cff', trim:'#ff4f8f', leg:'#16133a', boot:'#7a63d9', back:'robe_stars', torso:'stars' },
+  a_broken_armor:{ s1:'#4a3a38', s2:'#1c1312', line:'#c7a6a0', trim:'#7ad9ff', leg:'#2b2020', boot:'#6c5a58', back:'pad', torso:'cross' },
+  a_shy_today:   { s1:'#efb9bf', s2:'#8a4a55', line:'#fff1f2', trim:'#c93a52', leg:'#a55a66', boot:'#e4a3ad', back:'dress', torso:'ribbon', head:'mask' },
+  a_red_shoes:   { s1:'#a51f2d', s2:'#36060c', line:'#ff9aa2', trim:'#ffcf5a', leg:'#4a0f16', boot:'#e33a46', torso:'heart' },
+  a_magic_bullet:{ s1:'#1f2f6b', s2:'#090e28', line:'#8db7ff', trim:'#ffd76a', leg:'#111b45', boot:'#3a4f9e', back:'coat_ember', torso:'ember' },
+  a_galaxy_child:{ s1:'#2e2f72', s2:'#0c0c2a', line:'#b6c6ff', trim:'#cfd9ff', leg:'#1a1b4d', boot:'#8f9be8', back:'robe_stars', torso:'stars' },
+  a_wise_scarecrow:{ s1:'#7c3b35', s2:'#2c100d', line:'#e6b8a4', trim:'#ffcf5a', leg:'#2a3a66', boot:'#8a5a3a', back:'feather', torso:'moss' },
+  a_rudolph:     { s1:'#b52836', s2:'#3a0910', line:'#fff0d6', trim:'#ffd94a', leg:'#1f3d2a', boot:'#3f8a4c', torso:'ribbon', head:'ear' },
+  a_greedy_queen:{ s1:'#f0c33a', s2:'#7a4d0a', line:'#fff4b8', trim:'#ff9f1c', leg:'#5a3608', boot:'#ffd76a', back:'dress_magic', torso:'heart' },
+  a_despair_knight:{ s1:'#20386e', s2:'#080f26', line:'#a9c6ff', trim:'#d9e8ff', leg:'#101d40', boot:'#5f7cc4', back:'cape_ice', torso:'cross', head:'helmet' },
+  a_judgment_bird:{ s1:'#e8e4da', s2:'#4a4740', line:'#ffffff', trim:'#ffcf5a', leg:'#22201c', boot:'#cfc8b8', back:'wings_holy', torso:'cross', head:'halo' },
+  a_big_bad_wolf:{ s1:'#31384a', s2:'#0d1019', line:'#bfcbe0', trim:'#5fe7ff', leg:'#1b2130', boot:'#6d7b93', back:'cape', torso:'tux', head:'ear' },
+  a_snow_apple:  { s1:'#9e1f2c', s2:'#3a080e', line:'#ffd6d6', trim:'#7fbf4a', leg:'#4a0d14', boot:'#c93a46', back:'dress', torso:'rose' },
+  a_apocalypse_bird:{ s1:'#1b1b20', s2:'#050507', line:'#ffcf5a', trim:'#ff3550', leg:'#101014', boot:'#5a4a2a', back:'feather', torso:'eyes', head:'halo' },
+  a_smiling_mountain:{ s1:'#2c1a22', s2:'#090407', line:'#e8d9dd', trim:'#ff3550', leg:'#140b10', boot:'#4a2c38', back:'slime', torso:'flesh' },
 };
 
 const WEAPON_STYLE = {
@@ -3962,6 +4135,25 @@ const WEAPON_STYLE = {
   w_censored:      { shape:'glitchstaff',    col:'#ff3550', col2:'#1c1c22', glow:'#ff3550', rot:-18 },
   w_blue_star:     { shape:'starstaff',      col:'#9fe8ff', col2:'#263c8f', glow:'#9fe8ff', rot:-18 },
   w_melting:       { shape:'tendril',        col:'#ff8fbe', col2:'#ffe0ef', glow:'#ff5fa2', rot:-16 },
+  w_soda:          { shape:'default',        col:'#ffd94a', col2:'#3b78b8', glow:'#ffd94a', rot:-20 },
+  w_army_black:    { shape:'rifle',          col:'#ff7fc4', col2:'#3a1430', glow:'#ff5fa8', rot:-24 },
+  w_spider_bud:    { shape:'thornspear',     col:'#ff3b4f', col2:'#3c1b33', glow:'#ff3b4f', rot:-22 },
+  w_wall_lady:     { shape:'speaker',        col:'#c5d2da', col2:'#3a4a54', glow:'#9fe8ff', rot:-20 },
+  w_universe_fragment:{ shape:'ice',         col:'#c77dff', col2:'#221f52', glow:'#ff4f8f', rot:-20 },
+  w_broken_armor:  { shape:'holysword',      col:'#d9c9c4', col2:'#7ad9ff', glow:'#7ad9ff', rot:-18 },
+  w_shy_today:     { shape:'baton',          col:'#ffb3ba', col2:'#8a4a55', glow:'#ff8f9a', rot:-20 },
+  w_red_shoes:     { shape:'shoes',          col:'#e33a46', col2:'#36060c', glow:'#ff5a66', rot:-18 },
+  w_magic_bullet:  { shape:'rifle',          col:'#3c56b8', col2:'#0e1638', glow:'#5fa8ff', rot:-24 },
+  w_galaxy_child:  { shape:'starstaff',      col:'#9fb4ff', col2:'#1a1b4d', glow:'#b6c6ff', rot:-20 },
+  w_wise_scarecrow:{ shape:'scythe',         col:'#d9c0a0', col2:'#5a2a1e', glow:'#ffcf5a', rot:-20 },
+  w_rudolph:       { shape:'starstaff',      col:'#ffd94a', col2:'#b52836', glow:'#ffd94a', rot:-18 },
+  w_greedy_queen:  { shape:'dualguns',       col:'#ffd76a', col2:'#7a4d0a', glow:'#ffcf5a', rot:-28 },
+  w_despair_knight:{ shape:'holysword',      col:'#c9dcff', col2:'#20386e', glow:'#a9c6ff', rot:-18 },
+  w_judgment_bird: { shape:'scales',         col:'#ffe6a8', col2:'#2a2620', glow:'#ffd76a', rot:-16 },
+  w_big_bad_wolf:  { shape:'claws',          col:'#6fc8ff', col2:'#1f2b44', glow:'#5fe7ff', rot:-20 },
+  w_snow_apple:    { shape:'thornspear',     col:'#8fd05a', col2:'#4a1414', glow:'#7fbf4a', rot:-20 },
+  w_apocalypse_bird:{ shape:'scythe',        col:'#ffcf5a', col2:'#1b1b20', glow:'#ff7a33', rot:-18 },
+  w_smiling_mountain:{ shape:'scythe',       col:'#ff6f7f', col2:'#1a070c', glow:'#ff3550', rot:-18 },
 };
 
 const ACC_ART = {
@@ -3991,6 +4183,25 @@ const ACC_ART = {
   censored:     { x:24, y:30, shape:'tape',       color:'#f2f2f7', s:0.95, fixed:true },
   blue_star:    { x:32, y:53, shape:'star',       color:'#9fe8ff', s:0.95 },
   melting:      { x:21, y:74, shape:'slime',      color:'#ff8fbe', s:0.9 },
+  soda:         { x:32, y:33, shape:'soda',       color:'#ffd94a', s:0.95, fixed:true },
+  army_black:   { x:32, y:10, shape:'beret',      color:'#ff7fc4', s:0.95, fixed:true },
+  spider_bud:   { x:32, y:24, shape:'thornyeye',  color:'#ff3b4f', s:0.95, fixed:true },
+  wall_lady:    { x:32, y:18, shape:'headphones', color:'#9fb3c4', s:0.95, fixed:true },
+  universe_fragment:{ x:44, y:54, shape:'star',   color:'#ff6fa8', s:0.95 },
+  broken_armor: { x:32, y:58, shape:'heart',      color:'#7ad9ff', s:0.9 },
+  shy_today:    { x:32, y:31, shape:'mask',       color:'#ffb3ba', s:0.95, fixed:true },
+  red_shoes:    { x:32, y:108, shape:'shoes',      color:'#e33a46', s:0.9, fixed:true },
+  magic_bullet: { x:32, y:33, shape:'bullet',     color:'#7fb8ff', s:0.95, fixed:true },
+  galaxy_child: { x:46, y:52, shape:'star',       color:'#b6c6ff', s:0.95 },
+  wise_scarecrow:{ x:24, y:52, shape:'straw',     color:'#ffcf5a', s:0.95 },
+  rudolph:      { x:32, y:12, shape:'antlers',    color:'#ffd94a', s:0.95, fixed:true },
+  greedy_queen: { x:46, y:64, shape:'heart',      color:'#ffd76a', s:0.95 },
+  despair_knight:{ x:29, y:31, shape:'tear',      color:'#a9c6ff', s:0.95, fixed:true },
+  judgment_bird:{ x:22, y:50, shape:'feather',    color:'#fff0c8', s:0.95 },
+  big_bad_wolf: { x:45, y:56, shape:'clawmark',   color:'#6fc8ff', s:0.95 },
+  snow_apple:   { x:24, y:46, shape:'sprout',     color:'#8fd05a', s:0.95 },
+  apocalypse_bird:{ x:32, y:10, shape:'sun',      color:'#ffd76a', s:0.95, fixed:true },
+  smiling_mountain:{ x:32, y:33, shape:'grin',    color:'#fff0f0', s:0.95, fixed:true },
 };
 
 function armorBackSVG(a){
@@ -4164,6 +4375,18 @@ function accShapeSVG(shape, color){
     case 'tape': return `<rect x="-9" y="-3.5" width="18" height="7" rx="1" fill="${color}" opacity=".92"/><path d="M-7 -1 H7 M-6 1.5 H5" stroke="#22242e" stroke-width="1"/><path d="M-9 0 L-12 -1 M9 0 L12 1" stroke="${color}" stroke-width="1.6"/>`;
     case 'star': return `<path d="M0 -9 L2.2 -2.2 L9 0 L2.2 2.2 L0 9 L-2.2 2.2 L-9 0 L-2.2 -2.2 Z" fill="${color}" stroke="#fff" stroke-width=".7"/><circle cx="0" cy="0" r="1.6" fill="#fff"/>`;
     case 'slime': return `<path d="M-7 5 Q-9 -3 -3 -5 Q0 -9 4 -5 Q9 -3 7 5 Q3 9 0 6 Q-3 9 -7 5 Z" fill="${color}" stroke="#fff" stroke-width=".8"/><circle cx="-2" cy="-1" r="1.5" fill="#fff" opacity=".7"/><path d="M2 8 Q3 11 2 13" stroke="${color}" stroke-width="1.6" stroke-linecap="round"/>`;
+    case 'soda': return `<rect x="-5" y="-8" width="10" height="16" rx="2" fill="${color}" stroke="#fff" stroke-width=".8"/><rect x="-5" y="-4" width="10" height="3" fill="#3b78b8"/><path d="M-2 -8 V-10 H2 V-8" fill="#c9d4de"/><path d="M-3 2 H3" stroke="#fff" stroke-width=".8" opacity=".8"/>`;
+    case 'beret': return `<path d="M-11 0 Q-10 -9 2 -9 Q12 -8 10 1 Q2 4 -11 0 Z" fill="${color}" stroke="#fff" stroke-width=".8"/><circle cx="4" cy="-9" r="1.6" fill="#fff"/><path d="M-9 1 Q0 5 9 2" fill="none" stroke="#5a1d43" stroke-width="1"/>`;
+    case 'mask': return `<path d="M-11 0 Q0 -7 11 0 Q10 8 0 10 Q-10 8 -11 0 Z" fill="${color}" stroke="#8a4a55" stroke-width=".9"/><circle cx="-4" cy="0" r="1.4" fill="#3a1a22"/><circle cx="4" cy="0" r="1.4" fill="#3a1a22"/><path d="M-4 5 Q0 8 4 5" fill="none" stroke="#3a1a22" stroke-width="1.1"/>`;
+    case 'shoes': return `<g transform="translate(-4 0) rotate(-12)"><path d="M-4 -6 H2 L3 3 L8 6 Q9 9 4 9 H-5 Z" fill="${color}" stroke="#fff" stroke-width=".6"/></g><g transform="translate(5 1) rotate(10)"><path d="M-4 -6 H2 L3 3 L8 6 Q9 9 4 9 H-5 Z" fill="${color}" stroke="#fff" stroke-width=".6"/></g>`;
+    case 'bullet': return `<path d="M0 -10 Q4 -7 4 -2 L4 7 L-4 7 L-4 -2 Q-4 -7 0 -10 Z" fill="${color}" stroke="#fff" stroke-width=".7"/><rect x="-4" y="4" width="8" height="3" fill="#0e1638"/><circle cx="-1" cy="-3" r="1" fill="#fff" opacity=".7"/>`;
+    case 'straw': return `<path d="M0 8 V-8 M0 2 L-7 -3 M0 -2 L7 -7 M0 -5 L-6 -9 M0 5 L6 2" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round"/><circle cx="-7" cy="-3" r="1.4" fill="${color}"/><circle cx="7" cy="-7" r="1.4" fill="${color}"/>`;
+    case 'antlers': return `<path d="M-3 6 Q-5 -2 -10 -7 M-5 -1 L-11 0 M-7 -4 L-6 -10 M3 6 Q5 -2 10 -7 M5 -1 L11 0 M7 -4 L6 -10" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/>`;
+    case 'tear': return `<path d="M0 -7 Q5 0 4 4 Q3 8 0 8 Q-3 8 -4 4 Q-5 0 0 -7 Z" fill="${color}" stroke="#fff" stroke-width=".7"/><circle cx="-1" cy="3" r="1.1" fill="#fff" opacity=".8"/>`;
+    case 'clawmark': return `<path d="M-8 7 Q-2 -2 4 -9 M-2 8 Q4 -1 10 -8 M-9 -1 Q-3 -6 1 -10" fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round"/><path d="M-8 7 Q-2 -2 4 -9" fill="none" stroke="#fff" stroke-width=".6" opacity=".7"/>`;
+    case 'sprout': return `<path d="M0 8 V-3" stroke="${color}" stroke-width="2" stroke-linecap="round"/><path d="M0 -1 Q-8 -5 -7 -10 Q-1 -8 0 -1 Z" fill="${color}" stroke="#fff" stroke-width=".6"/><path d="M0 1 Q8 -3 7 -8 Q1 -6 0 1 Z" fill="${color}" stroke="#fff" stroke-width=".6"/>`;
+    case 'sun': return `<circle cx="0" cy="0" r="5" fill="${color}" stroke="#fff" stroke-width=".8"/><path d="M0 -10 V-7 M0 7 V10 M-10 0 H-7 M7 0 H10 M-7 -7 L-5 -5 M5 5 L7 7 M7 -7 L5 -5 M-5 5 L-7 7" stroke="${color}" stroke-width="1.6" stroke-linecap="round"/>`;
+    case 'grin': return `<path d="M-11 -1 Q0 -6 11 -1 Q9 8 0 9 Q-9 8 -11 -1 Z" fill="${color}" stroke="#3a0f16" stroke-width=".9"/><path d="M-8 2 Q0 5 8 2" fill="none" stroke="#3a0f16" stroke-width="2" stroke-linecap="round"/><path d="M-6 2 V4 M-3 2.4 V4.6 M0 2.5 V4.8 M3 2.4 V4.6 M6 2 V4" stroke="#3a0f16" stroke-width=".7"/>`;
     default: return `<circle r="5" fill="${color}"/>`;
   }
 }
@@ -4228,6 +4451,10 @@ function weaponArtSVG(ws){
     case 'glitchstaff': return `${handle}<path d="M0 -10 L0 -46" stroke="${c2}" stroke-width="2.8"/><rect x="-7" y="-50" width="14" height="11" fill="#050507" stroke="${c}" stroke-width="1"/><rect x="-4" y="-47" width="8" height="2" fill="${c}"/><rect x="-6" y="-43" width="10" height="1.4" fill="#fff" opacity=".8"/><rect x="-2" y="-37" width="6" height="4" fill="${c}" opacity=".75"/><rect x="4" y="-33" width="4" height="3" fill="#fff" opacity=".6"/>`;
     case 'starstaff': return `${handle}<path d="M0 -10 L0 -42" stroke="${c2}" stroke-width="2.4"/><circle cx="0" cy="-46" r="9" fill="#0c1238" stroke="${c}" stroke-width="1.2"/><path d="M0 -55 L2.4 -48 L9 -46 L2.4 -44 L0 -37 L-2.4 -44 L-9 -46 L-2.4 -48 Z" fill="${c}" stroke="#fff" stroke-width=".7"/><circle cx="-4" cy="-50" r="1" fill="#fff"/><circle cx="5" cy="-40" r=".8" fill="#bfe9ff"/>`;
     case 'tendril': return `${handle}<path d="M0 -10 Q-12 -22 -4 -34 Q6 -46 -4 -54" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M0 -10 Q-10 -22 -3 -33 Q5 -44 -3 -51" fill="none" stroke="${c2}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 3"/><circle cx="-4" cy="-55" r="2.2" fill="${c}"/><circle cx="-13" cy="-27" r="1.4" fill="${c}"/>`;
+    case 'shoes': return `${handle}<g transform="translate(-5 -25) rotate(-12)"><path d="M-4 -6 H2 L3 3 L8 6 Q9 9 4 9 H-5 Z" fill="${c}" stroke="#fff" stroke-width=".7"/></g><g transform="translate(5 -18) rotate(10)"><path d="M-4 -6 H2 L3 3 L8 6 Q9 9 4 9 H-5 Z" fill="${c}" stroke="#fff" stroke-width=".7"/></g>`;
+    case 'rifle': return `${handle}<path d="M-3 -13 L9 -17 L11 -12 L6 -8 L9 -3 L3 -2 Z" fill="${c2}" stroke="#dbe8f5" stroke-width=".5"/><rect x="-2.2" y="-31" width="4.6" height="24" rx="1.2" fill="${c}" stroke="#fff" stroke-width=".6"/><rect x="-1.4" y="-50" width="2.8" height="23" rx="1.2" fill="${c}" stroke="#fff" stroke-width=".6"/><rect x="-1" y="-57" width="2" height="8" rx=".8" fill="${c2}"/><path d="M-5 -34 Q0 -38 5 -34" fill="none" stroke="${c2}" stroke-width="1.4"/><rect x="-2" y="-27" width="4" height="2" fill="${c2}"/>`;
+    case 'scales': return `${handle}<path d="M0 -10 L0 -47" stroke="${c2}" stroke-width="2.4"/><circle cx="0" cy="-49" r="2.2" fill="${c}"/><path d="M-14 -39 H14" stroke="${c}" stroke-width="2"/><path d="M-14 -39 L-19 -27 M-14 -39 L-9 -27 M14 -39 L9 -27 M14 -39 L19 -27" stroke="${c2}" stroke-width="1"/><path d="M-19 -27 Q-14 -22 -9 -27 Z" fill="${c}" stroke="#fff" stroke-width=".6"/><path d="M9 -27 Q14 -22 19 -27 Z" fill="${c}" stroke="#fff" stroke-width=".6"/><circle cx="0" cy="-30" r="2" fill="#fff"/>`;
+    case 'claws': return `${handle}<path d="M0 -10 L0 -24" stroke="${c2}" stroke-width="5"/><path d="M0 -23 Q-13 -29 -15 -46 Q-7 -39 0 -30 Q7 -39 15 -46 Q13 -29 0 -23 Z" fill="${c}" stroke="#fff" stroke-width=".7"/><path d="M0 -26 V-48" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/><path d="M-8 -27 L-11 -41 M8 -27 L11 -41" stroke="#fff" stroke-width=".8" opacity=".7"/>`;
     default: return `${handle}<rect x="-2.2" y="-34" width="4.4" height="26" rx="2.2" fill="${c}" stroke="#dbe8f5" stroke-width=".8"/><rect x="-3" y="-20" width="6" height="2" fill="#ffcf5a"/><rect x="-2.8" y="-11" width="5.6" height="5" rx="1.2" fill="${c2}"/>`;
   }
 }
@@ -5086,7 +5313,7 @@ function computeResult(){
   const obsGain = Math.round(obsBase * perf) + firstBonusObs;
   const rdGain = Math.round(rdBase * perf) + firstBonusRd;
   const newObs = oldObs + obsGain;
-  const newLv = calcLv(newObs);
+  const newLv = calcLv(newObs, ab.risk);
   const newWorks = (r ? r.works : 0) + 1;
   const rec = r || { obs:0, lv:1, works:0, card:false, weapon:false, armor:false, acc:false, accPity:0 };
   rec.obs = newObs; rec.lv = newLv; rec.works = newWorks;
@@ -5142,7 +5369,7 @@ function computeResult(){
   } else if(newLv >= 5 && (!rec.weapon || !rec.armor)){
     rdNote = `Lv.5 研发已解锁：武器「${ab.weapon.name}」${rec.weapon ? '已研发' : `需 ${RD_COSTS.weapon[ab.risk]} R&D`}，护甲「${ab.armor.name}」${rec.armor ? '已研发' : `需 ${RD_COSTS.armor[ab.risk]} R&D`}。`;
   } else if(newLv < 2){
-    rdNote = `距 Lv.2（解锁专属卡牌研发）还需 ${Math.max(0, OBS_THRESHOLDS[1] - newObs)} 观察值。`;
+    rdNote = `距 Lv.2（解锁专属卡牌研发）还需 ${Math.max(0, obsThresholds(ab.risk)[1] - newObs)} 观察值（${ab.riskKey} 级门槛：${obsThresholdText(ab.risk)}）。`;
   }
   const res = {
     abId:ab.id, day, acc, qCorrect:B.qCorrect, qTotal:B.qTotal, avgSpeed, perf,
@@ -5199,7 +5426,7 @@ function resultModalHTML(){
       <div class="reward-line" id="workGrowthLine" data-grow-hp="${res.workHp}" data-grow-sp="${res.workSp}" style="align-items:flex-start;flex-wrap:wrap;gap:4px 10px"><span>员工成长（累计成功收容 ${res.workerWorks} 次）<br><small style="opacity:.72;font-size:11px;font-weight:400">${growRule} · 失败或放弃不计</small></span><b style="white-space:nowrap">${growParts.join(' · ')}</b></div>
       <div class="reward-note">表现度 = 0.60 + 0.55×正确率 + 0.15×连击(最高6) + 0.20×平均响应；正确率与响应速度越高，观察值与研发值越多。风险等级 &amp; 天数越高，基础收益越高。员工初始 20 HP / 20 SP，HP/SP 只随成功收容按异想体主伤害类型定向成长（累计工作成长 +${res.workHpTotal} HP / +${res.workSpTotal} SP；失败或放弃不计；主伤害类型在观察 Lv.3 解密）。</div>
     </div>
-    <div class="unlock-toast">观察档案：${res.oldLv ? `Lv.${res.oldLv} → ` : '新收容 → '}<b>Lv.${res.newLv}</b> · 累计观察 ${res.newObs} · 已完成 ${res.newWorks} 次工作${nextThreshold(res.newLv) !== null ? ` · 距 Lv.${res.newLv+1} 还需 ${Math.max(0, nextThreshold(res.newLv) - res.newObs)} 观察` : ' · 已达 Lv.5 满级'}</div>
+    <div class="unlock-toast">观察档案：${res.oldLv ? `Lv.${res.oldLv} → ` : '新收容 → '}<b>Lv.${res.newLv}</b> · 累计观察 ${res.newObs} · 已完成 ${res.newWorks} 次工作${nextThreshold(res.newLv, ab.risk) !== null ? ` · 距 Lv.${res.newLv+1} 还需 ${Math.max(0, nextThreshold(res.newLv, ab.risk) - res.newObs)} 观察` : ' · 已达 Lv.5 满级'} <span style="opacity:.72">（${ab.riskKey} 级门槛：${obsThresholdText(ab.risk)}）</span></div>
     ${res.unlocks.length
       ? `<div class="unlock-toast" style="border-left-color:var(--amber);background:rgba(255,176,0,.06);color:#ffe6b8"><b style="color:var(--amber)">新档案解锁</b><br>${res.unlocks.map(u=>esc(u)).join('<br>')}</div>`
       : `<div class="reward-note" style="margin-top:6px">本次未解锁新观察等级：回炉旧异想体可继续刷满 Lv.1 → Lv.5。</div>`}
