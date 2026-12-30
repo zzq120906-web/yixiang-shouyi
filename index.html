@@ -1322,19 +1322,21 @@ const ATK_VS_DEF = [
 // 观察等级门槛按危险等级递增：越难收容的异想体越需要反复工作，才能解锁完整档案。
 // 行索引对应 RISKS（0=ZAYIN ... 4=ALEPH），每行依次为 Lv.1~Lv.5 的累计观察值门槛。
 const OBS_THRESHOLDS_BY_RISK = [
-  [0, 22, 48, 80, 120],   // ZAYIN
-  [0, 28, 64, 108, 168],  // TETH
-  [0, 36, 86, 148, 232],  // HE
-  [0, 48, 118, 208, 326], // WAW
-  [0, 68, 168, 300, 472], // ALEPH
+  [0, 22, 34, 48, 64],    // ZAYIN
+  [0, 30, 48, 72, 100],   // TETH
+  [0, 38, 62, 92, 142],   // HE
+  [0, 48, 86, 126, 190],  // WAW
+  [0, 60, 104, 160, 240], // ALEPH
 ];
 const OBS_THRESHOLDS = OBS_THRESHOLDS_BY_RISK[0]; // 兼容旧调用：缺省按最低风险 ZAYIN
 const OLD_OBS_THRESHOLDS = [0, 22, 52, 90, 140]; // v4 及更早存档迁移用
 function obsThresholds(risk){ return OBS_THRESHOLDS_BY_RISK[clampInt(risk, 0, 4, 0)]; }
 function obsThresholdText(risk){ return obsThresholds(risk).join(' / '); }
 // 员工成长：初始 20 HP / 20 SP；每次成功收容按该异想体的主伤害类型定向成长
-// RED / PALE → 最大 HP +3；WHITE → 最大 SP +3；BLACK（同时伤 HP 与 SP）→ 最大 HP +2 且最大 SP +2
-const BASE_HP = 20, BASE_SP = 20, WORK_HP_GAIN = 3, WORK_SP_GAIN = 3, WORK_BLACK_HP_GAIN = 2, WORK_BLACK_SP_GAIN = 2;
+// RED / PALE → 最大 HP +1；WHITE → 最大 SP +1；BLACK（同时伤 HP 与 SP）→ 最大 HP +1 且最大 SP +1
+// 工作成长设累计上限：每项最多 +50（旧存档超额成长会收敛到上限），避免 250 天后期数值膨胀
+const BASE_HP = 20, BASE_SP = 20, WORK_HP_GAIN = 1, WORK_SP_GAIN = 1, WORK_BLACK_HP_GAIN = 1, WORK_BLACK_SP_GAIN = 1;
+const WORK_GROWTH_CAP = 50;
 const LEGACY_WORK_HP_GAIN = 3, LEGACY_WORK_SP_GAIN = 2; // v2.1 及更早存档迁移用
 function workGrowthByType(primary){
   if(primary === 'WHITE') return { hp:0, sp:WORK_SP_GAIN, stat:'sp' };
@@ -1352,9 +1354,9 @@ function workGrowth(sv){
   const st = (sv && sv.stats) ? sv.stats : {};
   const w = Math.max(0, intv(st.works, 0));
   // 新字段缺失时按旧版规则（+3 HP / +2 SP）回填，保证老存档已获得的成长不丢失
-  const hp = (typeof st.growHp === 'number' && Number.isFinite(st.growHp)) ? Math.max(0, intv(st.growHp, 0)) : w * LEGACY_WORK_HP_GAIN;
-  const sp = (typeof st.growSp === 'number' && Number.isFinite(st.growSp)) ? Math.max(0, intv(st.growSp, 0)) : w * LEGACY_WORK_SP_GAIN;
-  return { works:w, hp, sp };
+  const rawHp = (typeof st.growHp === 'number' && Number.isFinite(st.growHp)) ? Math.max(0, intv(st.growHp, 0)) : w * LEGACY_WORK_HP_GAIN;
+  const rawSp = (typeof st.growSp === 'number' && Number.isFinite(st.growSp)) ? Math.max(0, intv(st.growSp, 0)) : w * LEGACY_WORK_SP_GAIN;
+  return { works:w, hp:Math.min(WORK_GROWTH_CAP, rawHp), sp:Math.min(WORK_GROWTH_CAP, rawSp) };
 }
 const RD_COSTS = {
   card:   [15, 25, 40, 62, 88],
@@ -1391,35 +1393,35 @@ const AB_SEED = [
     acc:{name:'荆棘冠冕', eff:{sp:10, correctSp:1}},
     weapon:{name:'忏悔', atk:4, eff:{sp:2}},
     armorName:'忏悔',
-    sig:{name:'忏悔之钉', cost:2, dtype:'WHITE', dmg:26, sp:8, desc:'攻击 26（WHITE），若命中则回复 8 SP'} },
+    sig:{name:'忏悔之钉', cost:2, dtype:'WHITE', dmg:26, sp:3, desc:'攻击 26（WHITE），若命中则回复 3 SP'} },
   { id:'you_happy', code:'T-09-94', name:'你必须要幸福', en:'You Must Be Happy', risk:0, primary:'WHITE', secondary:'RED', portrait:'you_happy', weaponCanon:false, armorCanon:false,
     tagline:'「幸福，只需要轻轻一按。」',
     appearance:'一把巨大的座椅与无数按钮组成的机器，屏幕上永远显示着 YES 或 NO。没人知道按下去之后，坐上去的人去了哪里。',
     acc:{name:'渴望之心', eff:{firstAp:1}},
     weapon:{name:'幸福打印机', atk:4, eff:{heal:1}},
     armorName:'幸福外壳',
-    sig:{name:'幸福协议', cost:1, sp:10, draw:1, desc:'回复 10 SP，抽 1 张'} },
+    sig:{name:'幸福协议', cost:1, sp:4, draw:1, desc:'回复 4 SP，抽 1 张'} },
   { id:'fairy', code:'F-04-83', name:'精灵盛宴', en:'Fairy Festival', risk:0, primary:'RED', secondary:'WHITE', portrait:'fairy',
     tagline:'「来参加盛宴吧，每一口都是祝福。」',
     appearance:'由鲜花、藤蔓与小小翅膀围成的盛宴，中央是永远无法满足的饥饿。它们热情地邀请每一位路过的员工。',
     acc:{name:'精灵花粉', eff:{correctShield:2}},
     weapon:{name:'翅振', atk:4, eff:{shield:2}},
     armorName:'翅振',
-    sig:{name:'妖精祝祷', cost:1, shield:12, sp:6, desc:'护盾 12，回复 6 SP'} },
+    sig:{name:'妖精祝祷', cost:1, shield:5, sp:2, desc:'护盾 5，回复 2 SP'} },
   { id:'soda', code:'F-05-52', name:'韦尔奇乐牌汽水', en:'Wellcheers', risk:0, primary:'RED', secondary:'WHITE', portrait:'soda',
     tagline:'「在不知何处的远方，你听到了海鸥的鸣叫声。」',
     appearance:'自动贩卖机立在收容室角落，两只橙色海鸟守在“FREE!”按钮旁。完成工作后，机器中央会掉下一罐饮料，口味全看工作结果。',
     acc:{name:'美味苏打', eff:{hp:4}},
     weapon:{name:'美味苏打', atk:4, eff:{heal:1}},
     armorName:'美味苏打',
-    sig:{name:'免费试饮', cost:1, sp:8, heal:6, desc:'回复 8 SP 与 6 HP'} },
+    sig:{name:'免费试饮', cost:1, sp:3, heal:2, desc:'回复 3 SP 与 2 HP'} },
   { id:'army_black', code:'D-01-106', name:'深黯「军团」', en:'Army in Black', risk:0, primary:'WHITE', secondary:'BLACK', portrait:'army_black', weaponCanon:false, armorCanon:false,
     tagline:'「向您致敬，女士。」',
     appearance:'粉红色的心形物质悬浮在半空，里面裹着一名敬礼的白色士兵，周围漂着无数灰黑色的人心。它用“黑色的爱”守护善良之人。',
     acc:{name:'粉红军备', eff:{sp:8, firstAtk:2}},
     weapon:{name:'深黯军团', atk:4, eff:{shield:2}},
     armorName:'粉红守护',
-    sig:{name:'粉红小分队', cost:1, dtype:'WHITE', dmg:14, shield:10, desc:'攻击 14（WHITE），护盾 10'} },
+    sig:{name:'粉红小分队', cost:1, dtype:'WHITE', dmg:14, shield:4, desc:'攻击 14（WHITE），护盾 4'} },
 
   { id:'scorched', code:'F-01-02', name:'焦化少女', en:'Scorched Girl', risk:1, primary:'RED', secondary:'RED', portrait:'scorched',
     tagline:'「火柴燃尽时，我会找到回家的路。」',
@@ -1434,7 +1436,7 @@ const AB_SEED = [
     acc:{name:'旧毛线团', eff:{sp:8}},
     weapon:{name:'孤独', atk:6, eff:{sp:2}},
     armorName:'孤独',
-    sig:{name:'孤独絮语', cost:1, shield:8, weaken:0.2, desc:'护盾 8，本回合敌方伤害 -20%'} },
+    sig:{name:'孤独絮语', cost:1, shield:3, weaken:0.2, desc:'护盾 3，本回合敌方伤害 -20%'} },
   { id:'mhz', code:'T-06-27', name:'1.76 兆赫', en:'1.76 MHz', risk:1, primary:'WHITE', secondary:'WHITE', portrait:'mhz',
     tagline:'「这是录音，记录着我们绝不该忘记的那一天。」',
     appearance:'收容单元里没有实体，只有满屏跳动的静电与永不停止的广播噪音。盯着屏幕看太久，会听见熟悉的人声。',
@@ -1455,14 +1457,14 @@ const AB_SEED = [
     acc:{name:'枯萎玫瑰', eff:{hp:10}},
     weapon:{name:'犄角', atk:6, eff:{heal:2}},
     armorName:'犄角',
-    sig:{name:'荆棘之心', cost:1, shield:16, desc:'护盾 16'} },
+    sig:{name:'荆棘之心', cost:1, shield:6, desc:'护盾 6'} },
   { id:'bloodbath', code:'T-05-51', name:'血浴缸', en:'Bloodbath', risk:1, primary:'WHITE', secondary:'RED', portrait:'bloodbath',
     tagline:'「水龙头里流出的，从来都不是水。」',
     appearance:'锈迹斑斑的浴缸，暗红色液体不断从龙头滴落，映出扭曲的人影。水面偶尔会浮起一只苍白的手。',
     acc:{name:'锈蚀水龙头', eff:{correctHeal:2}},
     weapon:{name:'割腕者', atk:7, eff:{heal:2}},
     armorName:'割腕者',
-    sig:{name:'血浴', cost:2, dtype:'RED', dmg:22, heal:8, desc:'攻击 22（RED），回复 8 HP'} },
+    sig:{name:'血浴', cost:2, dtype:'RED', dmg:22, heal:3, desc:'攻击 22（RED），回复 3 HP'} },
   { id:'spider_bud', code:'T-02-43', name:'蜘蛛苞', en:'Spider Bud', risk:1, primary:'RED', secondary:'BLACK', portrait:'spider_bud',
     tagline:'「……（黑暗中，无数只赤红的眼睛同时睁开）」',
     appearance:'悬挂在收容室顶部的巨大紫色蛛茧，表面裂开多处浅绿色缝隙，每一道缝隙里都挤着一团赤红的复眼。它在等猎物自己走进网里。',
@@ -1526,7 +1528,7 @@ const AB_SEED = [
     acc:{name:'黑蝶标本', eff:{sp:12}},
     weapon:{name:'圣宣', atk:9, eff:{heal:2}},
     armorName:'圣宣',
-    sig:{name:'蝶葬', cost:1, shield:8, draw:1, desc:'护盾 8，抽 1 张'} },
+    sig:{name:'蝶葬', cost:1, shield:3, draw:1, desc:'护盾 3，抽 1 张'} },
   { id:'laetitia', code:'O-01-67', name:'蕾蒂希娅', en:'Laetitia', risk:2, primary:'BLACK', secondary:'RED', portrait:'laetitia',
     tagline:'「来拆礼物吧！里面一定是你最喜欢的东西。」',
     appearance:'抱着礼物盒的小女孩，笑容天真，身后的影子却长出无数细小的手。她的礼物，从来没有人能完好无损地拆开。',
@@ -1540,7 +1542,7 @@ const AB_SEED = [
     acc:{name:'清洁刷头', eff:{firstAtk:4}},
     weapon:{name:'粉碎机Mk4', atk:10, eff:{firstAtk:5}},
     armorName:'粉碎机Mk4',
-    sig:{name:'清扫模式', cost:2, dtype:'RED', dmg:26, shield:8, desc:'攻击 26（RED），护盾 8'} },
+    sig:{name:'清扫模式', cost:2, dtype:'RED', dmg:26, shield:3, desc:'攻击 26（RED），护盾 3'} },
   { id:'red_shoes', code:'O-04-08', name:'红舞鞋', en:'Red Shoes', risk:2, primary:'RED', secondary:'BLACK', portrait:'red_shoes',
     tagline:'「穿上它，一直跳到最后一口气。」',
     appearance:'一双鲜红的高跟鞋摆在白色软垫上，缎面亮得刺眼。只要有人穿上，它就会带着主人不停旋转，直到鲜血浸透鞋尖。',
@@ -1561,14 +1563,14 @@ const AB_SEED = [
     acc:{name:'小小银河', eff:{correctHeal:1, correctSp:1, sp:4}},
     weapon:{name:'小小银河', atk:9, eff:{sp:3}},
     armorName:'小小银河',
-    sig:{name:'友谊之石', cost:1, dtype:'BLACK', dmg:20, shield:12, desc:'攻击 20（BLACK），护盾 12'} },
+    sig:{name:'友谊之石', cost:1, dtype:'BLACK', dmg:20, shield:5, desc:'攻击 20（BLACK），护盾 5'} },
   { id:'wise_scarecrow', code:'F-01-87', name:'索求智慧的稻草人', en:'Scarecrow Searching for Wisdom', risk:2, primary:'BLACK', secondary:'RED', portrait:'wise_scarecrow',
     tagline:'「它没有头，却比谁都渴望智慧。」',
     appearance:'穿着红白格子衫与蓝色背带裤的高大稻草人，头被破布帽遮住，左手镰刀、右手铁耙都沾着血迹——它在等一个足够聪明的员工。',
     acc:{name:'收获', eff:{firstAtk:4, hp:6}},
     weapon:{name:'收获', atk:10, eff:{firstAtk:6}},
     armorName:'收获',
-    sig:{name:'渴望大脑', cost:2, dtype:'BLACK', dmg:28, heal:6, desc:'攻击 28（BLACK），回复 6 HP'} },
+    sig:{name:'渴望大脑', cost:2, dtype:'BLACK', dmg:28, heal:2, desc:'攻击 28（BLACK），回复 2 HP'} },
   { id:'rudolph', code:'F-02-49', name:'雪橇鲁道夫', en:'Rudolta of the Sleigh', risk:2, primary:'WHITE', secondary:'BLACK', portrait:'rudolph',
     tagline:'「带着我无尽的憎恨，送你这份礼物。」',
     appearance:'红白配色的驯鹿与雪橇挤在收容室一角，鹿头咧着诡异的笑，黑色礼物盒里伸出几只绿色的手，黄色缎带下传来低语。',
@@ -1597,7 +1599,7 @@ const AB_SEED = [
     acc:{name:'蜂王浆', eff:{correctHeal:2}},
     weapon:{name:'黄蜂', atk:11, eff:{heal:3}},
     armorName:'黄蜂',
-    sig:{name:'蜂群毒素', cost:2, dtype:'RED', dmg:24, shield:10, desc:'攻击 24（RED），护盾 10'} },
+    sig:{name:'蜂群毒素', cost:2, dtype:'RED', dmg:24, shield:4, desc:'攻击 24（RED），护盾 4'} },
   { id:'little_red', code:'F-01-57', name:'小红帽雇佣兵', en:'Little Red Riding Hooded Mercenary', risk:3, primary:'RED', secondary:'RED', portrait:'little_red',
     tagline:'「大灰狼，不管追到天涯海角，我都会杀了你。」',
     appearance:'披着猩红兜帽的雇佣兵，手持双枪与猎刀，眼神比狼更凶狠。她的猎物只有一个。',
@@ -1618,7 +1620,7 @@ const AB_SEED = [
     acc:{name:'闪金冲锋', eff:{hp:8, firstAtk:4}},
     weapon:{name:'闪金冲锋', atk:13, eff:{firstAtk:7}},
     armorName:'闪金冲锋',
-    sig:{name:'吞噬一切', cost:2, dtype:'RED', dmg:34, heal:6, desc:'攻击 34（RED），回复 6 HP'} },
+    sig:{name:'吞噬一切', cost:2, dtype:'RED', dmg:34, heal:2, desc:'攻击 34（RED），回复 2 HP'} },
   { id:'despair_knight', code:'O-01-73', name:'绝望骑士', en:'The Knight of Despair', risk:3, primary:'WHITE', secondary:'PALE', portrait:'despair_knight',
     tagline:'「所有剩下的，只有一位饱经风霜的骑士空洞的骄傲。」',
     appearance:'深蓝长发如夜空般垂落，半边脸被黑色阴影吞没，眼角垂着一滴永不坠落的泪。三把被遗忘的长剑悬浮在她身侧。',
@@ -1654,14 +1656,14 @@ const AB_SEED = [
     acc:{name:'拟态皮膜', eff:{hp:25, firstAtk:4}},
     weapon:{name:'拟态', atk:14, eff:{heal:3}},
     armorName:'拟态',
-    sig:{name:'拟态', cost:2, dtype:'RED', dmg:30, heal:6, desc:'攻击 30（RED），回复 6 HP'} },
+    sig:{name:'拟态', cost:2, dtype:'RED', dmg:30, heal:2, desc:'攻击 30（RED），回复 2 HP'} },
   { id:'whitenight', code:'T-03-46', name:'白夜', en:'WhiteNight', risk:4, primary:'PALE', secondary:'WHITE', portrait:'whitenight',
     tagline:'「我必再来，在第七日。」',
     appearance:'六翼天使般的发光体，十二只翅膀上长满眼睛，头顶悬浮着荆棘与光环。它的降临，本身就是一种救赎与毁灭。',
     acc:{name:'圣光羽翼', eff:{sp:15, hp:20, correctHeal:1}},
     weapon:{name:'失乐园', atk:15, eff:{sp:4}},
     armorName:'失乐园',
-    sig:{name:'白夜降临', cost:3, dtype:'PALE', dmg:40, sp:10, desc:'攻击 40（PALE），回复 10 SP'} },
+    sig:{name:'白夜降临', cost:3, dtype:'PALE', dmg:40, sp:4, desc:'攻击 40（PALE），回复 4 SP'} },
   { id:'orchestra', code:'T-01-31', name:'沉默乐团', en:'The Silent Orchestra', risk:4, primary:'WHITE', secondary:'BLACK', portrait:'orchestra',
     tagline:'「演出开始，请保持安静。」',
     appearance:'四个无面乐手站在聚光灯下，指挥抬起双手，整个收容室便陷入无声的掌声。没有人能听完第四乐章。',
@@ -1689,7 +1691,7 @@ const AB_SEED = [
     acc:{name:'粉色黏液', eff:{correctHeal:2, correctShield:2}},
     weapon:{name:'爱慕', atk:14, eff:{heal:4}},
     armorName:'爱慕',
-    sig:{name:'溶解之拥', cost:2, dtype:'BLACK', dmg:26, heal:8, desc:'攻击 26（BLACK），回复 8 HP'} },
+    sig:{name:'溶解之拥', cost:2, dtype:'BLACK', dmg:26, heal:3, desc:'攻击 26（BLACK），回复 3 HP'} },
   { id:'apocalypse_bird', code:'O-02-63', name:'终末鸟', en:'Apocalypse Bird', risk:4, primary:'PALE', secondary:'BLACK', portrait:'apocalypse_bird',
     tagline:'「待世界充满了罪孽，这只众生畏惧的怪鸟就会降临。」',
     appearance:'三只鸟融合成的巨大怪鸟：红色长颈顶着黄色独眼，胸前裂开满是利齿的巨口，身后展开两只布满黄色眼睛的黑色巨翼，全身缠满绷带。',
@@ -1703,7 +1705,7 @@ const AB_SEED = [
     acc:{name:'笑靥', eff:{firstAtk:6, hp:10}},
     weapon:{name:'笑靥', atk:15, eff:{firstAtk:8}},
     armorName:'笑靥',
-    sig:{name:'尸山吞噬', cost:3, dtype:'BLACK', dmg:40, heal:10, desc:'攻击 40（BLACK），回复 10 HP'} },
+    sig:{name:'尸山吞噬', cost:3, dtype:'BLACK', dmg:40, heal:4, desc:'攻击 40（BLACK），回复 4 HP'} },
 ];
 
 const ABNORMALS = AB_SEED.map((a, idx) => {
@@ -1739,9 +1741,9 @@ const AB_BY_ID = Object.fromEntries(ABNORMALS.map(a=>[a.id,a]));
 const BASE_CARDS = {
   strike: { id:'strike', name:'压制射击', cost:1, type:'atk', dmg:15, desc:'攻击 15' },
   heavy:  { id:'heavy',  name:'重击',     cost:2, type:'atk', dmg:30, desc:'攻击 30' },
-  guard:  { id:'guard',  name:'防御姿态', cost:1, type:'shield', shield:13, desc:'护盾 13' },
-  brace:  { id:'brace',  name:'应急处理', cost:0, type:'shield', shield:5, desc:'护盾 5' },
-  breath: { id:'breath', name:'深呼吸',   cost:1, type:'sp', sp:12, desc:'回复 SP 12' },
+  guard:  { id:'guard',  name:'防御姿态', cost:1, type:'shield', shield:5, desc:'护盾 5' },
+  brace:  { id:'brace',  name:'应急处理', cost:0, type:'shield', shield:2, desc:'护盾 2' },
+  breath: { id:'breath', name:'深呼吸',   cost:1, type:'sp', sp:5, desc:'回复 5 SP' },
   focus:  { id:'focus',  name:'战术专注', cost:1, type:'buff', buff:0.25, desc:'本回合增伤 +25%' },
   reload: { id:'reload', name:'快速装填', cost:1, type:'atk', dmg:8, draw:1, desc:'攻击 8，抽 1 张' },
 };
@@ -1785,7 +1787,7 @@ function enemyStats(ab, day){
 /* ===== 脑叶词典：收容战线 · 核心层 ===== */
 const VOCAB = window.VOCAB;
 const SAVE_KEY = 'lobotomy_lexicon_save_v3';
-const APP_VERSION = '2.7.0';
+const APP_VERSION = '2.8.0';
 
 /* ---------- 词库运行时 ---------- */
 const WORDS = VOCAB.WORDS.map((a,i)=>({ i, w:a[0], p:a[1], z:a[2], d:a[3], b:!!a[4] }));
@@ -2283,7 +2285,7 @@ function sfx(name, delay=0){
 /* ---------- 存档与进度 ---------- */
 function newSave(){
   return {
-    type:'lexicon-save', v:6, day:1, stage:0, finished:false,
+    type:'lexicon-save', v:7, day:1, stage:0, finished:false,
     roster:{}, inventory:{ weapons:['base_w'], armors:['base_a'] },
     equip:{ weapon:'base_w', armor:'base_a', acc:[] },
     collection:{ ...BASE_COLLECTION }, deck:[ ...BASE_DECK ],
@@ -2418,11 +2420,14 @@ function normalizeSave(raw){
     ns.stats.works = Math.max(ns.stats.works, rosterWorks);
     ns.stats.wins = Math.max(ns.stats.wins, rosterWorks);
   }
-  // v2.1 及更早存档没有分类型成长字段：按旧版每成功工作 +3 HP / +2 SP 回填，保留老玩家已有成长
+  // v2.1 及更早存档没有分类型成长字段：按旧版每成功工作 +3 HP / +2 SP 回填；
+  // v7 起工作成长每项设上限 WORK_GROWTH_CAP，旧档超额成长收敛到上限，避免后期数值膨胀
   const rawHasGrowHp = raw.stats && typeof raw.stats.growHp === 'number' && Number.isFinite(raw.stats.growHp);
   const rawHasGrowSp = raw.stats && typeof raw.stats.growSp === 'number' && Number.isFinite(raw.stats.growSp);
   if(!rawHasGrowHp) ns.stats.growHp = ns.stats.works * LEGACY_WORK_HP_GAIN;
   if(!rawHasGrowSp) ns.stats.growSp = ns.stats.works * LEGACY_WORK_SP_GAIN;
+  ns.stats.growHp = Math.min(WORK_GROWTH_CAP, Math.max(0, ns.stats.growHp));
+  ns.stats.growSp = Math.min(WORK_GROWTH_CAP, Math.max(0, ns.stats.growSp));
   ns.settings = { sound: !(raw.settings && raw.settings.sound === false), music: !(raw.settings && raw.settings.music === false) };
   ns.createdAt = Number(raw.createdAt) || Date.now();
   ns.updatedAt = Date.now();
@@ -2555,7 +2560,7 @@ function computePlayer(sv, day){
   accs.forEach(acc=>{ const e=acc.eff||{}; eff.hp+=e.hp||0; eff.sp+=e.sp||0; eff.firstAtk+=e.firstAtk||0; eff.firstAp+=e.firstAp||0; eff.dmgReduce+=e.dmgReduce||0; eff.shieldStart+=e.shieldStart||0; eff.spRegen+=e.spRegen||0; eff.correctSp+=e.correctSp||0; eff.correctHeal+=e.correctHeal||0; eff.correctShield+=e.correctShield||0; });
   if(weapon.eff){ eff.firstAtk += weapon.eff.firstAtk||0; eff.correctSp += weapon.eff.sp||0; eff.correctHeal += weapon.eff.heal||0; eff.correctShield += weapon.eff.shield||0; eff.firstAp += weapon.eff.firstAp||0; eff.dmgReduce += weapon.eff.dmgReduce||0; eff.shieldStart += weapon.eff.shieldStart||0; eff.spRegen += weapon.eff.spRegen||0; }
   eff.dmgReduce = Math.min(0.6, Math.max(0, eff.dmgReduce));
-  // HP/SP 初始 20/20，随「成功收容」按异想体主伤害类型定向成长（不再是旧版固定 +3 HP / +2 SP，也不随天数白送）
+  // HP/SP 初始 20/20，随「成功收容」按异想体主伤害类型定向成长（每次 +1，每项工作成长上限 +50，不随天数白送）
   const wg = workGrowth(sv);
   const maxHp = Math.round(BASE_HP + wg.hp + eff.hp);
   const maxSp = Math.round(BASE_SP + wg.sp + eff.sp);
@@ -3295,7 +3300,7 @@ function dossierBody(ab){
       <div class="intel-cell"><span class="ik">每回合段数</span><b>${E.hits} 段</b></div>
       <div class="intel-cell"><span class="ik">答错反击</span><b style="color:${COLORS[ab.primary].color}">${ab.primary} 反击</b></div>
     </div>
-    <div class="intel-note"><b>主 ${ab.primary}</b>：${dmgRule(ab.primary)}${ab.secondary !== ab.primary ? `；<b>副 ${ab.secondary}</b>：${dmgRule(ab.secondary)}` : ''}。最大 HP 已随 Lv.2 档案登记，具体伤害数值为当前 Day ${day} · ${stage.name} 面板。成功收容后员工定向成长：<b style="color:${COLORS[ab.primary].color}">${growthLabelForType(ab.primary)}</b>。</div>
+    <div class="intel-note"><b>主 ${ab.primary}</b>：${dmgRule(ab.primary)}${ab.secondary !== ab.primary ? `；<b>副 ${ab.secondary}</b>：${dmgRule(ab.secondary)}` : ''}。最大 HP 已随 Lv.2 档案登记，具体伤害数值为当前 Day ${day} · ${stage.name} 面板。成功收容后员工定向成长：<b style="color:${COLORS[ab.primary].color}">${growthLabelForType(ab.primary)}</b>（每项工作成长上限 +${WORK_GROWTH_CAP}）。</div>
   </div>`;
     } else {
       // Lv.1 只登记名字/编号/风险；Lv.2 才显现外形/立绘/最大HP；伤害/段数/反击需 Lv.3
@@ -3364,7 +3369,7 @@ function dossierBody(ab){
   let arch = '';
   arch += contained ? un(1, '名称 · 难易程度 / 风险等级', `<div><b>${esc(ab.name)}</b>${r.lv>=2 ? ` <span class="muted">/ ${esc(ab.en)}</span>` : ''}</div><div style="margin-top:3px">收容编号 <b>${esc(ab.code)}</b> · 风险等级 ${riskTag(ab)} · ${esc(RISKS[ab.risk].k)}：${esc(RISK_DESC[ab.risk])}</div>`) : lock(1,'名称 · 难易程度 / 风险等级','完成首次收容');
   arch += (contained && r.lv>=2) ? un(2, '外形 · 最大 HP', `<div>${esc(ab.appearance)}</div><div class="arch-sub">当前最大 HP：<b style="color:#ff8a9b">${fmtNum(E.hp)}</b>（Day ${day} · ${stage.name} ×${stage.hp}；基础 HP ${RISKS[ab.risk].hp}）</div>`) : lock(2,'外形 · 最大 HP','需 Lv.2 观察');
-  arch += (contained && r.lv>=3) ? un(3, '伤害类型 · 具体伤害值', `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px"><span class="tag" style="color:${COLORS[ab.primary].color}">主 ${ab.primary} · ${COLORS[ab.primary].zh}</span><span class="tag" style="color:${COLORS[ab.secondary].color}">副 ${ab.secondary} · ${COLORS[ab.secondary].zh}</span></div><div>主伤害单次约 <b>${primDetail}</b>；副伤害 <b>${secDetail}</b>；当前每回合 <b>${E.hits} 段</b>（${stage.name}）。</div><div class="arch-sub">答错反击约 ${E.counterFlat} 点（${ab.primary==='PALE'?`PALE ${(E.counterPale*100).toFixed(1)}% 最大HP`:ab.primary}）。RED 扣 HP；WHITE 扣 SP；BLACK 同时扣 HP 与 SP；PALE 按最大 HP 百分比结算且无视护盾。成功收容后员工成长：<b>${growthLabelForType(ab.primary)}</b>。</div>`) : lock(3,'伤害类型 · 具体伤害值','需 Lv.3 观察');
+  arch += (contained && r.lv>=3) ? un(3, '伤害类型 · 具体伤害值', `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px"><span class="tag" style="color:${COLORS[ab.primary].color}">主 ${ab.primary} · ${COLORS[ab.primary].zh}</span><span class="tag" style="color:${COLORS[ab.secondary].color}">副 ${ab.secondary} · ${COLORS[ab.secondary].zh}</span></div><div>主伤害单次约 <b>${primDetail}</b>；副伤害 <b>${secDetail}</b>；当前每回合 <b>${E.hits} 段</b>（${stage.name}）。</div><div class="arch-sub">答错反击约 ${E.counterFlat} 点（${ab.primary==='PALE'?`PALE ${(E.counterPale*100).toFixed(1)}% 最大HP`:ab.primary}）。RED 扣 HP；WHITE 扣 SP；BLACK 同时扣 HP 与 SP；PALE 按最大 HP 百分比结算且无视护盾。成功收容后员工成长：<b>${growthLabelForType(ab.primary)}</b>（每项工作成长上限 +${WORK_GROWTH_CAP}）。</div>`) : lock(3,'伤害类型 · 具体伤害值','需 Lv.3 观察');
   if(contained && r.lv >= 4){
     const accPity = Math.max(0, intv(r.accPity, 0));
     const accChance = accessoryDropChance({ accPity }, r.lv, 0.8, 0.5);
@@ -3528,7 +3533,7 @@ function loadoutBody(){
       <div class="es"><b>+${P.weaponAtk}</b><span>武器攻击加成</span></div>
       <div class="es"><b>${RISKS[P.armorRank].k}</b><span>护甲等级</span></div>
     </div>`;
-    h += `<div class="dos-tip" style="margin-top:0;margin-bottom:8px">员工初始 <b>20 HP / 20 SP</b>；每次成功收容按该异想体<b>主伤害类型</b>定向成长：<b style="color:#ff3550">RED / PALE</b> → 最大 HP +${WORK_HP_GAIN}；<b style="color:#9fe8ff">WHITE</b> → 最大 SP +${WORK_SP_GAIN}；<b style="color:#b26bff">BLACK</b> → 最大 HP +${WORK_BLACK_HP_GAIN} 且最大 SP +${WORK_BLACK_SP_GAIN}。当前 ${P.workCount} 次成功工作 → 累计成长 +${P.workHp} HP / +${P.workSp} SP；失败或放弃不计。护甲与饰品再叠加固定加成，主伤害类型达到观察 Lv.3 后可在档案中确认。</div>`;
+    h += `<div class="dos-tip" style="margin-top:0;margin-bottom:8px">员工初始 <b>20 HP / 20 SP</b>；每次成功收容按该异想体<b>主伤害类型</b>定向成长：<b style="color:#ff3550">RED / PALE</b> → 最大 HP +${WORK_HP_GAIN}；<b style="color:#9fe8ff">WHITE</b> → 最大 SP +${WORK_SP_GAIN}；<b style="color:#b26bff">BLACK</b> → 最大 HP +${WORK_BLACK_HP_GAIN} 且最大 SP +${WORK_BLACK_SP_GAIN}。当前 ${P.workCount} 次成功工作 → 累计成长 +${P.workHp} HP / +${P.workSp} SP（每项上限 +${WORK_GROWTH_CAP}）；失败或放弃不计。护甲与饰品再叠加固定加成，主伤害类型达到观察 Lv.3 后可在档案中确认。</div>`;
     const slotRow = (isW, item)=>{
       const rank = RISKS[item.rank].k;
       const fanon = item.canon === false ? ' <span class="tag fanon">同人补全</span>' : '';
@@ -3835,7 +3840,7 @@ function helpBody(){
     </div>
     <p style="margin-top:6px">承伤公式：<code>原始伤害 × 护甲四色倍率 × 等级压制倍率 × (1 + 易伤 − 削弱) × (1 − 减伤)</code>。等级压制：攻击者等级高于防御者时伤害放大，低于防御者时衰减（ZAYIN 武器打 ALEPH 仅 ×0.4，ALEPH 武器打 ZAYIN ×2.0）；异想体攻击同样按你的护甲等级压制。穿错护甲打高危异想体会被倍率惩罚。</p>
     <h4>◆ HP / SP 与“疯了 = 死亡”</h4>
-    <p>每场工作开始时 HP / SP 回满。护盾可吸收 RED / WHITE / BLACK 伤害，PALE 伤害穿透护盾。<b>HP 归零或 SP 归零都会立刻判定员工死亡并收容失败</b>：SP 归零代表精神崩溃“疯了”，<b>疯了等同于死亡</b>，不会进入失控回合，也不会自行恢复或反击，直接进入失败结算（不消耗工作许可，可立即重开）。员工开局只有 20 最大 HP / 20 最大 SP；每完成 1 次<b>成功收容工作</b>，按该异想体<b>主伤害类型</b>定向成长：<b style="color:#9fe8ff">WHITE</b> → 最大 SP +${WORK_SP_GAIN}；<b style="color:#ff3550">RED / PALE</b> → 最大 HP +${WORK_HP_GAIN}；<b style="color:#b26bff">BLACK</b> → 最大 HP +${WORK_BLACK_HP_GAIN} 且最大 SP +${WORK_BLACK_SP_GAIN}（失败 / 放弃不计）。主伤害类型可在观察 Lv.3 档案中确认——想补 HP 就回炉 RED / PALE 异想体，想补 SP 就回炉 WHITE 异想体；饰品与护甲可额外加成。</p>
+    <p>每场工作开始时 HP / SP 回满。护盾可吸收 RED / WHITE / BLACK 伤害，PALE 伤害穿透护盾。<b>HP 归零或 SP 归零都会立刻判定员工死亡并收容失败</b>：SP 归零代表精神崩溃“疯了”，<b>疯了等同于死亡</b>，不会进入失控回合，也不会自行恢复或反击，直接进入失败结算（不消耗工作许可，可立即重开）。员工开局只有 20 最大 HP / 20 最大 SP；每完成 1 次<b>成功收容工作</b>，按该异想体<b>主伤害类型</b>定向成长：<b style="color:#9fe8ff">WHITE</b> → 最大 SP +${WORK_SP_GAIN}；<b style="color:#ff3550">RED / PALE</b> → 最大 HP +${WORK_HP_GAIN}；<b style="color:#b26bff">BLACK</b> → 最大 HP +${WORK_BLACK_HP_GAIN} 且最大 SP +${WORK_BLACK_SP_GAIN}（失败 / 放弃不计；每项工作成长上限 +${WORK_GROWTH_CAP}）。主伤害类型可在观察 Lv.3 档案中确认——想补 HP 就回炉 RED / PALE 异想体，想补 SP 就回炉 WHITE 异想体；饰品与护甲可额外加成。</p>
     <div class="unlock-toast" style="border-left-color:#ff6a2a;background:rgba(255,90,20,.07);color:#ffd7c4"><b style="color:#ff8a52">生命值分级警报 · 1–3 级</b><br>战斗中 HP 降至最大值的 <b>≤60%</b> 触发 <b>1 级警报</b>（黄色警示边 + 双音警报）；<b>≤30%</b> 触发 <b>2 级警报</b>（橙色警示边 + 三连急促警报）；<b>≤10%</b> 触发 <b>3 级警报</b>（红色警示边 + 屏幕震动 + 高音警报）。警报触发会压低背景音乐并闪出警告横幅；回血后警报自动降级解除。<br>标题 / 收容所 / 战斗 / 终章均有实时合成的背景音乐，战斗会随异化阶段与警报等级加强配乐。可在“数据 / 设置”中分别开关背景音乐与事件音效。</div>
     <h4>◆ 观察等级 Lv.1 → Lv.5</h4>
     <ul>
@@ -5359,12 +5364,15 @@ function computeResult(){
   if(typeof rec.accPity !== 'number' || !Number.isFinite(rec.accPity)) rec.accPity = 0;
   sv.roster[ab.id] = rec;
   // 统计
-  // 成功收容按异想体主伤害类型定向成长：WHITE → SP；RED / PALE → HP；BLACK → HP 与 SP 各 +2
+  // 成功收容按异想体主伤害类型定向成长：WHITE → SP；RED / PALE → HP；BLACK → HP 与 SP 各 +1；每项工作成长上限 +50
   const growth = growthForAb(ab);
   if(typeof sv.stats.growHp !== 'number' || !Number.isFinite(sv.stats.growHp)) sv.stats.growHp = Math.max(0, intv(sv.stats.works, 0)) * LEGACY_WORK_HP_GAIN;
   if(typeof sv.stats.growSp !== 'number' || !Number.isFinite(sv.stats.growSp)) sv.stats.growSp = Math.max(0, intv(sv.stats.works, 0)) * LEGACY_WORK_SP_GAIN;
-  sv.stats.growHp += growth.hp;
-  sv.stats.growSp += growth.sp;
+  const prevGrowHp = Math.min(WORK_GROWTH_CAP, Math.max(0, intv(sv.stats.growHp, 0)));
+  const prevGrowSp = Math.min(WORK_GROWTH_CAP, Math.max(0, intv(sv.stats.growSp, 0)));
+  sv.stats.growHp = Math.min(WORK_GROWTH_CAP, prevGrowHp + growth.hp);
+  sv.stats.growSp = Math.min(WORK_GROWTH_CAP, prevGrowSp + growth.sp);
+  const gainedHp = sv.stats.growHp - prevGrowHp, gainedSp = sv.stats.growSp - prevGrowSp;
   sv.stats.works++; sv.stats.wins++;
   sv.stats.questions += B.qTotal; sv.stats.correct += B.qCorrect;
   sv.stats.bestCombo = Math.max(sv.stats.bestCombo, B.maxCombo);
@@ -5414,7 +5422,8 @@ function computeResult(){
     abId:ab.id, day, acc, qCorrect:B.qCorrect, qTotal:B.qTotal, avgSpeed, perf,
     maxCombo:B.maxCombo, turn:B.turn, dmgDealt:B.dmgDealt, obsGain, rdGain, rdPool:rec.rd, first,
     oldLv, newLv, oldObs, newObs, newWorks, works:newWorks, stage:B.stage,
-    workerWorks:sv.stats.works, workHp:growth.hp, workSp:growth.sp,
+    workerWorks:sv.stats.works, workHp:gainedHp, workSp:gainedSp,
+    workHpCap:growth.hp > 0 && gainedHp === 0, workSpCap:growth.sp > 0 && gainedSp === 0, workCap:WORK_GROWTH_CAP,
     workHpTotal:sv.stats.growHp, workSpTotal:sv.stats.growSp,
     workPrimary:ab.primary, workTypeKnown:newLv >= 3,
     unlocks:unlockList, rdNote, accAuto, accDrop, accName:ab.acc.name, accDesc:ab.acc.desc,
@@ -5437,7 +5446,9 @@ function resultModalHTML(){
     : `<span style="display:inline-block;width:42px;height:42px;flex:none;overflow:hidden;border:1px solid #33495d;border-radius:3px;background:#070b10">${redactedPortrait(ab.idx + res.day)}</span>`;
   const growParts = [];
   if(res.workHp > 0) growParts.push(`最大 HP +${res.workHp}`);
+  else if(res.workHpCap) growParts.push(`最大 HP 已达上限 +${res.workCap}`);
   if(res.workSp > 0) growParts.push(`最大 SP +${res.workSp}`);
+  else if(res.workSpCap) growParts.push(`最大 SP 已达上限 +${res.workCap}`);
   // 观察 Lv.3 才解密敌方主伤害类型；未到 Lv.3 只显示成长结果，不在文案中写出 WHITE/RED 等类型
   const growRule = res.workTypeKnown
     ? `主伤害 ${res.workPrimary} → ${res.workPrimary === 'WHITE' ? '最大 SP' : res.workPrimary === 'BLACK' ? '最大 HP 与 SP' : '最大 HP'}`
@@ -5463,7 +5474,7 @@ function resultModalHTML(){
       <div class="reward-line"><span>观察值${res.first ? '（含首次收容 +12）' : ''}</span><b>+${res.obsGain}</b></div>
       <div class="reward-line rd"><span>专属研发值 R&amp;D（仅限「${esc(ab.name)}」${res.first ? ' · 含首次收容 +10' : ''}）</span><b>+${res.rdGain}</b></div>
       <div class="reward-line" id="workGrowthLine" data-grow-hp="${res.workHp}" data-grow-sp="${res.workSp}" style="align-items:flex-start;flex-wrap:wrap;gap:4px 10px"><span>员工成长（累计成功收容 ${res.workerWorks} 次）<br><small style="opacity:.72;font-size:11px;font-weight:400">${growRule} · 失败或放弃不计</small></span><b style="white-space:nowrap">${growParts.join(' · ')}</b></div>
-      <div class="reward-note">表现度 = 0.60 + 0.55×正确率 + 0.15×连击(最高6) + 0.20×平均响应；正确率与响应速度越高，观察值与研发值越多。风险等级 &amp; 天数越高，基础收益越高。研发值只进入本异想体的独立档案池（当前 ${res.rdPool}），不与其他异想体互通。员工初始 20 HP / 20 SP，HP/SP 只随成功收容按异想体主伤害类型定向成长（累计工作成长 +${res.workHpTotal} HP / +${res.workSpTotal} SP；失败或放弃不计；主伤害类型在观察 Lv.3 解密）。</div>
+      <div class="reward-note">表现度 = 0.60 + 0.55×正确率 + 0.15×连击(最高6) + 0.20×平均响应；正确率与响应速度越高，观察值与研发值越多。风险等级 &amp; 天数越高，基础收益越高。研发值只进入本异想体的独立档案池（当前 ${res.rdPool}），不与其他异想体互通。员工初始 20 HP / 20 SP，HP/SP 只随成功收容按异想体主伤害类型定向成长（每次 +1；累计工作成长 +${res.workHpTotal} HP / +${res.workSpTotal} SP，每项上限 +${WORK_GROWTH_CAP}；失败或放弃不计；主伤害类型在观察 Lv.3 解密）。</div>
     </div>
     <div class="unlock-toast">观察档案：${res.oldLv ? `Lv.${res.oldLv} → ` : '新收容 → '}<b>Lv.${res.newLv}</b> · 累计观察 ${res.newObs} · 已完成 ${res.newWorks} 次工作${nextThreshold(res.newLv, ab.risk) !== null ? ` · 距 Lv.${res.newLv+1} 还需 ${Math.max(0, nextThreshold(res.newLv, ab.risk) - res.newObs)} 观察` : ' · 已达 Lv.5 满级'} <span style="opacity:.72">（${ab.riskKey} 级门槛：${obsThresholdText(ab.risk)}）</span></div>
     ${res.unlocks.length
