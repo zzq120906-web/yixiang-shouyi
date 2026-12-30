@@ -1252,7 +1252,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         <div class="intent-sub" id="intentSub"></div>
       </div>
       <div class="panic-overlay" id="insaneOverlay" aria-hidden="true">
-        <div><div class="pt">疯了</div><div class="ps">INSANE · 精神崩溃 · 失去行动能力 · 结束回合后失控发泄</div><div class="pline"></div></div>
+        <div><div class="pt">疯了</div><div class="ps">INSANE · 精神崩溃 · 等同于死亡 · 本次收容失败</div><div class="pline"></div></div>
       </div>
     </div>
 
@@ -1785,7 +1785,7 @@ function enemyStats(ab, day){
 /* ===== 脑叶词典：收容战线 · 核心层 ===== */
 const VOCAB = window.VOCAB;
 const SAVE_KEY = 'lobotomy_lexicon_save_v3';
-const APP_VERSION = '2.6.0';
+const APP_VERSION = '2.7.0';
 
 /* ---------- 词库运行时 ---------- */
 const WORDS = VOCAB.WORDS.map((a,i)=>({ i, w:a[0], p:a[1], z:a[2], d:a[3], b:!!a[4] }));
@@ -3834,9 +3834,9 @@ function helpBody(){
       <div class="cl-item"><b style="color:#e4f5ff">PALE · 灵魂</b>按最大 HP 百分比扣血，<b>无视护盾</b>。</div>
     </div>
     <p style="margin-top:6px">承伤公式：<code>原始伤害 × 护甲四色倍率 × 等级压制倍率 × (1 + 易伤 − 削弱) × (1 − 减伤)</code>。等级压制：攻击者等级高于防御者时伤害放大，低于防御者时衰减（ZAYIN 武器打 ALEPH 仅 ×0.4，ALEPH 武器打 ZAYIN ×2.0）；异想体攻击同样按你的护甲等级压制。穿错护甲打高危异想体会被倍率惩罚。</p>
-    <h4>◆ HP / SP 与“疯了”</h4>
-    <p>每场工作开始时 HP / SP 回满。护盾可吸收 RED / WHITE / BLACK 伤害，PALE 伤害穿透护盾。<b>SP 归零时员工立刻“疯了”</b>：连击清零、当回合剩余 AP 清零并锁死手牌；<b>下一回合是失控回合</b>——AP 为 0、无法出牌，只能点击“结束回合”。随后发疯的员工会无差别发泄：对异想体造成其<b>最大 HP 8%</b> 的伤害（至少 6 点），自身受到<b>最大 HP 10% 的反噬</b>（至少 1 点，无视护盾与减伤），并跳过本回合异想体的攻击与侵蚀负面。失控结束后员工清醒：SP 恢复到最大值的 <b>35%</b>，AP 上限恢复为 3（不再有旧版“下回合 AP 上限 -1”）。若反噬使 HP 归零则收容失败，若发泄击倒异想体则直接收容成功。HP 归零同样收容失败。员工开局只有 20 最大 HP / 20 最大 SP；每完成 1 次<b>成功收容工作</b>，按该异想体<b>主伤害类型</b>定向成长：<b style="color:#9fe8ff">WHITE</b> → 最大 SP +${WORK_SP_GAIN}；<b style="color:#ff3550">RED / PALE</b> → 最大 HP +${WORK_HP_GAIN}；<b style="color:#b26bff">BLACK</b> → 最大 HP +${WORK_BLACK_HP_GAIN} 且最大 SP +${WORK_BLACK_SP_GAIN}（失败 / 放弃不计）。主伤害类型可在观察 Lv.3 档案中确认——想补 HP 就回炉 RED / PALE 异想体，想补 SP 就回炉 WHITE 异想体；饰品与护甲可额外加成。</p>
-    <div class="unlock-toast" style="border-left-color:#ff6a2a;background:rgba(255,90,20,.07);color:#ffd7c4"><b style="color:#ff8a52">生命值分级警报 · 1–3 级</b><br>战斗中 HP 降至最大值的 <b>≤60%</b> 触发 <b>1 级警报</b>（黄色警示边 + 双音警报）；<b>≤30%</b> 触发 <b>2 级警报</b>（橙色警示边 + 三连急促警报）；<b>≤10%</b> 触发 <b>3 级警报</b>（红色警示边 + 屏幕震动 + 高音警报）。警报触发会压低背景音乐并闪出警告横幅；回血后警报自动降级解除。<br>标题 / 收容所 / 战斗 / 终章均有实时合成的背景音乐，战斗会随异化阶段、疯癫与警报等级加强配乐。可在“数据 / 设置”中分别开关背景音乐与事件音效。</div>
+    <h4>◆ HP / SP 与“疯了 = 死亡”</h4>
+    <p>每场工作开始时 HP / SP 回满。护盾可吸收 RED / WHITE / BLACK 伤害，PALE 伤害穿透护盾。<b>HP 归零或 SP 归零都会立刻判定员工死亡并收容失败</b>：SP 归零代表精神崩溃“疯了”，<b>疯了等同于死亡</b>，不会进入失控回合，也不会自行恢复或反击，直接进入失败结算（不消耗工作许可，可立即重开）。员工开局只有 20 最大 HP / 20 最大 SP；每完成 1 次<b>成功收容工作</b>，按该异想体<b>主伤害类型</b>定向成长：<b style="color:#9fe8ff">WHITE</b> → 最大 SP +${WORK_SP_GAIN}；<b style="color:#ff3550">RED / PALE</b> → 最大 HP +${WORK_HP_GAIN}；<b style="color:#b26bff">BLACK</b> → 最大 HP +${WORK_BLACK_HP_GAIN} 且最大 SP +${WORK_BLACK_SP_GAIN}（失败 / 放弃不计）。主伤害类型可在观察 Lv.3 档案中确认——想补 HP 就回炉 RED / PALE 异想体，想补 SP 就回炉 WHITE 异想体；饰品与护甲可额外加成。</p>
+    <div class="unlock-toast" style="border-left-color:#ff6a2a;background:rgba(255,90,20,.07);color:#ffd7c4"><b style="color:#ff8a52">生命值分级警报 · 1–3 级</b><br>战斗中 HP 降至最大值的 <b>≤60%</b> 触发 <b>1 级警报</b>（黄色警示边 + 双音警报）；<b>≤30%</b> 触发 <b>2 级警报</b>（橙色警示边 + 三连急促警报）；<b>≤10%</b> 触发 <b>3 级警报</b>（红色警示边 + 屏幕震动 + 高音警报）。警报触发会压低背景音乐并闪出警告横幅；回血后警报自动降级解除。<br>标题 / 收容所 / 战斗 / 终章均有实时合成的背景音乐，战斗会随异化阶段与警报等级加强配乐。可在“数据 / 设置”中分别开关背景音乐与事件音效。</div>
     <h4>◆ 观察等级 Lv.1 → Lv.5</h4>
     <ul>
       <li><b>Lv.1</b>：名字、编号、难易程度 / 风险等级（ZAYIN / TETH / HE / WAW / ALEPH）。</li>
@@ -3864,7 +3864,7 @@ function pauseBody(){
     <button class="btn btn-primary" onclick="Game.resume()">继续收容</button>
     <button class="btn btn-danger" onclick="Game.abandonWork()">放弃工作并返回收容所</button>
   </div>
-  <div class="dos-tip" style="margin-top:12px">快速提醒：AP 不足必须结束回合；答错卡牌只生效 40% 并触发反击；SP 归零员工会“疯了”——下回合失控无法出牌，结束后攻击异想体并受到反噬。</div>`;
+  <div class="dos-tip" style="margin-top:12px">快速提醒：AP 不足必须结束回合；答错卡牌只生效 40% 并触发反击；SP 或 HP 归零员工都会死亡——SP 归零即“疯了”，等同于死亡，立即收容失败。</div>`;
 }
 function milestoneBody(arg){
   const kind = arg && arg.kind;
@@ -4603,7 +4603,7 @@ function startWorkInternal(ab){
     ap:3, apMax:3, apLimitBase:3, turn:0, phase:'idle',
     combo:0, maxCombo:0, qTotal:0, qCorrect:0, speedSum:0, speedN:0,
     dmgBoost:0, firstAtkUsed:false, vuln:0, weaken:0, shieldTax:0, dmgDealt:0,
-    insane:false, insaneNext:false, madTurn:false, madNote:'', nextVuln:0, nextDrawPenalty:0, nextTax:0,
+    insane:false, defeatReason:'', nextVuln:0, nextDrawPenalty:0, nextTax:0,
     alarmLv:0,
     drawPenalty:0, taxRate:0, taxed:false, enemyMaxHp:E.hp, enemyHp:E.hp,
     hand:[], drawPile:[], discard:[], asked:new Set(), uid:0, pendingCard:null,
@@ -4659,9 +4659,6 @@ function startTurn(isFirst=false){
   if(!B) return;
   const bs = $('#screenBattle'); if(bs) bs.classList.remove('insane-on');
   const emp = $('#employee'); if(emp) emp.classList.remove('insane','hit');
-  const madNote = B.madNote || ''; B.madNote = '';
-  const wasMad = B.insaneNext && !isFirst;
-  B.insane = !!wasMad; B.insaneNext = false; B.madTurn = !!wasMad;
   B.turn = isFirst ? 1 : B.turn + 1;
   B.phase = 'idle';
   B.dmgBoost = 0; B.firstAtkUsed = false; B.taxed = false; B.shieldTax = 0;
@@ -4676,13 +4673,7 @@ function startTurn(isFirst=false){
   if(B.P.eff.shieldStart > 0) B.shield += B.P.eff.shieldStart;
   // SP 自然回复（spRegen）
   if(B.P.eff.spRegen > 0 && B.sp > 0) B.sp = Math.min(B.maxSp, B.sp + B.P.eff.spRegen);
-  // 疯了：SP 归零后的下一回合是“失控回合”——AP 为 0、无法出牌，只能结束回合让员工发泄
-  if(wasMad){
-    B.sp = 0;
-    B.apMax = 0;
-  } else {
-    B.apMax = 3;
-  }
+  B.apMax = 3;
   // 首回合 AP 加成计入 apMax（显示 4/4 而不是 4/3；仅首回合有效）
   if(isFirst && B.P.eff.firstAp > 0) B.apMax += B.P.eff.firstAp;
   B.ap = B.apMax;
@@ -4697,17 +4688,14 @@ function startTurn(isFirst=false){
     if(c){ c._tax = 1; B.taxed = true; }
   }
   renderBattle(); renderHand(true);
-  if(wasMad) syncMusic();
-  if(madNote){ sfx('ok'); toast(madNote + ' · SP 恢复至最大值 35% · 本回合 AP 恢复为 3','ok'); }
-  else if(wasMad){ sfx('bad'); toast('员工疯了！本回合失控：无法出牌，点击“结束回合”让其发泄并清醒','bad'); }
-  else if(B.drawPenalty){ toast(`侵蚀干扰：本回合抽牌 -${B.drawPenalty}（仅抽 ${drawN} 张）`,'bad'); }
+  if(B.drawPenalty) toast(`侵蚀干扰：本回合抽牌 -${B.drawPenalty}（仅抽 ${drawN} 张）`,'bad');
   else if(B.taxed){ toast('侵蚀税：随机 1 张手牌费用 +1','bad'); }
 }
 function computeEffCost(card){
   return Math.max(0, cardCost(card));
 }
 function canPlayCard(card){
-  if(!B || !card || B.phase !== 'idle' || B.insane) return false;
+  if(!B || !card || B.phase !== 'idle') return false;
   if(B.ap <= 0) return false;
   return computeEffCost(card) <= B.ap;
 }
@@ -4729,7 +4717,7 @@ function renderHand(resetScroll=false){
   if(!B) return;
   const handEl = $('#hand'); if(!handEl) return;
   const prevScroll = resetScroll ? 0 : handEl.scrollLeft;
-  const noPlayable = B.phase === 'idle' && (!B.insane && B.ap > 0) && B.hand.length > 0 && B.hand.every(c=>!canPlayCard(c));
+  const noPlayable = B.phase === 'idle' && B.ap > 0 && B.hand.length > 0 && B.hand.every(c=>!canPlayCard(c));
   if(!B.hand.length){
     handEl.innerHTML = `<div class="hand-empty">手牌已空 · 点击“结束回合”让异想体行动并抽取下一回合手牌</div>`;
   } else {
@@ -4759,8 +4747,7 @@ function renderHand(resetScroll=false){
   if(warn && endBtn){
     let warnTxt = '';
     if(B.phase === 'idle'){
-      if(B.insane) warnTxt = B.madTurn ? '疯了 · 失控回合 · 无法出牌 · 点击“结束回合”让员工发泄并清醒' : '疯了 · 手牌已锁定 · 必须点击“结束回合”';
-      else if(B.ap <= 0) warnTxt = 'AP 已耗尽 · 手牌已锁定 · 必须点击“结束回合”';
+      if(B.ap <= 0) warnTxt = 'AP 已耗尽 · 手牌已锁定 · 必须点击“结束回合”';
       else if(noPlayable) warnTxt = `剩余手牌费用均高于当前 ${B.ap} AP · 请点击“结束回合”`;
     }
     warn.textContent = warnTxt;
@@ -4774,7 +4761,7 @@ function updateHandUI(){
   const inBattle = S.screen === 'battle';
   endBtn.disabled = !inBattle || B.phase !== 'idle' || !!S.modalKind;
   endBtn.classList.toggle('enemy-turn', B.phase === 'enemy' || B.phase === 'enemy-anim');
-  endBtn.classList.toggle('must-end', B.phase === 'idle' && S.screen === 'battle' && (B.insane ? !!B.madTurn : (B.ap <= 0 || (B.hand.length>0 && B.hand.every(c=>!canPlayCard(c))))));
+  endBtn.classList.toggle('must-end', B.phase === 'idle' && S.screen === 'battle' && (B.ap <= 0 || (B.hand.length>0 && B.hand.every(c=>!canPlayCard(c)))));
   if(B.phase === 'enemy' || B.phase === 'enemy-anim') endBtn.textContent = '敌方行动中…';
   else if(B.phase === 'question' || B.phase === 'counter' || B.phase === 'counter-anim') endBtn.textContent = '结算中…';
   else if(B.phase === 'victory') endBtn.textContent = '收容成功';
@@ -4839,8 +4826,7 @@ function renderBattle(){
     if(B.dmgBoost > 0) items.push(`<span class="bhud-tag cyanb">增伤 +${Math.round(B.dmgBoost*100)}%</span>`);
     if(B.weaken > 0) items.push(`<span class="bhud-tag cyanb">敌方伤害 -${Math.round(B.weaken*100)}%</span>`);
     if(B.vuln > 0) items.push(`<span class="bhud-tag warn">易伤 +${Math.round(B.vuln*100)}%</span>`);
-    if(B.insane) items.push(`<span class="bhud-tag panic">疯了${B.madTurn ? ' · 失控回合' : ' · 手牌锁定'}</span>`);
-    else if(B.madNote) items.push(`<span class="bhud-tag warn">${esc(B.madNote)}</span>`);
+    if(B.insane) items.push(`<span class="bhud-tag panic">疯了 · 等同于死亡</span>`);
     if(B.taxed && B.hand.some(c=>c._tax > 0)) items.push(`<span class="bhud-tag warn">手牌费用 +1</span>`);
     deb.innerHTML = items.join('');
   }
@@ -4887,7 +4873,6 @@ function renderBattle(){
 Game.playCard = function(uid){
   if(!B || B.phase !== 'idle') return;
   const card = B.hand.find(c=>c.uid === uid); if(!card) return;
-  if(B.insane){ toast('员工已经疯了：无法出牌，请点击“结束回合”让其发泄并清醒','bad'); return; }
   if(B.ap <= 0){ toast('AP 已耗尽，必须点击“结束回合”','bad'); sfx('bad'); return; }
   const effCost = computeEffCost(card);
   if(effCost > B.ap){ toast('AP 不足，无法打出这张牌','bad'); return; }
@@ -5174,7 +5159,7 @@ function resolveCard(card, correct, q){
   }
   if(B.hp > hpStart) updateAlarm(false);
   renderBattle();
-  if(B.hp <= 0){ B.phase = 'defeat'; renderHand(); defeat(); return; }
+  if(employeeDown()){ triggerDefeat(); return; }
   if(B.enemyHp <= 0){ renderHand(); victory(); return; }
   if(!correct){
     B.phase = 'counter';
@@ -5186,54 +5171,31 @@ function resolveCard(card, correct, q){
   }
 }
 
-/* ---------- 敌方行动 / 反击 ---------- */
+/* ---------- 疯了 = 死亡：SP 归零立刻收容失败 ---------- */
 function triggerInsane(){
-  if(!B || B.insane) return;
-  B.insane = true; B.insaneNext = true; B.combo = 0; B.ap = 0;
+  if(!B || B.insane || B.phase === 'victory' || B.phase === 'defeat') return;
+  B.insane = true; B.combo = 0; B.ap = 0;
   const emp = $('#employee'); if(emp) emp.classList.add('insane');
   const bs = $('#screenBattle'); if(bs) bs.classList.add('insane-on');
   sfx('panic');
   syncMusic();
   try{ renderBattle(); renderHand(); }catch(e){}
 }
-function madTurnDamage(){
-  if(!B) return { dmg:0, recoil:0 };
-  return {
-    dmg: Math.max(6, Math.round(B.enemyMaxHp * 0.08)),
-    recoil: Math.max(1, Math.round(B.maxHp * 0.10))
-  };
+function employeeDown(){
+  return !!B && (B.hp <= 0 || B.sp <= 0);
 }
-function madTurnAction(){
-  if(!B || B.phase !== 'enemy') return;
-  // 疯了失控回合：手牌全部弃掉，异想体本回合不行动，由发疯的员工无差别发泄
-  B.hand.forEach(c=>{ c._tax = 0; B.discard.push(c); });
-  B.hand = [];
-  renderBattle(); renderHand();
-  clearTimeout(enemyTimer);
-  enemyTimer = setTimeout(madRampage, 380);
+function defeatCause(){
+  if(!B) return 'hp';
+  if(B.sp <= 0 && B.hp > 0) return 'insane';
+  if(B.hp <= 0 && B.sp <= 0) return 'both';
+  return 'hp';
 }
-function madRampage(){
-  if(!B || B.phase !== 'enemy' || !B.insane) return;
-  const { dmg, recoil } = madTurnDamage();
-  spawnPop('失控发泄', 'PALE crit', 0.5, 0.55, 0);
-  sfx('attack_heavy');
-  damageEnemy(dmg, B.ab.primary);
-  if(B.enemyHp <= 0){ victory(); return; }
-  // 失控反噬：直接扣除最大 HP 10%，无视护盾与减伤
-  B.hp = Math.max(0, B.hp - recoil);
-  spawnPop(`-${recoil} HP`, 'PALE', 0.24, 0.5, 160);
-  spawnPop('失控反噬', 'small PALE', 0.24, 0.62, 180);
-  sfx('hit_red', 0.08);
-  updateAlarm(true);
-  renderBattle();
-  enemyTimer = setTimeout(()=>{
-    if(!B || B.phase !== 'enemy') return;
-    if(B.hp <= 0){ B.phase = 'defeat'; renderBattle(); renderHand(); defeat(); return; }
-    B.insane = false; B.insaneNext = false; B.madTurn = false;
-    B.sp = Math.max(1, Math.round(B.maxSp * 0.35));
-    B.madNote = '员工从疯癫中清醒';
-    startTurn(false);
-  }, 900);
+function triggerDefeat(){
+  if(!B || B.phase === 'victory' || B.phase === 'defeat') return;
+  if(!B.defeatReason) B.defeatReason = defeatCause();
+  if(B.defeatReason === 'insane') B.insane = true;
+  B.phase = 'defeat';
+  renderBattle(); renderHand(); defeat();
 }
 function applyEnemyHit(type, amount, isCounter=false){
   if(!B) return { hpLoss:0, spLoss:0, blocked:0, becameInsane:false };
@@ -5273,7 +5235,6 @@ function applyEnemyHit(type, amount, isCounter=false){
   if(B.sp <= 0 && B.hp > 0 && !B.insane){
     triggerInsane(); becameInsane = true;
     spawnPop('员工疯了', 'PALE crit', 0.5, 0.55, 220);
-    toast('SP 归零！员工疯了——本回合手牌锁定；下回合失控，无法出牌，结束后会攻击异想体并受到反噬', 'bad');
   }
   renderBattle();
   return { hpLoss, spLoss, blocked, becameInsane };
@@ -5286,7 +5247,7 @@ function performCounter(){
   B.phase = 'counter-anim';
   sfx('counter');
   applyEnemyHit(type, dmg, true);
-  if(B.hp <= 0){ B.phase = 'defeat'; renderBattle(); renderHand(); defeat(); return; }
+  if(employeeDown()){ triggerDefeat(); return; }
   enemyTimer = setTimeout(()=>{
     if(!B || B.phase !== 'counter-anim') return;
     B.phase = 'idle';
@@ -5295,8 +5256,6 @@ function performCounter(){
 }
 function enemyTurn(){
   if(!B || B.phase !== 'enemy') return;
-  // 疯了：失控回合由 madTurnAction 接管（员工发泄、异想体不行动、跳过侵蚀负面）
-  if(B.insane){ madTurnAction(); return; }
   // 弃掉全部手牌（并清掉本回合侵蚀税，防止洗回后跨回合残留）
   B.hand.forEach(c=>{ c._tax = 0; B.discard.push(c); });
   B.hand = [];
@@ -5315,13 +5274,13 @@ function enemyStep(){
   const type = B.enemySeq[B.enemyIdx++];
   const dmg = incomingDamage(type, false);
   applyEnemyHit(type, dmg, false);
-  if(B.hp <= 0){ B.phase = 'defeat'; renderBattle(); renderHand(); defeat(); return; }
+  if(employeeDown()){ triggerDefeat(); return; }
   renderBattle();
   enemyTimer = setTimeout(enemyStep, 360);
 }
 function finishEnemyTurn(){
   if(!B || B.phase !== 'enemy') return;
-  if(B.hp <= 0){ B.phase = 'defeat'; defeat(); return; }
+  if(employeeDown()){ triggerDefeat(); return; }
   // 侵蚀突破态：敌方回合结束施加下回合负面
   if(B.stage >= 2){
     B.nextVuln = Math.max(B.nextVuln || 0, 0.15);
@@ -5536,6 +5495,7 @@ Game.resultAction = function(kind){
 
 function defeat(){
   if(!B || B.phase !== 'defeat' || B.result === 'defeat') return;
+  if(!B.defeatReason) B.defeatReason = defeatCause();
   B.result = 'defeat';
   if(S.save && S.save.stats){ S.save.stats.fails = (S.save.stats.fails || 0) + 1; saveGame(); }
   stopQTimer(); clearTimeout(qFeedbackTimer); clearTimeout(enemyTimer);
@@ -5553,18 +5513,27 @@ function defeatModalHTML(){
   const known = (B.obsLv || 0) >= 1;
   const dispName = known ? ab.name : '未登记收容物';
   const acc = B.qTotal ? Math.round(B.qCorrect / B.qTotal * 100) : 0;
+  const cause = B.defeatReason || 'hp';
+  const insaneDeath = cause === 'insane';
+  const causeText = insaneDeath
+    ? '员工 SP 归零，精神崩溃“疯了”——<b>疯了等同于死亡</b>，本次收容工作立即失败。'
+    : cause === 'both'
+      ? '员工 HP 与 SP 同时归零，本次收容工作失败。'
+      : '员工 HP 归零，本次收容工作失败。';
+  const kicker = insaneDeath ? `EMPLOYEE INSANE // DAY ${pad(B.day)}` : `CONTAINMENT FAILURE // DAY ${pad(B.day)}`;
+  const title = insaneDeath ? '员工疯了 · 收容失败' : '收容失败';
   const body = `<div class="result-hero">
-      <div class="result-kicker">CONTAINMENT FAILURE // DAY ${pad(B.day)}</div>
-      <div class="result-title">收容失败</div>
+      <div class="result-kicker">${kicker}</div>
+      <div class="result-title">${title}</div>
       <div class="result-sub">${esc(dispName)} · ${esc(stage.name)} · 第 ${B.turn} 回合</div>
     </div>
-    <div class="confirm-msg">员工 HP 归零（或失控反噬耗尽生命），本次收容工作失败。<br><b>不消耗工作许可</b>，可以立即重开本次工作；本次未结算的观察值与本异想体独立研发值作废，<b>已解锁的观察档案、已研发的 E.G.O 装备与错词本保留</b>。</div>
+    <div class="confirm-msg">${causeText}<br><b>不消耗工作许可</b>，可以立即重开本次工作；本次未结算的观察值与本异想体独立研发值作废，<b>已解锁的观察档案、已研发的 E.G.O 装备与错词本保留</b>。</div>
     <div class="result-grid">
       <div class="result-cell"><b>${B.qCorrect}/${B.qTotal}</b><span>本次正确率 ${acc}%</span></div>
       <div class="result-cell"><b>x${B.maxCombo}</b><span>最高连击</span></div>
       <div class="result-cell"><b>${B.turn}</b><span>坚持回合</span></div>
     </div>
-    <div class="unlock-toast" style="border-left-color:var(--red);background:rgba(255,53,80,.08);color:#ffd0d6"><b style="color:#ff8a9a">失败复盘</b><br>· 检查异想体主 / 副伤害类型与你的护甲四色倍率是否对色（PALE 无视护盾且按最大 HP 扣血）。<br>· 答错会让卡牌只生效 40%、清空连击并招致反击，错词会自动进入错词本，下次出题权重更高。<br>· 善用护盾抵消 RED / WHITE / BLACK 伤害；SP 过低时优先用深呼吸或回 SP 卡稳住，SP 归零会疯了失控并反噬自身。<br>· 可在本异想体档案的研发终端消耗其独立研发值研发专属卡牌，或回旧异想体刷 Lv.5 E.G.O 套装后再来。</div>
+    <div class="unlock-toast" style="border-left-color:var(--red);background:rgba(255,53,80,.08);color:#ffd0d6"><b style="color:#ff8a9a">失败复盘</b><br>· 检查异想体主 / 副伤害类型与你的护甲四色倍率是否对色（PALE 无视护盾且按最大 HP 扣血）。<br>· 答错会让卡牌只生效 40%、清空连击并招致反击，错词会自动进入错词本，下次出题权重更高。<br>· 善用护盾抵消 RED / WHITE / BLACK 伤害；SP 过低时优先用深呼吸或回 SP 卡稳住——SP 归零会立刻疯了并判定死亡，等同于收容失败。<br>· 可在本异想体档案的研发终端消耗其独立研发值研发专属卡牌，或回旧异想体刷 Lv.5 E.G.O 套装后再来。</div>
     <div class="result-actions" style="margin-top:10px">
       <button class="btn btn-primary" onclick="Game.retryWork()">${known ? `重开本次工作 · ${esc(ab.name)}` : '重开本次工作'}</button>
       <div class="row"><button class="btn" onclick="Game.defeatAction('wordbook')">查看错词本</button><button class="btn" onclick="Game.defeatAction('hub')">返回收容所</button></div>
@@ -5678,9 +5647,8 @@ function boot(){
   if(/[?&]debug=1/.test(location.search)){
     window.__LEX__ = {
       getB:()=>B, getQ:()=>Q, getS:()=>S,
-      triggerInsane:()=>{ if(B) triggerInsane(); },
-      triggerPanic:()=>{ if(B) triggerInsane(); },
-      madTurnDamage:()=>madTurnDamage(),
+      triggerInsane:()=>{ if(!B || B.phase === 'victory' || B.phase === 'defeat') return; B.sp = 0; triggerInsane(); triggerDefeat(); },
+      triggerPanic:()=>{ if(!B || B.phase === 'victory' || B.phase === 'defeat') return; B.sp = 0; triggerInsane(); triggerDefeat(); },
       updateAlarm:()=>updateAlarm(true),
       calcAlarmLevel:(hp,maxHp)=>calcAlarmLevel(hp,maxHp),
       applyEnemyHit:(t,a,c)=>applyEnemyHit(t,a,c),
