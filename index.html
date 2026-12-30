@@ -239,7 +239,7 @@ input,textarea{font-family:inherit}
 .gear-box .gtxt{font-size:10px;line-height:1.6;color:#b4c4d4}
 .gear-box .gstats{font-size:9.5px;color:var(--muted);margin-top:3px;line-height:1.6}
 .rd-panel{border:1px solid #3b4d5f;background:linear-gradient(180deg,rgba(19,29,39,.9),rgba(9,14,20,.85));padding:9px;border-radius:4px;margin-top:10px}
-.rd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.rd-head{display:flex;align-items:center;justify-content:space-between;gap:4px 8px;margin-bottom:6px;flex-wrap:wrap}
 .rd-head h4{margin:0;font-family:var(--sans);font-size:13px;font-weight:900;letter-spacing:.04em}
 .rd-head .rdnow{font-size:11px;color:var(--amber);font-weight:800}
 .rd-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px dashed #263747}
@@ -492,7 +492,7 @@ input,textarea{font-family:inherit}
 .employee svg{width:100%;height:100%;display:block;overflow:visible}
 .employee .emp-label{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);font-size:7.5px;letter-spacing:.08em;color:#9eb4c7;background:rgba(5,9,13,.7);padding:0 4px;border:1px solid #253848;border-radius:2px;white-space:nowrap}
 .employee.hit{animation:empHit .42s ease}
-.employee.panic{animation:empPanic .45s steps(2) infinite;filter:drop-shadow(0 0 10px rgba(255,53,80,.75)) saturate(1.4)}
+.employee.insane{animation:empPanic .45s steps(2) infinite;filter:drop-shadow(0 0 10px rgba(255,53,80,.75)) saturate(1.4)}
 .fx-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:16;pointer-events:none}
 .scene-tint{position:absolute;inset:0;z-index:15;pointer-events:none;opacity:0;transition:opacity .28s ease;mix-blend-mode:normal}
 .scene-tint.RED{background:radial-gradient(ellipse at 50% 50%,transparent 28%,rgba(255,24,52,.58) 100%);mix-blend-mode:screen}
@@ -512,7 +512,7 @@ input,textarea{font-family:inherit}
 .bhud .shield-val{color:#9fe8ff;font-weight:800}
 
 .panic-overlay{position:absolute;inset:0;z-index:25;display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 50%,rgba(40,0,8,.35),rgba(8,0,3,.78));backdrop-filter:blur(1.5px);pointer-events:none;text-align:center}
-.battle-screen.panic-on .panic-overlay{display:flex;animation:panicIn .25s ease}
+.battle-screen.insane-on .panic-overlay{display:flex;animation:panicIn .25s ease}
 .panic-overlay .pt{font-family:var(--sans);font-weight:900;font-size:30px;color:#ff334b;letter-spacing:.14em;text-shadow:0 0 24px rgba(255,40,70,.7),3px 0 0 rgba(63,198,255,.45),-3px 0 0 rgba(255,176,0,.4);animation:panicGlitch .28s steps(2) infinite}
 .panic-overlay .ps{font-size:10px;letter-spacing:.14em;color:#ffd3d9;margin-top:5px}
 .panic-overlay .pline{width:160px;height:1px;background:linear-gradient(90deg,transparent,#ff334b,transparent);margin:7px auto 0}
@@ -1212,7 +1212,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <div class="bhud">
       <div class="bhud-r1">
         <span class="bhud-day" id="hudDay">DAY 01/250</span>
-        <span class="chip">R&amp;D <b id="hudRd">0</b></span>
+        <span class="chip" title="当前异想体的独立研发值，与其他异想体不互通">R&amp;D <b id="hudRd">0</b></span>
         <span class="chip">正确率 <b id="hudAcc">—</b></span>
         <span class="chip">连击 <b id="hudCombo">x0</b></span>
         <span class="chip" id="hudObsChip">观察 <b id="hudObs">新</b></span>
@@ -1251,8 +1251,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         <div class="intent-list" id="intentList"></div>
         <div class="intent-sub" id="intentSub"></div>
       </div>
-      <div class="panic-overlay" aria-hidden="true">
-        <div><div class="pt">PANIC</div><div class="ps">精神崩溃 · 本回合手牌锁定 · 下回合 AP 上限 -1</div><div class="pline"></div></div>
+      <div class="panic-overlay" id="insaneOverlay" aria-hidden="true">
+        <div><div class="pt">疯了</div><div class="ps">INSANE · 精神崩溃 · 失去行动能力 · 结束回合后失控发泄</div><div class="pline"></div></div>
       </div>
     </div>
 
@@ -1302,12 +1302,13 @@ const STAGES = [
   { id:1, name:'狂躁', en:'MANIC',    hp:1.08, dmg:1.18, desc:'多段攻击增加；HE 及以上异想体开始施加易伤、抽牌或费用惩罚。' },
   { id:2, name:'侵蚀突破态', en:'EROSION', hp:1.18, dmg:1.38, desc:'攻击段数进一步提升；全员施加易伤，WAW/ALEPH 附带抽牌惩罚，ALEPH 附带首张手牌费用 +1；从 Day 36 持续到终局。' },
 ];
+// bonus：进入本章时，每名已收容异想体各自获得的独立研发值（各档案入账，互不通用）
 const CHAPTERS = [
-  { id:1, name:'初度收容', en:'FIRST CONTAINMENT', start:1,   end:50,  bonus:0,   desc:'从盲选第一名未登记异想体开始，建立收容所与第一套 E.G.O。' },
-  { id:2, name:'深层侵蚀', en:'DEEP EROSION',      start:51,  end:100, bonus:60,  desc:'WAW / ALEPH 的密度继续上升；新词与间隔复习混编，旧异想体也随天数继续变强。' },
-  { id:3, name:'崩坏回廊', en:'COLLAPSE CORRIDOR', start:101, end:150, bonus:90,  desc:'四色伤害与多段攻击压迫升级；每天 3 次工作许可必须精打细算。' },
-  { id:4, name:'白夜前兆', en:'WHITE NIGHT OMEN',  start:151, end:200, bonus:120, desc:'高天数倍率叠加侵蚀突破态；回炉旧异想体补齐 Lv.5 E.G.O 与错词本才能稳住。' },
-  { id:5, name:'终末词典', en:'FINAL LEXICON',     start:201, end:250, bonus:160, desc:'最终 50 天：全词库进入终盘复习，高危异想体全面压境，撑到 Day 250。' },
+  { id:1, name:'初度收容', en:'FIRST CONTAINMENT', start:1,   end:50,  bonus:0,  desc:'从盲选第一名未登记异想体开始，建立收容所与第一套 E.G.O。' },
+  { id:2, name:'深层侵蚀', en:'DEEP EROSION',      start:51,  end:100, bonus:15, desc:'WAW / ALEPH 的密度继续上升；新词与间隔复习混编，旧异想体也随天数继续变强。' },
+  { id:3, name:'崩坏回廊', en:'COLLAPSE CORRIDOR', start:101, end:150, bonus:25, desc:'四色伤害与多段攻击压迫升级；每天 3 次工作许可必须精打细算。' },
+  { id:4, name:'白夜前兆', en:'WHITE NIGHT OMEN',  start:151, end:200, bonus:35, desc:'高天数倍率叠加侵蚀突破态；回炉旧异想体补齐 Lv.5 E.G.O 与错词本才能稳住。' },
+  { id:5, name:'终末词典', en:'FINAL LEXICON',     start:201, end:250, bonus:50, desc:'最终 50 天：全词库进入终盘复习，高危异想体全面压境，撑到 Day 250。' },
 ];
 function chapterOf(day){ return day <= 50 ? 0 : day <= 100 ? 1 : day <= 150 ? 2 : day <= 200 ? 3 : 4; }
 // 行：攻击者等级；列：防御者（护甲/目标）等级
@@ -1784,7 +1785,7 @@ function enemyStats(ab, day){
 /* ===== 脑叶词典：收容战线 · 核心层 ===== */
 const VOCAB = window.VOCAB;
 const SAVE_KEY = 'lobotomy_lexicon_save_v3';
-const APP_VERSION = '2.5.0';
+const APP_VERSION = '2.6.0';
 
 /* ---------- 词库运行时 ---------- */
 const WORDS = VOCAB.WORDS.map((a,i)=>({ i, w:a[0], p:a[1], z:a[2], d:a[3], b:!!a[4] }));
@@ -2177,7 +2178,7 @@ function syncMusic(){
     if(B.phase === 'defeat' || S.modalKind === 'defeat') mode = 'title';
     else if(B.phase === 'victory') mode = 'hub';
     else mode = 'battle';
-    intensity = Math.min(3, (B.stage || 0) + (B.alarmLv || 0) + (B.panic ? 1 : 0));
+    intensity = Math.min(3, (B.stage || 0) + (B.alarmLv || 0) + (B.insane ? 1 : 0));
   } else if(S.screen === 'hub' || S.screen === 'battle') mode = 'hub';
   startMusic(mode, {stage, intensity});
 }
@@ -2282,7 +2283,7 @@ function sfx(name, delay=0){
 /* ---------- 存档与进度 ---------- */
 function newSave(){
   return {
-    type:'lexicon-save', v:5, day:1, stage:0, rd:0, finished:false,
+    type:'lexicon-save', v:6, day:1, stage:0, finished:false,
     roster:{}, inventory:{ weapons:['base_w'], armors:['base_a'] },
     equip:{ weapon:'base_w', armor:'base_a', acc:[] },
     collection:{ ...BASE_COLLECTION }, deck:[ ...BASE_DECK ],
@@ -2299,7 +2300,8 @@ function normalizeSave(raw){
   if(!raw || typeof raw !== 'object') return ns;
   ns.day = clampInt(raw.day, 1, MAX_DAY, 1);
   ns.stage = stageOf(ns.day);
-  ns.rd = Math.max(0, intv(raw.rd, 0));
+  // v6 起研发值按异想体独立存入 roster[id].rd，不再有全局共享研发池
+  const legacyRdPool = intv(raw.v, 0) < 6 ? Math.max(0, intv(raw.rd, 0)) : 0;
   // 旧版 50 天“已结业”存档在 250 天版本中视为未结业，可继续从 Day 50 推进
   ns.finished = !!raw.finished && ns.day >= MAX_DAY;
   // roster
@@ -2320,7 +2322,16 @@ function normalizeSave(raw){
       const lv = calcLv(obs, ab.risk);
       const acc = !!r.acc || (legacyAccRule && lv >= 4);
       const accPity = acc ? 0 : clampInt(r.accPity, 0, ACC_DROP_HARD_PITY - 1, 0);
-      ns.roster[id] = { obs, lv, works:Math.max(1, intv(r.works, 1)), card:!!r.card, weapon:!!r.weapon, armor:!!r.armor, acc, accPity };
+      const rd = Math.max(0, intv(r.rd, 0));
+      ns.roster[id] = { obs, lv, works:Math.max(1, intv(r.works, 1)), card:!!r.card, weapon:!!r.weapon, armor:!!r.armor, acc, accPity, rd };
+    }
+  }
+  // v5 及更早存档的全局研发值一次性平分给已收容异想体，之后各档案独立使用、互不通用
+  if(legacyRdPool > 0){
+    const recs = Object.values(ns.roster);
+    if(recs.length){
+      const base = Math.floor(legacyRdPool / recs.length), rem = legacyRdPool - base * recs.length;
+      recs.forEach((rec, i)=>{ rec.rd += base + (i < rem ? 1 : 0); });
     }
   }
   // inventory / equip：只保留与已研发档案一致的 E.G.O，避免脏存档绕过研发或出现“库里有但档案未研发”
@@ -2500,6 +2511,27 @@ function containedCount(){ return S.save ? Object.keys(S.save.roster).length : 0
 function totalArchiveLevels(){ return S.save ? Object.values(S.save.roster).reduce((s,r)=>s+(r.lv||0),0) : 0; }
 function wrongCount(){ return S.save ? Object.keys(S.save.wrong).length : 0; }
 function overallAccuracy(){ if(!S.save || !S.save.stats.questions) return null; return S.save.stats.correct / S.save.stats.questions; }
+/* 研发值：每个异想体独立（roster[id].rd），不设全局共享池 */
+function abRd(abId){
+  const r = (S.save && S.save.roster) ? S.save.roster[abId] : null;
+  return r ? Math.max(0, intv(r.rd, 0)) : 0;
+}
+function totalRd(sv){
+  const src = sv || S.save;
+  if(!src || !src.roster) return 0;
+  return Object.values(src.roster).reduce((s,r)=>s + Math.max(0, intv(r && r.rd, 0)), 0);
+}
+// 章节津贴：只给“已收容”的每个异想体各自独立入账，不进入任何共享池
+function grantChapterRd(bonus){
+  if(!S.save || !S.save.roster) return 0;
+  const b = Math.max(0, intv(bonus, 0));
+  let n = 0;
+  for(const id of Object.keys(S.save.roster)){
+    const r = S.save.roster[id]; if(!r) continue;
+    r.rd = Math.max(0, intv(r.rd, 0)) + b; n++;
+  }
+  return n;
+}
 
 /* ---------- 装备计算 ---------- */
 const ACC_DROP_HARD_PITY = 7; // 参考《脑叶公司》的工作随机掉落；这里加入透明保底，最多第 7 次成功工作必得
@@ -2959,7 +2991,7 @@ function renderTitle(){
         ${has ? `<button class="btn" onclick="Game.openHelp()">玩法说明</button>` : ''}
         <button class="btn" onclick="Game.openData()">JSON 导入 / 数据接口</button>
       </div>
-      ${has ? `<div class="title-save-info">自动存档 · DAY ${pad(sv.day)}/${MAX_DAY} · 已收容 ${containedCount()}/${ABNORMALS.length} · R&amp;D ${fmtNum(sv.rd)} · 错词 ${wrongCount()} · 保存于 ${fmtTime(sv.updatedAt)}</div>` : `<div class="title-save-info" style="color:#6f8499">尚无存档 · 每天自动保存进度、异想体档案、装备卡组与错词本</div>`}
+      ${has ? `<div class="title-save-info">自动存档 · DAY ${pad(sv.day)}/${MAX_DAY} · 已收容 ${containedCount()}/${ABNORMALS.length} · 独立研发合计 ${fmtNum(totalRd(sv))}（各档案不互通） · 错词 ${wrongCount()} · 保存于 ${fmtTime(sv.updatedAt)}</div>` : `<div class="title-save-info" style="color:#6f8499">尚无存档 · 每天自动保存进度、异想体档案、装备卡组与错词本</div>`}
       ${meta}
       <div class="title-foot">非官方同人学习游戏。脑叶公司（Lobotomy Corporation）原作权利归 Project Moon 所有；异想体立绘来自公开 Wiki 并以程序化 SVG 降级，收容室背景与四色特效由 Canvas / CSS 现场绘制。<br>本作零依赖、单文件、无需安装；手机/平板浏览器打开即玩。</div>
     </div>
@@ -3056,7 +3088,7 @@ function renderHub(){
       <div class="thumb" onclick="Game.openDossier('${ab.id}')">${thumb}</div>
       <div class="mid">
         <div class="nmline"><span class="nm" onclick="Game.openDossier('${ab.id}')" style="cursor:pointer">${esc(ab.name)}</span>${riskTag(ab)}<span class="code">${esc(ab.code)}</span></div>
-        <div class="lvline">${lvPips(r.lv)}<span class="stat">Lv.${r.lv} · ${obsTxt} · 工作 ${r.works} 次</span></div>
+        <div class="lvline">${lvPips(r.lv)}<span class="stat">Lv.${r.lv} · ${obsTxt} · 工作 ${r.works} 次 · 独立 R&amp;D ${fmtNum(r.rd)}</span></div>
         <div class="obsbar"><i style="width:${(ratio*100).toFixed(1)}%"></i></div>
       </div>
       <div class="acts">
@@ -3068,7 +3100,7 @@ function renderHub(){
 
   const histHTML = (sv.daily.history||[]).length ? sv.daily.history.slice(0,6).map(h=>{
     const ab=AB_BY_ID[h.abId]; const rk=ab?RISKS[ab.risk]:RISKS[0];
-    return `<div class="log-row"><span style="color:${rk.color}">${ab?rk.k:'?'}</span><span>${esc(ab?ab.name:h.abName)}</span><span class="muted">正确率 ${Math.round((h.acc||0)*100)}%</span><span class="ok">+${h.obsGain} 观察 · +${h.rdGain} R&amp;D</span></div>`;
+    return `<div class="log-row"><span style="color:${rk.color}">${ab?rk.k:'?'}</span><span>${esc(ab?ab.name:h.abName)}</span><span class="muted">正确率 ${Math.round((h.acc||0)*100)}%</span><span class="ok">+${h.obsGain} 观察 · +${h.rdGain} 专属 R&amp;D</span></div>`;
   }).join('') : `<div class="empty-box" style="padding:10px">今日还没有工作记录。每次成功收容都会在此留下结算摘要。</div>`;
 
   el.innerHTML = `
@@ -3078,7 +3110,7 @@ function renderHub(){
       <div><div class="t">脑叶词典 <span style="color:var(--amber)">/ 收容战线</span></div><div class="d">DAY ${pad(day)}/${MAX_DAY} // 第 ${chapNo} 章 ${chap.name} · 盲测收容</div></div>
     </div>
     <div class="chips">
-      <span class="chip">R&amp;D <b>${fmtNum(sv.rd)}</b></span>
+      <span class="chip" title="每个异想体独立研发值之和；各档案研发值不可互通使用">R&amp;D 合计 <b>${fmtNum(totalRd(sv))}</b></span>
       <span class="chip">正确率 <b>${accStr}</b></span>
       <span class="chip">档案 <b>${cCount}/${ABNORMALS.length}</b></span>
       <span class="chip">错词 <b>${wCount}</b></span>
@@ -3121,7 +3153,7 @@ function renderHub(){
       <div class="sec-head"><span class="bar"></span><div><h2>今日工作记录</h2><div class="en">DAILY WORK LOG</div></div><span class="line"></span><span class="count">${(sv.daily.history||[]).length} 条</span></div>
       <div class="log-list">${histHTML}</div>
 
-      <div class="hub-foot">旧异想体也可继续工作：刷满 Lv.1→Lv.5 观察档案、积攒研发值、挑战狂躁 / 侵蚀突破形态，或用熟悉词库稳住正确率。<br>进度自动保存在本机浏览器；可在“数据 / 设置”导出 JSON，跨设备导入。</div>
+      <div class="hub-foot">旧异想体也可继续工作：刷满 Lv.1→Lv.5 观察档案、为本档案积攒专属研发值（各异想体独立结算、不互通）、挑战狂躁 / 侵蚀突破形态，或用熟悉词库稳住正确率。<br>进度自动保存在本机浏览器；可在“数据 / 设置”导出 JSON，跨设备导入。</div>
     </div>
   </div>`;
 
@@ -3319,7 +3351,7 @@ function dossierBody(ab){
     const ratio = next === null ? 1 : clamp((r.obs - prev) / (next - prev), 0, 1);
     const nextTxt = next === null ? '已达 Lv.5 最高观察等级' : `距 Lv.${r.lv+1} 还需 ${Math.max(0, next - r.obs)} 观察值`;
     obsPanel = `<div class="obs-panel">
-      <div class="obs-top"><span class="lvbig">观察 Lv.${r.lv}</span>${lvPips(r.lv)}<span class="muted" style="margin-left:auto">累计观察 ${r.obs} · 工作 ${r.works} 次 · ${nextTxt}</span></div>
+      <div class="obs-top"><span class="lvbig">观察 Lv.${r.lv}</span>${lvPips(r.lv)}<span class="muted" style="margin-left:auto">累计观察 ${r.obs} · 工作 ${r.works} 次 · 本档案独立研发 ${fmtNum(r.rd)} · ${nextTxt}</span></div>
       <div class="obs-track"><i style="width:${(ratio*100).toFixed(1)}%"></i></div>
       <div class="obs-sub" style="margin-top:5px;font-size:9px;opacity:.72">${esc(RISKS[ab.risk].k)} 级观察门槛：Lv.2 / 3 / 4 / 5 = ${obsThresholds(ab.risk).slice(1).join(' / ')}（难度越高，需要工作越久）</div>
     </div>`;
@@ -3352,24 +3384,26 @@ function dossierBody(ab){
     arch += un(5, 'E.G.O 武器 · E.G.O 护甲', `<div class="gear-grid">
       <div class="gear-box"><div class="gname">${esc(ab.weapon.name)} <span class="tag risk-${ab.riskKey}">${ab.riskKey}</span>${wTag}</div><div class="gtxt">E.G.O 武器 · 攻击牌 <b>+${ab.weapon.atk}</b> 伤害；${esc(effText(ab.weapon.eff,'weapon'))}</div><div class="gstats">等级压制：作为攻击方时按 ${ab.riskKey} 级武器计算伤害倍率。</div></div>
       <div class="gear-box"><div class="gname">${esc(ab.armor.name)} <span class="tag risk-${ab.riskKey}">${ab.riskKey}</span>${aTag}</div><div class="gtxt">${resChips(ab.armor.res)}</div><div class="gstats">${esc(effText(ab.armor.eff))}。作为受击方时按 ${ab.riskKey} 级护甲承受等级压制与四色倍率。</div></div>
-    </div>`, '在下方研发终端消耗研发值研发后，将自动入库并装备。非官方标注项为原版未提供对应 E.G.O 时的同人补全。');
+    </div>`, '在下方研发终端消耗本档案独立研发值研发后，将自动入库并装备。非官方标注项为原版未提供对应 E.G.O 时的同人补全。');
   } else {
     arch += lock(5,'E.G.O 武器 · E.G.O 护甲','需 Lv.5 观察');
   }
 
   let rd = '';
   if(contained){
+    const rRd = Math.max(0, intv(r.rd, 0));
     // 未达对应观察等级时，研发终端不泄露专属卡牌 / 武器 / 护甲的名称与词条
     const mk = (kind, nm, desc, reqLv, done, cost)=>{
       const locked = r.lv < reqLv;
       const kindName = kind === 'card' ? '专属卡牌' : kind === 'weapon' ? 'E.G.O 武器' : 'E.G.O 护甲';
       const dispNm = locked ? '？？？' : nm;
-      const dispDesc = locked ? `【档案加密】达到 Lv.${reqLv} 观察等级后解锁${kindName}研发（需 ${cost} R&D）。` : desc;
+      const dispDesc = locked ? `【档案加密】达到 Lv.${reqLv} 观察等级后解锁${kindName}研发（需 ${cost} 本档案独立 R&D）。` : desc;
       let status = '';
       if(done) status = `<span class="pill-ok">已研发</span>`;
       else {
-        const can = r.lv >= reqLv && sv.rd >= cost;
-        status = `<button class="btn ${can?'btn-primary':''} btn-sm" ${can?'':'disabled'} onclick="Game.research('${ab.id}','${kind}')">研发 ${cost} R&amp;D</button>`;
+        const can = r.lv >= reqLv && rRd >= cost;
+        const btnTxt = r.lv >= reqLv && rRd < cost ? `还差 ${cost - rRd} R&amp;D` : `研发 ${cost} R&amp;D`;
+        status = `<button class="btn ${can?'btn-primary':''} btn-sm" ${can?'':'disabled'} onclick="Game.research('${ab.id}','${kind}')">${btnTxt}</button>`;
       }
       const lockTxt = locked ? `需 Lv.${reqLv} 观察` : '';
       return `<div class="rd-row${locked?' rd-locked':''}"><div class="rdinfo"><div class="rdnm">${esc(dispNm)} ${lockTxt?`<span class="muted" style="font-size:9px;font-weight:400">· ${lockTxt}</span>`:''}</div><div class="rddesc">${esc(dispDesc)}</div></div>${status}</div>`;
@@ -3377,14 +3411,14 @@ function dossierBody(ab){
     const wFanon = ab.weapon.canon === false ? '（同人补全）' : '';
     const aFanon = ab.armor.canon === false ? '（同人补全）' : '';
     rd = `<div class="rd-panel">
-      <div class="rd-head"><h4>研发终端 // R&amp;D TERMINAL</h4><span class="rdnow">可用研发值 ${fmtNum(sv.rd)}</span></div>
+      <div class="rd-head"><h4>研发终端 // R&amp;D TERMINAL</h4><span class="rdnow">本档案独立研发值 ${fmtNum(rRd)}</span></div>
       ${mk('card', `专属卡牌 · ${card.name}`, `${card.cost} AP · ${card.desc}。研发后收入卡组（卡组已满 16 张时需手动调整）。`, 2, !!r.card, RD_COSTS.card[ab.risk])}
       ${mk('weapon', `E.G.O 武器 · ${ab.weapon.name}${wFanon}`, `攻击牌 +${ab.weapon.atk} 伤害；${effText(ab.weapon.eff,'weapon')}。研发后自动装备。`, 5, !!r.weapon, RD_COSTS.weapon[ab.risk])}
       ${mk('armor', `E.G.O 护甲 · ${ab.armor.name}${aFanon}`, `${resText(ab.armor.res)}；${effText(ab.armor.eff)}。研发后自动装备。`, 5, !!r.armor, RD_COSTS.armor[ab.risk])}
-      <div class="dos-tip">研发值通过每次成功收容工作结算获得；回炉旧异想体、挑战高观察奖励，是凑齐 E.G.O 套装与专属卡组的唯一途径。E.G.O 名称按《脑叶公司》Wiki 武器 / 护甲速查表核对；原版未提供对应护甲的异想体以“同人补全”标注。</div>
+      <div class="dos-tip">研发值按异想体<b>独立结算、互不通用</b>：每次成功收容只为本异想体积攒研发值，也只能用于本档案的专属卡牌 / 武器 / 护甲研发；其他异想体的研发值再多也无法替这里付款。通过反复工作与章节津贴为本档案积攒独立 R&amp;D。E.G.O 名称按《脑叶公司》Wiki 武器 / 护甲速查表核对；原版未提供对应护甲的异想体以“同人补全”标注。</div>
     </div>`;
   } else {
-    rd = `<div class="dos-tip" style="margin-top:10px">收容后解锁研发终端：Lv.2 可研发专属卡牌，Lv.4 解锁饰品情报（之后成功工作概率掉落），Lv.5 解锁并研发 E.G.O 武器与护甲。</div>`;
+    rd = `<div class="dos-tip" style="margin-top:10px">收容后解锁研发终端：Lv.2 可研发专属卡牌，Lv.4 解锁饰品情报（之后成功工作概率掉落），Lv.5 解锁并研发 E.G.O 武器与护甲。每个异想体的研发值各自独立积累、互不通用。</div>`;
   }
 
   return `${heroHTML}
@@ -3415,8 +3449,9 @@ Game.research = function(abId, kind){
   if(r.lv < req){ toast(`观察等级不足：需要 Lv.${req}`,'bad'); return; }
   if(r[kind]){ toast('该项目已经研发完成'); return; }
   const cost = RD_COSTS[kind][ab.risk];
-  if(S.save.rd < cost){ toast(`研发值不足：还需要 ${cost - S.save.rd} R&D`,'bad'); return; }
-  S.save.rd -= cost; r[kind] = true;
+  const pool = Math.max(0, intv(r.rd, 0));
+  if(pool < cost){ toast(`「${ab.name}」的独立研发值不足：还需要 ${cost - pool} R&D（其他异想体的研发值不可通用）`,'bad'); return; }
+  r.rd = pool - cost; r[kind] = true;
   let msg = '';
   if(kind === 'card'){
     S.save.collection[ab.cardId] = 1;
@@ -3448,7 +3483,7 @@ function codexBody(){
       <div class="thumb" onclick="Game.openDossier('${ab.id}')">${thumb}</div>
       <div class="mid">
         <div class="nmline"><span class="nm">${esc(ab.name)}</span>${riskTag(ab)}<span class="code">${esc(ab.code)}</span></div>
-        <div class="lvline">${lvPips(r.lv)}<span class="stat">观察 Lv.${r.lv} · 工作 ${r.works} 次</span>${r.card?'<span class="tag" style="color:var(--amber)">卡牌✓</span>':''}${r.acc?'<span class="tag" style="color:var(--amber)">饰品✓</span>':''}${r.weapon?'<span class="tag" style="color:var(--amber)">武器✓</span>':''}${r.armor?'<span class="tag" style="color:var(--amber)">护甲✓</span>':''}</div>
+        <div class="lvline">${lvPips(r.lv)}<span class="stat">观察 Lv.${r.lv} · 工作 ${r.works} 次 · 独立 R&amp;D ${fmtNum(r.rd)}</span>${r.card?'<span class="tag" style="color:var(--amber)">卡牌✓</span>':''}${r.acc?'<span class="tag" style="color:var(--amber)">饰品✓</span>':''}${r.weapon?'<span class="tag" style="color:var(--amber)">武器✓</span>':''}${r.armor?'<span class="tag" style="color:var(--amber)">护甲✓</span>':''}</div>
       </div>
       <div class="acts"><button class="btn" onclick="Game.openDossier('${ab.id}')">档案</button></div>
     </div>`;
@@ -3514,7 +3549,7 @@ function loadoutBody(){
     }
     h += `</div>`;
     // 武器库
-    h += `<div class="gear-sec"><h4>E.G.O 武器库 <small>${sv.inventory.weapons.length} 件 · 在档案中消耗 R&amp;D 研发</small></h4><div class="owned-list">`;
+    h += `<div class="gear-sec"><h4>E.G.O 武器库 <small>${sv.inventory.weapons.length} 件 · 在对应档案中消耗其独立 R&amp;D 研发</small></h4><div class="owned-list">`;
     sv.inventory.weapons.forEach(id=>{
       const w = WEAPONS[id]; if(!w) return;
       const eq = sv.equip.weapon === id; const rank = RISKS[w.rank].k;
@@ -3620,7 +3655,7 @@ function dataBody(){
   if(has){
     const acc = overallAccuracy();
     h += `<div class="data-box"><h4>自动存档摘要</h4>
-      <p>DAY ${pad(S.save.day)}/${MAX_DAY} · 第 ${['I','II','III','IV','V'][chapterOf(S.save.day)]} 章 ${CHAPTERS[chapterOf(S.save.day)].name} · 已收容 ${containedCount()}/${ABNORMALS.length} · 观察总等级 ${totalArchiveLevels()}/${ABNORMALS.length*5} · R&amp;D ${fmtNum(S.save.rd)} · 错词 ${wrongCount()} · 累计正确率 ${acc===null?'—':Math.round(acc*100)+'%'} · 最后保存 ${fmtTime(S.save.updatedAt)}</p>
+      <p>DAY ${pad(S.save.day)}/${MAX_DAY} · 第 ${['I','II','III','IV','V'][chapterOf(S.save.day)]} 章 ${CHAPTERS[chapterOf(S.save.day)].name} · 已收容 ${containedCount()}/${ABNORMALS.length} · 观察总等级 ${totalArchiveLevels()}/${ABNORMALS.length*5} · 独立研发值合计 ${fmtNum(totalRd(S.save))}（各档案不互通） · 错词 ${wrongCount()} · 累计正确率 ${acc===null?'—':Math.round(acc*100)+'%'} · 最后保存 ${fmtTime(S.save.updatedAt)}</p>
       <div class="data-actions">
         <button class="btn btn-primary" onclick="Game.exportSave()">导出完整存档 JSON</button>
         <button class="btn" onclick="Game.copySave()">复制存档 JSON</button>
@@ -3770,7 +3805,7 @@ Game.toggleMusic = function(){
 };
 Game.toTitle = function(){ closeModalDom(); if(S.save) saveGame(); S.screen='title'; switchScreen('title'); renderTitle(); };
 Game.resetAll = async function(){
-  const ok = await askConfirm('重置全部进度', '将删除本机自动存档：天数、异想体档案、E.G.O 装备、卡组、研发值与错词本都会清空，且无法恢复。\n建议先导出完整存档 JSON。', '确认重置', true);
+  const ok = await askConfirm('重置全部进度', '将删除本机自动存档：天数、异想体档案、E.G.O 装备、卡组、各档案独立研发值与错词本都会清空，且无法恢复。\n建议先导出完整存档 JSON。', '确认重置', true);
   if(!ok) return;
   try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
   S.save = null; closeModalDom(); S.screen='title'; switchScreen('title'); renderTitle(); toast('已重置全部进度');
@@ -3780,15 +3815,15 @@ Game.resetAll = async function(){
 function helpBody(){
   return `<div class="help">
     <h4>◆ 250 天 · 五章完整循环</h4>
-    <p>每天有 <b>3 次工作许可</b>：先从 3 名今日候选中收容新异想体，或从“已收容”里选择旧异想体复工；完成至少 1 次成功收容后即可点击“结束本日”进入下一天。旧异想体可反复工作，用来刷满 Lv.1–Lv.5 观察档案、积攒研发值、挑战更高异化阶段与获取对应抗性的 E.G.O 套装。失败不消耗工作许可，可直接重试；已结算的档案与错词本保留，当次失败收益作废。</p>
-    <p><b>五章日程</b>：第 I 章 初度收容（Day 1–50）→ 第 II 章 深层侵蚀（Day 51–100，津贴 +60 R&amp;D）→ 第 III 章 崩坏回廊（Day 101–150，+90）→ 第 IV 章 白夜前兆（Day 151–200，+120）→ 第 V 章 终末词典（Day 201–250，+160）。Day 50 结束触发中期评估并继续推进，<b>Day 250 结束才触发最终结业评价</b>。词库 1600 词按难度重排到 250 天：每天 5–6 个新词，并间隔复习前 1 / 2 / 4 / 7 / 14 天的词与高权重错词；短语从 Day 11 起、熟词僻义与语境填空从 Day 31 起均匀铺到 Day 250。</p>
+    <p>每天有 <b>3 次工作许可</b>：先从 3 名今日候选中收容新异想体，或从“已收容”里选择旧异想体复工；完成至少 1 次成功收容后即可点击“结束本日”进入下一天。旧异想体可反复工作，用来刷满 Lv.1–Lv.5 观察档案、为本档案积攒<b>独立研发值</b>（与其他异想体不互通）、挑战更高异化阶段与获取对应抗性的 E.G.O 套装。失败不消耗工作许可，可直接重试；已结算的档案与错词本保留，当次失败收益作废。</p>
+    <p><b>五章日程</b>：第 I 章 初度收容（Day 1–50）→ 第 II 章 深层侵蚀（Day 51–100，每名已收容异想体各 +15 独立 R&amp;D）→ 第 III 章 崩坏回廊（Day 101–150，各 +25）→ 第 IV 章 白夜前兆（Day 151–200，各 +35）→ 第 V 章 终末词典（Day 201–250，各 +50）。章节津贴只发给已收容异想体各自的档案，不能汇总给其他异想体使用。Day 50 结束触发中期评估并继续推进，<b>Day 250 结束才触发最终结业评价</b>。词库 1600 词按难度重排到 250 天：每天 5–6 个新词，并间隔复习前 1 / 2 / 4 / 7 / 14 天的词与高权重错词；短语从 Day 11 起、熟词僻义与语境填空从 Day 31 起均匀铺到 Day 250。</p>
     <div class="unlock-toast" style="border-left-color:var(--amber);background:rgba(255,176,0,.06);color:#ffe6b8"><b style="color:var(--amber)">盲测收容 · 选怪前零情报</b><br>今日候选在收容前<b>不显示名字、编号、危险等级、立绘、外形、主 / 副伤害与段数</b>（档案与图鉴里也保持未登记）。只有完成首次收容工作，才会建立 <b>Lv.1</b> 档案并揭晓名字与风险等级；收容失败不会解密，可重整卡组与护甲后再来。</div>
     <h4>◆ 行动力（AP）硬约束</h4>
     <p>每回合基础 <b>3 AP</b>（仅极少数饰品如“渴望之心”可在首回合 +1 AP）。单卡费用 0–3 AP。每打出一张牌都要先通过英语单词判定才会生效。AP 不足的手牌会置灰锁定；<b>AP 归零时全部手牌锁定，必须点击“结束回合”</b>，触发敌方行动后进入下一回合恢复 AP。</p>
     <h4>◆ 答对 / 答错</h4>
     <ul>
       <li><b>答对</b>：卡牌效果 100% 生效，连击 +1（每层连击使后续攻击伤害 +3%，最多 5 层）。</li>
-      <li><b>答错 / 超时</b>：AP 照常消耗，卡牌效果仅生效 <b>40%</b>，连击清零，触发异想体立即反击，错词自动进入错词本。响应越快，结算时的表现度与研发值越高。</li>
+      <li><b>答错 / 超时</b>：AP 照常消耗，卡牌效果仅生效 <b>40%</b>，连击清零，触发异想体立即反击，错词自动进入错词本。响应越快，结算时的表现度与本档案研发值越高。</li>
       <li>题目随天数升级：Day 1–10 英译中；Day 11–30 加入中译英、形近 / 近义干扰与短语；Day 31–250 加入语境填空、熟词僻义与更短计时（12 秒）。</li>
     </ul>
     <h4>◆ 四色伤害与抗性</h4>
@@ -3799,13 +3834,13 @@ function helpBody(){
       <div class="cl-item"><b style="color:#e4f5ff">PALE · 灵魂</b>按最大 HP 百分比扣血，<b>无视护盾</b>。</div>
     </div>
     <p style="margin-top:6px">承伤公式：<code>原始伤害 × 护甲四色倍率 × 等级压制倍率 × (1 + 易伤 − 削弱) × (1 − 减伤)</code>。等级压制：攻击者等级高于防御者时伤害放大，低于防御者时衰减（ZAYIN 武器打 ALEPH 仅 ×0.4，ALEPH 武器打 ZAYIN ×2.0）；异想体攻击同样按你的护甲等级压制。穿错护甲打高危异想体会被倍率惩罚。</p>
-    <h4>◆ HP / SP 与恐慌</h4>
-    <p>每场工作开始时 HP / SP 回满。护盾可吸收 RED / WHITE / BLACK 伤害，PALE 伤害穿透护盾。<b>SP 归零立即进入恐慌</b>：本回合剩余 AP 清零、手牌锁定；下回合 AP 上限 -1（变为 2），SP 仅恢复至最大值的 25%。HP 归零则收容失败。员工开局只有 20 最大 HP / 20 最大 SP；每完成 1 次<b>成功收容工作</b>，按该异想体<b>主伤害类型</b>定向成长：<b style="color:#9fe8ff">WHITE</b> → 最大 SP +${WORK_SP_GAIN}；<b style="color:#ff3550">RED / PALE</b> → 最大 HP +${WORK_HP_GAIN}；<b style="color:#b26bff">BLACK</b> → 最大 HP +${WORK_BLACK_HP_GAIN} 且最大 SP +${WORK_BLACK_SP_GAIN}（失败 / 放弃不计）。主伤害类型可在观察 Lv.3 档案中确认——想补 HP 就回炉 RED / PALE 异想体，想补 SP 就回炉 WHITE 异想体；饰品与护甲可额外加成。</p>
-    <div class="unlock-toast" style="border-left-color:#ff6a2a;background:rgba(255,90,20,.07);color:#ffd7c4"><b style="color:#ff8a52">生命值分级警报 · 1–3 级</b><br>战斗中 HP 降至最大值的 <b>≤60%</b> 触发 <b>1 级警报</b>（黄色警示边 + 双音警报）；<b>≤30%</b> 触发 <b>2 级警报</b>（橙色警示边 + 三连急促警报）；<b>≤10%</b> 触发 <b>3 级警报</b>（红色警示边 + 屏幕震动 + 高音警报）。警报触发会压低背景音乐并闪出警告横幅；回血后警报自动降级解除。<br>标题 / 收容所 / 战斗 / 终章均有实时合成的背景音乐，战斗会随异化阶段、恐慌与警报等级加强配乐。可在“数据 / 设置”中分别开关背景音乐与事件音效。</div>
+    <h4>◆ HP / SP 与“疯了”</h4>
+    <p>每场工作开始时 HP / SP 回满。护盾可吸收 RED / WHITE / BLACK 伤害，PALE 伤害穿透护盾。<b>SP 归零时员工立刻“疯了”</b>：连击清零、当回合剩余 AP 清零并锁死手牌；<b>下一回合是失控回合</b>——AP 为 0、无法出牌，只能点击“结束回合”。随后发疯的员工会无差别发泄：对异想体造成其<b>最大 HP 8%</b> 的伤害（至少 6 点），自身受到<b>最大 HP 10% 的反噬</b>（至少 1 点，无视护盾与减伤），并跳过本回合异想体的攻击与侵蚀负面。失控结束后员工清醒：SP 恢复到最大值的 <b>35%</b>，AP 上限恢复为 3（不再有旧版“下回合 AP 上限 -1”）。若反噬使 HP 归零则收容失败，若发泄击倒异想体则直接收容成功。HP 归零同样收容失败。员工开局只有 20 最大 HP / 20 最大 SP；每完成 1 次<b>成功收容工作</b>，按该异想体<b>主伤害类型</b>定向成长：<b style="color:#9fe8ff">WHITE</b> → 最大 SP +${WORK_SP_GAIN}；<b style="color:#ff3550">RED / PALE</b> → 最大 HP +${WORK_HP_GAIN}；<b style="color:#b26bff">BLACK</b> → 最大 HP +${WORK_BLACK_HP_GAIN} 且最大 SP +${WORK_BLACK_SP_GAIN}（失败 / 放弃不计）。主伤害类型可在观察 Lv.3 档案中确认——想补 HP 就回炉 RED / PALE 异想体，想补 SP 就回炉 WHITE 异想体；饰品与护甲可额外加成。</p>
+    <div class="unlock-toast" style="border-left-color:#ff6a2a;background:rgba(255,90,20,.07);color:#ffd7c4"><b style="color:#ff8a52">生命值分级警报 · 1–3 级</b><br>战斗中 HP 降至最大值的 <b>≤60%</b> 触发 <b>1 级警报</b>（黄色警示边 + 双音警报）；<b>≤30%</b> 触发 <b>2 级警报</b>（橙色警示边 + 三连急促警报）；<b>≤10%</b> 触发 <b>3 级警报</b>（红色警示边 + 屏幕震动 + 高音警报）。警报触发会压低背景音乐并闪出警告横幅；回血后警报自动降级解除。<br>标题 / 收容所 / 战斗 / 终章均有实时合成的背景音乐，战斗会随异化阶段、疯癫与警报等级加强配乐。可在“数据 / 设置”中分别开关背景音乐与事件音效。</div>
     <h4>◆ 观察等级 Lv.1 → Lv.5</h4>
     <ul>
       <li><b>Lv.1</b>：名字、编号、难易程度 / 风险等级（ZAYIN / TETH / HE / WAW / ALEPH）。</li>
-      <li><b>Lv.2</b>：外形描述、最大 HP；解锁专属卡牌研发（消耗 R&amp;D，收入卡组）。</li>
+      <li><b>Lv.2</b>：外形描述、最大 HP；解锁专属卡牌研发（消耗本档案独立 R&amp;D，收入卡组）。</li>
       <li><b>Lv.3</b>：四色伤害类型、单次伤害值、攻击段数与反击伤害。</li>
       <li><b>Lv.4</b>：解锁专属饰品情报；之后每次成功收容工作按概率掉落（参考《脑叶公司》：基础约 19%–27%，随表现与观察等级提高；连续未掉落每次 +6%，最多第 7 次必得），最多装备 3 件，装备后真实显示在员工身上。</li>
       <li><b>Lv.5</b>：E.G.O 武器与 E.G.O 护甲信息；解锁研发，研发后自动装备。</li>
@@ -3829,7 +3864,7 @@ function pauseBody(){
     <button class="btn btn-primary" onclick="Game.resume()">继续收容</button>
     <button class="btn btn-danger" onclick="Game.abandonWork()">放弃工作并返回收容所</button>
   </div>
-  <div class="dos-tip" style="margin-top:12px">快速提醒：AP 不足必须结束回合；答错卡牌只生效 40% 并触发反击；SP 归零会恐慌（下回合 AP 上限 -1）。</div>`;
+  <div class="dos-tip" style="margin-top:12px">快速提醒：AP 不足必须结束回合；答错卡牌只生效 40% 并触发反击；SP 归零员工会“疯了”——下回合失控无法出牌，结束后攻击异想体并受到反噬。</div>`;
 }
 function milestoneBody(arg){
   const kind = arg && arg.kind;
@@ -3848,8 +3883,8 @@ function milestoneBody(arg){
     const ch = CHAPTERS[ci] || CHAPTERS[1];
     const next = CHAPTERS[ci + 1];
     return `<div class="result-hero"><div class="result-kicker">CHAPTER ${['I','II','III','IV','V'][ci]} // DAY ${ch.start}</div><div class="result-title" style="color:var(--amber)">第 ${['I','II','III','IV','V'][ci]} 章 · ${ch.name}</div><div class="result-sub">DAY ${ch.start} – ${ch.end} · ${ch.en}</div></div>
-    <div class="confirm-msg">${esc(ch.desc)}<br><br>本阶段异想体处于<b>侵蚀突破态</b>并随天数继续变强：HP ×1.18、伤害 ×1.38 叠加 250 天成长曲线，WAW / ALEPH 每回合 4 段并附带易伤 / 抽牌 -1 / 费用 +1。章节津贴 <b>+${(arg && arg.bonus) || ch.bonus} R&amp;D</b> 已入库。</div>
-    <div class="unlock-toast">${next ? `下一章：第 ${['I','II','III','IV','V'][ci + 1]} 章 · ${next.name}（Day ${next.start}–${next.end}，津贴 +${next.bonus} R&amp;D）。` : `终末 50 天：每天 5–6 个新词 + 间隔复习；撑到 Day ${MAX_DAY} 才会触发最终结业评价。`}</div>`;
+    <div class="confirm-msg">${esc(ch.desc)}<br><br>本阶段异想体处于<b>侵蚀突破态</b>并随天数继续变强：HP ×1.18、伤害 ×1.38 叠加 250 天成长曲线，WAW / ALEPH 每回合 4 段并附带易伤 / 抽牌 -1 / 费用 +1。章节津贴已逐人发放：每名已收容异想体的<b>独立研发值 +${(arg && arg.bonus) || ch.bonus} R&amp;D</b>（共 ${(arg && typeof arg.count === 'number') ? arg.count : containedCount()} 名已收容，各入各账、互不通用）。</div>
+    <div class="unlock-toast">${next ? `下一章：第 ${['I','II','III','IV','V'][ci + 1]} 章 · ${next.name}（Day ${next.start}–${next.end}，每名已收容异想体各 +${next.bonus} 独立 R&amp;D）。` : `终末 50 天：每天 5–6 个新词 + 间隔复习；撑到 Day ${MAX_DAY} 才会触发最终结业评价。`}</div>`;
   }
   return `<div class="result-hero"><div class="result-kicker">RISK LEVEL UNLOCKED // DAY 30</div><div class="result-title" style="color:var(--red)">ALEPH 级接入候选池</div><div class="result-sub">HIGHEST RISK · 极度危险</div></div>
     <div class="confirm-msg">从 Day 30 起，<b>ALEPH</b> 级异想体开始出现在今日候选池中。它们拥有极强的四色攻击模式、PALE 百分比伤害与极高基础数值——但候选阶段同样<b>不会显示任何身份、等级或立绘信息</b>，只能靠实战收容来确认。没有对应 Lv.5 E.G.O 护甲与成型卡组时，不要贸然收容。</div>
@@ -3881,7 +3916,7 @@ function midwayBody(){
       <div class="result-cell"><b>x${sv.stats.bestCombo}</b><span>历史最高连击</span></div>
       <div class="result-cell"><b>${e.gear}</b><span>E.G.O 装备</span></div>
     </div>
-    <div class="unlock-toast">下一章：<b>第 II 章 · ${ch2.name}（Day ${ch2.start}–${ch2.end}）</b>。进入后发放章节津贴 <b>+${ch2.bonus} R&amp;D</b>；词库继续按 Day ${ch2.start}–${MAX_DAY} 推进，候选池进一步提高 WAW / ALEPH 密度，已收容异想体仍可继续复工。</div>
+    <div class="unlock-toast">下一章：<b>第 II 章 · ${ch2.name}（Day ${ch2.start}–${ch2.end}）</b>。进入后所有已收容异想体<b>各获得独立研发值 +${ch2.bonus} R&amp;D</b>（各自入账、互不通用）；词库继续按 Day ${ch2.start}–${MAX_DAY} 推进，候选池进一步提高 WAW / ALEPH 密度，已收容异想体仍可继续复工。</div>
     <div class="result-actions">
       <button class="btn btn-primary" onclick="Game.enterChapter(51)">进入第 II 章 ▶ DAY 51</button>
       <div class="row"><button class="btn" onclick="Game.endingAction('title')">保存并返回标题</button></div>
@@ -3918,11 +3953,11 @@ Game.enterChapter = function(nextDay){
   S.save.day = 51;
   S.save.stage = stageOf(51);
   const ci = chapterOf(51), ch = CHAPTERS[ci];
-  S.save.rd += ch.bonus;
+  const grantN = grantChapterRd(ch.bonus);
   resetDaily(); saveGame(); S.ui.hubScroll = 0;
   if(S.screen !== 'hub'){ S.screen = 'hub'; switchScreen('hub'); }
   renderHub(); sfx('unlock');
-  openModal('milestone', { kind:'chapter', ch:ci, bonus:ch.bonus });
+  openModal('milestone', { kind:'chapter', ch:ci, bonus:ch.bonus, count:grantN });
 };
 Game.endDay = function(){
   if(!S.save) return;
@@ -3940,17 +3975,17 @@ Game.endDay = function(){
   S.save.day++;
   S.save.stage = stageOf(S.save.day);
   const d = S.save.day;
-  let chapterIdx = -1, chapterBonus = 0;
+  let chapterIdx = -1, chapterBonus = 0, chapterGrantN = 0;
   if(d === 101 || d === 151 || d === 201){
     chapterIdx = chapterOf(d);
     chapterBonus = CHAPTERS[chapterIdx].bonus;
-    S.save.rd += chapterBonus;
+    chapterGrantN = grantChapterRd(chapterBonus);
   }
   resetDaily(); saveGame(); S.ui.hubScroll = 0; renderHub(); sfx('end'); sfx('day', 0.28);
   if(d === 16) openModal('milestone', { kind:'manic', day:d });
   else if(d === 36) openModal('milestone', { kind:'erosion', day:d });
   else if(d === 30) openModal('milestone', { kind:'aleph', day:d });
-  else if(chapterIdx >= 0) openModal('milestone', { kind:'chapter', ch:chapterIdx, bonus:chapterBonus });
+  else if(chapterIdx >= 0) openModal('milestone', { kind:'chapter', ch:chapterIdx, bonus:chapterBonus, count:chapterGrantN });
   else toast(`DAY ${pad(d)} · ${STAGES[stageOf(d)].name} · 今日 3 名候选已刷新`);
 };
 /* ===== 脑叶词典：收容战线 · 战斗 / 问题判定 / 结算 ===== */
@@ -4568,7 +4603,7 @@ function startWorkInternal(ab){
     ap:3, apMax:3, apLimitBase:3, turn:0, phase:'idle',
     combo:0, maxCombo:0, qTotal:0, qCorrect:0, speedSum:0, speedN:0,
     dmgBoost:0, firstAtkUsed:false, vuln:0, weaken:0, shieldTax:0, dmgDealt:0,
-    panic:false, panicNext:false, panicNote:'', nextVuln:0, nextDrawPenalty:0, nextTax:0,
+    insane:false, insaneNext:false, madTurn:false, madNote:'', nextVuln:0, nextDrawPenalty:0, nextTax:0,
     alarmLv:0,
     drawPenalty:0, taxRate:0, taxed:false, enemyMaxHp:E.hp, enemyHp:E.hp,
     hand:[], drawPile:[], discard:[], asked:new Set(), uid:0, pendingCard:null,
@@ -4578,7 +4613,7 @@ function startWorkInternal(ab){
   if(qTimer){ cancelAnimationFrame(qTimer); qTimer = 0; }
   clearTimeout(qFeedbackTimer); clearTimeout(enemyTimer);
   Q = null;
-  const root = $('#screenBattle'); if(root) root.classList.remove('panic-on');
+  const root = $('#screenBattle'); if(root) root.classList.remove('insane-on');
   resetAlarmDom();
   const ql = $('#qLayer'); if(ql){ ql.classList.add('hidden'); ql.innerHTML = ''; }
   const scene = $('#scene'); if(scene){ scene.classList.remove('alarm-on'); scene.dataset.stage = String(B.stage); }
@@ -4622,10 +4657,11 @@ function drawOne(){
 }
 function startTurn(isFirst=false){
   if(!B) return;
-  const bs = $('#screenBattle'); if(bs) bs.classList.remove('panic-on');
-  const emp = $('#employee'); if(emp) emp.classList.remove('panic','hit');
-  const wasPanic = B.panicNext && !isFirst;
-  B.panic = false; B.panicNext = false;
+  const bs = $('#screenBattle'); if(bs) bs.classList.remove('insane-on');
+  const emp = $('#employee'); if(emp) emp.classList.remove('insane','hit');
+  const madNote = B.madNote || ''; B.madNote = '';
+  const wasMad = B.insaneNext && !isFirst;
+  B.insane = !!wasMad; B.insaneNext = false; B.madTurn = !!wasMad;
   B.turn = isFirst ? 1 : B.turn + 1;
   B.phase = 'idle';
   B.dmgBoost = 0; B.firstAtkUsed = false; B.taxed = false; B.shieldTax = 0;
@@ -4640,13 +4676,12 @@ function startTurn(isFirst=false){
   if(B.P.eff.shieldStart > 0) B.shield += B.P.eff.shieldStart;
   // SP 自然回复（spRegen）
   if(B.P.eff.spRegen > 0 && B.sp > 0) B.sp = Math.min(B.maxSp, B.sp + B.P.eff.spRegen);
-  // 恐慌恢复
-  if(wasPanic){
-    B.apMax = 2;
-    B.sp = Math.max(B.sp, Math.round(B.maxSp * 0.25));
-    B.panicNote = '恐慌恢复 · 本回合 AP 上限 -1';
+  // 疯了：SP 归零后的下一回合是“失控回合”——AP 为 0、无法出牌，只能结束回合让员工发泄
+  if(wasMad){
+    B.sp = 0;
+    B.apMax = 0;
   } else {
-    B.apMax = 3; B.panicNote = '';
+    B.apMax = 3;
   }
   // 首回合 AP 加成计入 apMax（显示 4/4 而不是 4/3；仅首回合有效）
   if(isFirst && B.P.eff.firstAp > 0) B.apMax += B.P.eff.firstAp;
@@ -4662,8 +4697,9 @@ function startTurn(isFirst=false){
     if(c){ c._tax = 1; B.taxed = true; }
   }
   renderBattle(); renderHand(true);
-  if(wasPanic) syncMusic();
-  if(B.panicNote){ sfx('bad'); toast(B.panicNote + ' · SP 恢复至最大值 25%','bad'); }
+  if(wasMad) syncMusic();
+  if(madNote){ sfx('ok'); toast(madNote + ' · SP 恢复至最大值 35% · 本回合 AP 恢复为 3','ok'); }
+  else if(wasMad){ sfx('bad'); toast('员工疯了！本回合失控：无法出牌，点击“结束回合”让其发泄并清醒','bad'); }
   else if(B.drawPenalty){ toast(`侵蚀干扰：本回合抽牌 -${B.drawPenalty}（仅抽 ${drawN} 张）`,'bad'); }
   else if(B.taxed){ toast('侵蚀税：随机 1 张手牌费用 +1','bad'); }
 }
@@ -4671,7 +4707,7 @@ function computeEffCost(card){
   return Math.max(0, cardCost(card));
 }
 function canPlayCard(card){
-  if(!B || !card || B.phase !== 'idle' || B.panic) return false;
+  if(!B || !card || B.phase !== 'idle' || B.insane) return false;
   if(B.ap <= 0) return false;
   return computeEffCost(card) <= B.ap;
 }
@@ -4693,7 +4729,7 @@ function renderHand(resetScroll=false){
   if(!B) return;
   const handEl = $('#hand'); if(!handEl) return;
   const prevScroll = resetScroll ? 0 : handEl.scrollLeft;
-  const noPlayable = B.phase === 'idle' && (!B.panic && B.ap > 0) && B.hand.length > 0 && B.hand.every(c=>!canPlayCard(c));
+  const noPlayable = B.phase === 'idle' && (!B.insane && B.ap > 0) && B.hand.length > 0 && B.hand.every(c=>!canPlayCard(c));
   if(!B.hand.length){
     handEl.innerHTML = `<div class="hand-empty">手牌已空 · 点击“结束回合”让异想体行动并抽取下一回合手牌</div>`;
   } else {
@@ -4723,7 +4759,7 @@ function renderHand(resetScroll=false){
   if(warn && endBtn){
     let warnTxt = '';
     if(B.phase === 'idle'){
-      if(B.panic) warnTxt = '恐慌状态 · 手牌已锁定 · 必须点击“结束回合”';
+      if(B.insane) warnTxt = B.madTurn ? '疯了 · 失控回合 · 无法出牌 · 点击“结束回合”让员工发泄并清醒' : '疯了 · 手牌已锁定 · 必须点击“结束回合”';
       else if(B.ap <= 0) warnTxt = 'AP 已耗尽 · 手牌已锁定 · 必须点击“结束回合”';
       else if(noPlayable) warnTxt = `剩余手牌费用均高于当前 ${B.ap} AP · 请点击“结束回合”`;
     }
@@ -4738,7 +4774,7 @@ function updateHandUI(){
   const inBattle = S.screen === 'battle';
   endBtn.disabled = !inBattle || B.phase !== 'idle' || !!S.modalKind;
   endBtn.classList.toggle('enemy-turn', B.phase === 'enemy' || B.phase === 'enemy-anim');
-  endBtn.classList.toggle('must-end', B.phase === 'idle' && !B.panic && S.screen === 'battle' && (B.ap <= 0 || (B.hand.length>0 && B.hand.every(c=>!canPlayCard(c)))));
+  endBtn.classList.toggle('must-end', B.phase === 'idle' && S.screen === 'battle' && (B.insane ? !!B.madTurn : (B.ap <= 0 || (B.hand.length>0 && B.hand.every(c=>!canPlayCard(c))))));
   if(B.phase === 'enemy' || B.phase === 'enemy-anim') endBtn.textContent = '敌方行动中…';
   else if(B.phase === 'question' || B.phase === 'counter' || B.phase === 'counter-anim') endBtn.textContent = '结算中…';
   else if(B.phase === 'victory') endBtn.textContent = '收容成功';
@@ -4764,11 +4800,13 @@ function renderBattle(){
   const sv = S.save, P = B.P, E = B.E, ab = B.ab;
   const scene = $('#scene'); if(scene) scene.dataset.stage = String(B.stage);
   const bs = $('#screenBattle');
-  if(bs){ bs.classList.toggle('panic-on', !!B.panic && B.phase !== 'victory' && B.phase !== 'defeat'); }
+  if(bs){ bs.classList.toggle('insane-on', !!B.insane && B.phase !== 'victory' && B.phase !== 'defeat'); }
+  const empEl = $('#employee');
+  if(empEl){ empEl.classList.toggle('insane', !!B.insane && B.phase !== 'victory' && B.phase !== 'defeat'); }
   applyAlarmDom(calcAlarmLevel(B.hp, B.maxHp), false);
   // 第一行
   $('#hudDay').textContent = `DAY ${pad(B.day)}/${MAX_DAY}`;
-  $('#hudRd').textContent = fmtNum(sv.rd);
+  $('#hudRd').textContent = fmtNum(abRd(ab.id));
   $('#hudAcc').textContent = B.qTotal ? Math.round(B.qCorrect / B.qTotal * 100) + '%' : '—';
   $('#hudCombo').textContent = 'x' + B.combo;
   $('#hudObs').textContent = B.obsLv > 0 ? 'Lv.' + B.obsLv : '新';
@@ -4801,8 +4839,8 @@ function renderBattle(){
     if(B.dmgBoost > 0) items.push(`<span class="bhud-tag cyanb">增伤 +${Math.round(B.dmgBoost*100)}%</span>`);
     if(B.weaken > 0) items.push(`<span class="bhud-tag cyanb">敌方伤害 -${Math.round(B.weaken*100)}%</span>`);
     if(B.vuln > 0) items.push(`<span class="bhud-tag warn">易伤 +${Math.round(B.vuln*100)}%</span>`);
-    if(B.panic) items.push(`<span class="bhud-tag panic">恐慌 · 手牌锁定</span>`);
-    else if(B.panicNote) items.push(`<span class="bhud-tag warn">${esc(B.panicNote)}</span>`);
+    if(B.insane) items.push(`<span class="bhud-tag panic">疯了${B.madTurn ? ' · 失控回合' : ' · 手牌锁定'}</span>`);
+    else if(B.madNote) items.push(`<span class="bhud-tag warn">${esc(B.madNote)}</span>`);
     if(B.taxed && B.hand.some(c=>c._tax > 0)) items.push(`<span class="bhud-tag warn">手牌费用 +1</span>`);
     deb.innerHTML = items.join('');
   }
@@ -4849,7 +4887,7 @@ function renderBattle(){
 Game.playCard = function(uid){
   if(!B || B.phase !== 'idle') return;
   const card = B.hand.find(c=>c.uid === uid); if(!card) return;
-  if(B.panic){ toast('恐慌状态：手牌已锁定，请点击“结束回合”','bad'); return; }
+  if(B.insane){ toast('员工已经疯了：无法出牌，请点击“结束回合”让其发泄并清醒','bad'); return; }
   if(B.ap <= 0){ toast('AP 已耗尽，必须点击“结束回合”','bad'); sfx('bad'); return; }
   const effCost = computeEffCost(card);
   if(effCost > B.ap){ toast('AP 不足，无法打出这张牌','bad'); return; }
@@ -5149,17 +5187,56 @@ function resolveCard(card, correct, q){
 }
 
 /* ---------- 敌方行动 / 反击 ---------- */
-function triggerPanic(){
-  if(!B || B.panic) return;
-  B.panic = true; B.panicNext = true; B.combo = 0; B.ap = 0;
-  const emp = $('#employee'); if(emp) emp.classList.add('panic');
-  const bs = $('#screenBattle'); if(bs) bs.classList.add('panic-on');
+function triggerInsane(){
+  if(!B || B.insane) return;
+  B.insane = true; B.insaneNext = true; B.combo = 0; B.ap = 0;
+  const emp = $('#employee'); if(emp) emp.classList.add('insane');
+  const bs = $('#screenBattle'); if(bs) bs.classList.add('insane-on');
   sfx('panic');
   syncMusic();
   try{ renderBattle(); renderHand(); }catch(e){}
 }
+function madTurnDamage(){
+  if(!B) return { dmg:0, recoil:0 };
+  return {
+    dmg: Math.max(6, Math.round(B.enemyMaxHp * 0.08)),
+    recoil: Math.max(1, Math.round(B.maxHp * 0.10))
+  };
+}
+function madTurnAction(){
+  if(!B || B.phase !== 'enemy') return;
+  // 疯了失控回合：手牌全部弃掉，异想体本回合不行动，由发疯的员工无差别发泄
+  B.hand.forEach(c=>{ c._tax = 0; B.discard.push(c); });
+  B.hand = [];
+  renderBattle(); renderHand();
+  clearTimeout(enemyTimer);
+  enemyTimer = setTimeout(madRampage, 380);
+}
+function madRampage(){
+  if(!B || B.phase !== 'enemy' || !B.insane) return;
+  const { dmg, recoil } = madTurnDamage();
+  spawnPop('失控发泄', 'PALE crit', 0.5, 0.55, 0);
+  sfx('attack_heavy');
+  damageEnemy(dmg, B.ab.primary);
+  if(B.enemyHp <= 0){ victory(); return; }
+  // 失控反噬：直接扣除最大 HP 10%，无视护盾与减伤
+  B.hp = Math.max(0, B.hp - recoil);
+  spawnPop(`-${recoil} HP`, 'PALE', 0.24, 0.5, 160);
+  spawnPop('失控反噬', 'small PALE', 0.24, 0.62, 180);
+  sfx('hit_red', 0.08);
+  updateAlarm(true);
+  renderBattle();
+  enemyTimer = setTimeout(()=>{
+    if(!B || B.phase !== 'enemy') return;
+    if(B.hp <= 0){ B.phase = 'defeat'; renderBattle(); renderHand(); defeat(); return; }
+    B.insane = false; B.insaneNext = false; B.madTurn = false;
+    B.sp = Math.max(1, Math.round(B.maxSp * 0.35));
+    B.madNote = '员工从疯癫中清醒';
+    startTurn(false);
+  }, 900);
+}
 function applyEnemyHit(type, amount, isCounter=false){
-  if(!B) return { hpLoss:0, spLoss:0, blocked:0, becamePanic:false };
+  if(!B) return { hpLoss:0, spLoss:0, blocked:0, becameInsane:false };
   amount = Math.max(1, Math.round(amount));
   FX.hit(type, 'employee');
   tintScene(type);
@@ -5192,14 +5269,14 @@ function applyEnemyHit(type, amount, isCounter=false){
   if(type === 'PALE' && B.shield > 0) spawnPop('PALE 无视护盾', 'small PALE', 0.5, 0.64, 180);
   if(hpLoss === 0 && spLoss === 0 && blocked > 0) spawnPop('护盾完全吸收', 'shieldpop', 0.2, 0.42, 220);
   if(hpLoss > 0 || B.hp !== B.maxHp) updateAlarm(true);
-  let becamePanic = false;
-  if(B.sp <= 0 && B.hp > 0 && !B.panic){
-    triggerPanic(); becamePanic = true;
-    spawnPop('SP 崩溃', 'PALE crit', 0.5, 0.55, 220);
-    toast('SP 归零！进入恐慌状态：本回合手牌锁定，下回合 AP 上限 -1', 'bad');
+  let becameInsane = false;
+  if(B.sp <= 0 && B.hp > 0 && !B.insane){
+    triggerInsane(); becameInsane = true;
+    spawnPop('员工疯了', 'PALE crit', 0.5, 0.55, 220);
+    toast('SP 归零！员工疯了——本回合手牌锁定；下回合失控，无法出牌，结束后会攻击异想体并受到反噬', 'bad');
   }
   renderBattle();
-  return { hpLoss, spLoss, blocked, becamePanic };
+  return { hpLoss, spLoss, blocked, becameInsane };
 }
 function performCounter(){
   if(!B || B.phase !== 'counter') return;
@@ -5218,6 +5295,8 @@ function performCounter(){
 }
 function enemyTurn(){
   if(!B || B.phase !== 'enemy') return;
+  // 疯了：失控回合由 madTurnAction 接管（员工发泄、异想体不行动、跳过侵蚀负面）
+  if(B.insane){ madTurnAction(); return; }
   // 弃掉全部手牌（并清掉本回合侵蚀税，防止洗回后跨回合残留）
   B.hand.forEach(c=>{ c._tax = 0; B.discard.push(c); });
   B.hand = [];
@@ -5274,7 +5353,7 @@ Game.resume = function(){
 };
 Game.abandonWork = async function(){
   if(!B) return;
-  const ok = await askConfirm('放弃本次工作', '当前未结算的观察值与研发值将作废；不会消耗今日工作许可，错词本与已解锁档案保留。', '放弃工作', true);
+  const ok = await askConfirm('放弃本次工作', '当前未结算的观察值与本异想体独立研发值将作废；不会消耗今日工作许可，错词本与已解锁档案保留。', '放弃工作', true);
   if(!ok) return;
   const oldId = B.ab.id;
   clearTimeout(enemyTimer); clearTimeout(qFeedbackTimer); stopQTimer();
@@ -5291,7 +5370,7 @@ function victory(){
   const ql = $('#qLayer'); if(ql){ ql.classList.add('hidden'); ql.innerHTML = ''; }
   Q = null;
   const wrap = $('#enemyWrap'); if(wrap) wrap.classList.add('dead');
-  const bs = $('#screenBattle'); if(bs) bs.classList.remove('panic-on');
+  const bs = $('#screenBattle'); if(bs) bs.classList.remove('insane-on');
   syncMusic();
   FX.death(); sfx('enemy_die'); sfx('unlock', 0.2);
   renderBattle(); renderHand();
@@ -5315,8 +5394,9 @@ function computeResult(){
   const newObs = oldObs + obsGain;
   const newLv = calcLv(newObs, ab.risk);
   const newWorks = (r ? r.works : 0) + 1;
-  const rec = r || { obs:0, lv:1, works:0, card:false, weapon:false, armor:false, acc:false, accPity:0 };
+  const rec = r || { obs:0, lv:1, works:0, card:false, weapon:false, armor:false, acc:false, accPity:0, rd:0 };
   rec.obs = newObs; rec.lv = newLv; rec.works = newWorks;
+  rec.rd = Math.max(0, intv(rec.rd, 0)) + rdGain;
   if(typeof rec.accPity !== 'number' || !Number.isFinite(rec.accPity)) rec.accPity = 0;
   sv.roster[ab.id] = rec;
   // 统计
@@ -5326,7 +5406,6 @@ function computeResult(){
   if(typeof sv.stats.growSp !== 'number' || !Number.isFinite(sv.stats.growSp)) sv.stats.growSp = Math.max(0, intv(sv.stats.works, 0)) * LEGACY_WORK_SP_GAIN;
   sv.stats.growHp += growth.hp;
   sv.stats.growSp += growth.sp;
-  sv.rd += rdGain;
   sv.stats.works++; sv.stats.wins++;
   sv.stats.questions += B.qTotal; sv.stats.correct += B.qCorrect;
   sv.stats.bestCombo = Math.max(sv.stats.bestCombo, B.maxCombo);
@@ -5359,21 +5438,22 @@ function computeResult(){
       accDrop = { dropped:false, chance, attempts:pityBefore + 1, autoEquipped:false };
     }
   }
-  // 研发提示
+  // 研发提示（只针对本异想体的独立研发池）
   let rdNote = '';
   const cardCostNow = RD_COSTS.card[ab.risk];
+  const poolNow = rec.rd;
   if(newLv >= 2 && !rec.card){
-    rdNote = sv.rd >= cardCostNow
-      ? `可在档案研发终端消耗 ${cardCostNow} R&amp;D 研发专属卡牌「${ab.sig.name}」并收入卡组。`
-      : `再积攒 ${cardCostNow - sv.rd} R&amp;D 即可研发专属卡牌「${ab.sig.name}」（共需 ${cardCostNow}）。`;
+    rdNote = poolNow >= cardCostNow
+      ? `「${esc(ab.name)}」的独立研发值已足够：可到其档案研发终端消耗 ${cardCostNow} R&amp;D 研发专属卡牌「${esc(ab.sig.name)}」（仅限本异想体使用）。`
+      : `「${esc(ab.name)}」的独立研发值为 ${poolNow}/${cardCostNow}：再为本档案积攒 ${cardCostNow - poolNow} 即可研发专属卡牌「${esc(ab.sig.name)}」（仅限本异想体使用，不能消耗其他异想体的研发值）。`;
   } else if(newLv >= 5 && (!rec.weapon || !rec.armor)){
-    rdNote = `Lv.5 研发已解锁：武器「${ab.weapon.name}」${rec.weapon ? '已研发' : `需 ${RD_COSTS.weapon[ab.risk]} R&D`}，护甲「${ab.armor.name}」${rec.armor ? '已研发' : `需 ${RD_COSTS.armor[ab.risk]} R&D`}。`;
+    rdNote = `Lv.5 研发已解锁（当前「${esc(ab.name)}」独立研发值 ${poolNow}）：武器「${esc(ab.weapon.name)}」${rec.weapon ? '已研发' : `需 ${RD_COSTS.weapon[ab.risk]} R&amp;D`}，护甲「${esc(ab.armor.name)}」${rec.armor ? '已研发' : `需 ${RD_COSTS.armor[ab.risk]} R&amp;D`}。`;
   } else if(newLv < 2){
     rdNote = `距 Lv.2（解锁专属卡牌研发）还需 ${Math.max(0, obsThresholds(ab.risk)[1] - newObs)} 观察值（${ab.riskKey} 级门槛：${obsThresholdText(ab.risk)}）。`;
   }
   const res = {
     abId:ab.id, day, acc, qCorrect:B.qCorrect, qTotal:B.qTotal, avgSpeed, perf,
-    maxCombo:B.maxCombo, turn:B.turn, dmgDealt:B.dmgDealt, obsGain, rdGain, first,
+    maxCombo:B.maxCombo, turn:B.turn, dmgDealt:B.dmgDealt, obsGain, rdGain, rdPool:rec.rd, first,
     oldLv, newLv, oldObs, newObs, newWorks, works:newWorks, stage:B.stage,
     workerWorks:sv.stats.works, workHp:growth.hp, workSp:growth.sp,
     workHpTotal:sv.stats.growHp, workSpTotal:sv.stats.growSp,
@@ -5422,9 +5502,9 @@ function resultModalHTML(){
     </div>
     <div class="reward-panel">
       <div class="reward-line"><span>观察值${res.first ? '（含首次收容 +12）' : ''}</span><b>+${res.obsGain}</b></div>
-      <div class="reward-line rd"><span>研发值 R&amp;D${res.first ? '（含首次收容 +10）' : ''}</span><b>+${res.rdGain}</b></div>
+      <div class="reward-line rd"><span>专属研发值 R&amp;D（仅限「${esc(ab.name)}」${res.first ? ' · 含首次收容 +10' : ''}）</span><b>+${res.rdGain}</b></div>
       <div class="reward-line" id="workGrowthLine" data-grow-hp="${res.workHp}" data-grow-sp="${res.workSp}" style="align-items:flex-start;flex-wrap:wrap;gap:4px 10px"><span>员工成长（累计成功收容 ${res.workerWorks} 次）<br><small style="opacity:.72;font-size:11px;font-weight:400">${growRule} · 失败或放弃不计</small></span><b style="white-space:nowrap">${growParts.join(' · ')}</b></div>
-      <div class="reward-note">表现度 = 0.60 + 0.55×正确率 + 0.15×连击(最高6) + 0.20×平均响应；正确率与响应速度越高，观察值与研发值越多。风险等级 &amp; 天数越高，基础收益越高。员工初始 20 HP / 20 SP，HP/SP 只随成功收容按异想体主伤害类型定向成长（累计工作成长 +${res.workHpTotal} HP / +${res.workSpTotal} SP；失败或放弃不计；主伤害类型在观察 Lv.3 解密）。</div>
+      <div class="reward-note">表现度 = 0.60 + 0.55×正确率 + 0.15×连击(最高6) + 0.20×平均响应；正确率与响应速度越高，观察值与研发值越多。风险等级 &amp; 天数越高，基础收益越高。研发值只进入本异想体的独立档案池（当前 ${res.rdPool}），不与其他异想体互通。员工初始 20 HP / 20 SP，HP/SP 只随成功收容按异想体主伤害类型定向成长（累计工作成长 +${res.workHpTotal} HP / +${res.workSpTotal} SP；失败或放弃不计；主伤害类型在观察 Lv.3 解密）。</div>
     </div>
     <div class="unlock-toast">观察档案：${res.oldLv ? `Lv.${res.oldLv} → ` : '新收容 → '}<b>Lv.${res.newLv}</b> · 累计观察 ${res.newObs} · 已完成 ${res.newWorks} 次工作${nextThreshold(res.newLv, ab.risk) !== null ? ` · 距 Lv.${res.newLv+1} 还需 ${Math.max(0, nextThreshold(res.newLv, ab.risk) - res.newObs)} 观察` : ' · 已达 Lv.5 满级'} <span style="opacity:.72">（${ab.riskKey} 级门槛：${obsThresholdText(ab.risk)}）</span></div>
     ${res.unlocks.length
@@ -5461,7 +5541,7 @@ function defeat(){
   stopQTimer(); clearTimeout(qFeedbackTimer); clearTimeout(enemyTimer);
   const ql = $('#qLayer'); if(ql){ ql.classList.add('hidden'); ql.innerHTML = ''; }
   Q = null;
-  const bs = $('#screenBattle'); if(bs) bs.classList.remove('panic-on');
+  const bs = $('#screenBattle'); if(bs) bs.classList.remove('insane-on');
   sfx('defeat'); alarmFlash(); shakeScene(3);
   syncMusic();
   renderBattle(); renderHand();
@@ -5478,13 +5558,13 @@ function defeatModalHTML(){
       <div class="result-title">收容失败</div>
       <div class="result-sub">${esc(dispName)} · ${esc(stage.name)} · 第 ${B.turn} 回合</div>
     </div>
-    <div class="confirm-msg">员工 HP 归零，本次收容工作失败。<br><b>不消耗工作许可</b>，可以立即重开本次工作；本次未结算的观察值与研发值作废，<b>已解锁的观察档案、已研发的 E.G.O 装备与错词本保留</b>。</div>
+    <div class="confirm-msg">员工 HP 归零（或失控反噬耗尽生命），本次收容工作失败。<br><b>不消耗工作许可</b>，可以立即重开本次工作；本次未结算的观察值与本异想体独立研发值作废，<b>已解锁的观察档案、已研发的 E.G.O 装备与错词本保留</b>。</div>
     <div class="result-grid">
       <div class="result-cell"><b>${B.qCorrect}/${B.qTotal}</b><span>本次正确率 ${acc}%</span></div>
       <div class="result-cell"><b>x${B.maxCombo}</b><span>最高连击</span></div>
       <div class="result-cell"><b>${B.turn}</b><span>坚持回合</span></div>
     </div>
-    <div class="unlock-toast" style="border-left-color:var(--red);background:rgba(255,53,80,.08);color:#ffd0d6"><b style="color:#ff8a9a">失败复盘</b><br>· 检查异想体主 / 副伤害类型与你的护甲四色倍率是否对色（PALE 无视护盾且按最大 HP 扣血）。<br>· 答错会让卡牌只生效 40%、清空连击并招致反击，错词会自动进入错词本，下次出题权重更高。<br>· 善用护盾抵消 RED / WHITE / BLACK 伤害；SP 过低时优先用深呼吸或回 SP 卡稳住，避免恐慌锁手。<br>· 可在档案研发终端研发专属卡牌，或回旧异想体刷 Lv.5 E.G.O 套装后再来。</div>
+    <div class="unlock-toast" style="border-left-color:var(--red);background:rgba(255,53,80,.08);color:#ffd0d6"><b style="color:#ff8a9a">失败复盘</b><br>· 检查异想体主 / 副伤害类型与你的护甲四色倍率是否对色（PALE 无视护盾且按最大 HP 扣血）。<br>· 答错会让卡牌只生效 40%、清空连击并招致反击，错词会自动进入错词本，下次出题权重更高。<br>· 善用护盾抵消 RED / WHITE / BLACK 伤害；SP 过低时优先用深呼吸或回 SP 卡稳住，SP 归零会疯了失控并反噬自身。<br>· 可在本异想体档案的研发终端消耗其独立研发值研发专属卡牌，或回旧异想体刷 Lv.5 E.G.O 套装后再来。</div>
     <div class="result-actions" style="margin-top:10px">
       <button class="btn btn-primary" onclick="Game.retryWork()">${known ? `重开本次工作 · ${esc(ab.name)}` : '重开本次工作'}</button>
       <div class="row"><button class="btn" onclick="Game.defeatAction('wordbook')">查看错词本</button><button class="btn" onclick="Game.defeatAction('hub')">返回收容所</button></div>
@@ -5563,7 +5643,9 @@ window.LexiconAPI = {
     const acc = overallAccuracy();
     return {
       day:S.save.day, stage:STAGES[stageOf(S.save.day)].name, finished:!!S.save.finished,
-      rd:S.save.rd, contained:containedCount(), archiveLevels:totalArchiveLevels(),
+      rd:totalRd(S.save),
+      rdByAb:Object.fromEntries(Object.entries(S.save.roster).map(([id,r])=>[id, Math.max(0, intv(r.rd,0))])),
+      contained:containedCount(), archiveLevels:totalArchiveLevels(),
       wrongCount:wrongCount(), accuracy:acc, deckSize:S.save.deck.length,
       weapons:S.save.inventory.weapons.length, armors:S.save.inventory.armors.length,
       equipped:{ weapon:S.save.equip.weapon, armor:S.save.equip.armor, acc:[...S.save.equip.acc] },
@@ -5596,7 +5678,9 @@ function boot(){
   if(/[?&]debug=1/.test(location.search)){
     window.__LEX__ = {
       getB:()=>B, getQ:()=>Q, getS:()=>S,
-      triggerPanic:()=>{ if(B) triggerPanic(); },
+      triggerInsane:()=>{ if(B) triggerInsane(); },
+      triggerPanic:()=>{ if(B) triggerInsane(); },
+      madTurnDamage:()=>madTurnDamage(),
       updateAlarm:()=>updateAlarm(true),
       calcAlarmLevel:(hp,maxHp)=>calcAlarmLevel(hp,maxHp),
       applyEnemyHit:(t,a,c)=>applyEnemyHit(t,a,c),
